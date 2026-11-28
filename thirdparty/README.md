@@ -30,6 +30,17 @@ Here is complete instruction for TDLib binaries building:
 sh ./build.sh
 ```
 
+### macOS-arm64
+
+Here is complete instruction for TDLib binaries building:
+
+* Install [Homebrew](https://brew.sh/), then run `brew install gperf openssl@3`.
+* Start this script:
+```
+sh ./build_macos.sh
+```
+The script builds for the machine's native architecture and installs the result into `tdlib_macos_<arch>/`.
+
 ### Android
 
 Here is complete instruction for TDLib binaries building:

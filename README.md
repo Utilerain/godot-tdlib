@@ -6,7 +6,7 @@ GDExtension C++ wrapper for working with [TdLib](https://github.com/tdlib/td) (J
 ## Features
 
 - `TdJsonManager` - global singleton for TDLib configuration, synchronous requests, logging, and polling.
-- `TdJsonClient` - an individual TDLib client. Create one with `TdJsonClient.create()` or `TdJsonManager.create_client()`, send requests with `send()`, and close it with `close_and_destroy()`.
+- `TdJsonClient` - an individual TDLib client. Create one with `TdJsonClient.create()` or `TdJsonManager.create_client()`, send requests with `send()`, and close it with `close()`.
 - Receive all updates through `TdJsonManager.request_received`, or connect to a specific client's `response_received` signal.
 - Configure TDLib parameters, set a bot token, query the TDLib version, and control log verbosity.
 - The extension requires Godot 4.5 or newer.
@@ -31,13 +31,24 @@ func _on_response_received(response: Dictionary) -> void:
 
 `TdJsonManager.request_received` emits every response received by the manager as one `Dictionary`; `TdJsonClient.response_received` emits responses for that client with its client ID and response dictionary. `TdJsonManager.receive(timeout)` is available for manual polling, but do not call it concurrently with `start_poll()`.
 
-Call `TdJsonManager.set_tdlib_parameters(...)` with your Telegram API credentials before polling; the manager sends them when TDLib requests initialization. Use `client.send(...)` to send TDLib JSON API requests after creating the client. The example project demonstrates both initialization and authentication.
+Call `TdJsonManager.set_tdlib_parameters(...)` with your Telegram API credentials before polling; the manager sends them when TDLib requests initialization. For per-client parameters (for example, separate database directories for multiple simultaneous accounts), call `client.set_tdlib_parameters(...)` on the client instead — explicit client parameters take priority over the manager-level defaults. Use `client.send(...)` to send TDLib JSON API requests after creating the client. The example project demonstrates both initialization and authentication.
 
 ## Build (Linux, Windows)
 
 Install [Python 3.9+](https://www.python.org/) and SCons, then build the TDLib packages and dependencies as described in [thirdparty/README.md](./thirdparty/README.md). From the repository root, build the extension for your native platform:
 ```shell
 scons -j <number-of-cores> target=template_debug
+```
+
+## Build (macOS)
+
+Requires [Homebrew](https://brew.sh/) with `gperf` and `openssl@3` (`brew install gperf openssl@3`). Build the TDLib libraries first as described in [thirdparty/README.md](./thirdparty/README.md):
+```shell
+cd thirdparty && bash ./build_macos.sh && cd ..
+```
+godot-cpp builds the `universal` architecture by default, but the prebuilt TDLib libraries are single-arch; pass `arch=arm64` explicitly:
+```shell
+scons -j <number-of-cores> platform=macos arch=arm64 target=template_debug
 ```
 
 ## Build (Android)
@@ -56,7 +67,7 @@ TDLib Android libraries must also be built; see [thirdparty/README.md](./thirdpa
 | Windows  | x86_64        | ✅ |
 | Linux    | x86_64        | ✅ |
 | Android  | arm64, arm32, x86_64, x86_32 | ✅ |
-| macOS    | —             | ❌ |
+| macOS    | arm64         | ✅ |
 | iOS      | —             | ❌ |
 
 ## Tests
