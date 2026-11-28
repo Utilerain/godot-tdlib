@@ -328,7 +328,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: thirdparty/tdlib_macos_universal
-          key: tdlib-macos-v2-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
+          key: tdlib-macos-v4-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
           fail-on-cache-miss: true
 
       - name: Restore SCons Cache
