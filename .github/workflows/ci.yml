@@ -454,6 +454,57 @@ jobs:
           name: tdlib-android
           path: thirdparty/tdlib_android/builds/tdlib/libs/
           if-no-files-found: error
+
+  android_gdext:
+    name: Android GDExtension build
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Record TDLib ref
+        shell: bash
+        run: git -C thirdparty/td rev-parse HEAD > .td-ref.txt
+
+      - name: Restore TDLib cache
+        uses: actions/cache/restore@v4
+        with:
+          path: thirdparty/tdlib_android/builds
+          key: tdlib-android-v2-${{ hashFiles('thirdparty/build_android.sh', 'thirdparty/tdlib_android/Dockerfile', 'thirdparty/tdlib_android/*.sh', '.td-ref.txt') }}
+          fail-on-cache-miss: true
+
+      - name: Restore SCons Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            **/.sconsign.dblite
+            **/*.obj
+            **/*.o
+            **/*.os
+          key: scons-${{ runner.os }}-${{ hashFiles('**/SConstruct', '**/SConscript') }}
+          restore-keys: |
+            scons-${{ runner.os }}-
+
+      - name: Build GDExtension
+        run: |
+          for arch in arm64 arm32 x86_64 x86_32; do
+            scons -j"$(nproc)" platform=android arch=$arch target=template_debug
+            scons -j"$(nproc)" platform=android arch=$arch target=template_release
+          done
+
+      - name: Upload GDExtension
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-tdlib-android-debug-release
+          path: |
+            addons/godot-tdlib/bin/godot_tdlib_android_arm64/*
+            addons/godot-tdlib/bin/godot_tdlib_android_arm32/*
+            addons/godot-tdlib/bin/godot_tdlib_android_x86_64/*
+            addons/godot-tdlib/bin/godot_tdlib_android_x86_32/*
+          if-no-files-found: error
           
   commit_changes:
       name: Create Pull Request with updated includes and libs
@@ -516,7 +567,7 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: [windows, linux, macos]
+    needs: [windows, linux, macos, android_gdext]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
