@@ -498,9 +498,11 @@ jobs:
 
       - name: Build GDExtension
         run: |
+          NDK_VERSION=$(ls "$ANDROID_HOME/ndk" | sort -V | tail -1)
+          echo "Using preinstalled NDK $NDK_VERSION"
           for arch in arm64 arm32 x86_64 x86_32; do
-            scons -j"$(nproc)" platform=android arch=$arch target=template_debug
-            scons -j"$(nproc)" platform=android arch=$arch target=template_release
+            scons -j"$(nproc)" platform=android arch=$arch ndk_version="$NDK_VERSION" target=template_debug
+            scons -j"$(nproc)" platform=android arch=$arch ndk_version="$NDK_VERSION" target=template_release
           done
 
       - name: Upload GDExtension
