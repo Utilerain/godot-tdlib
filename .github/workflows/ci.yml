@@ -594,10 +594,15 @@ jobs:
           name: godot-tdlib-macos-debug-release
           path: addons/godot-tdlib/bin/godot_tdlib_macos_arm64
 
+      - name: Download Android GDExtension
+        uses: actions/download-artifact@v4
+        with:
+          name: godot-tdlib-android-debug-release
+          path: addons/godot-tdlib/bin
+
       - name: Package addon
         run: |
-          cd addons
-          zip -r "../godot-tdlib-${GITHUB_REF_NAME}.zip" godot-tdlib
+          zip -r "godot_tdlib.zip" addons
 
       - name: Extract release notes
         run: python3 scripts/extract_changelog.py "${GITHUB_REF_NAME}" > release_notes.md
@@ -606,6 +611,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "godot-tdlib-${GITHUB_REF_NAME}.zip" \
-            --title "godot-tdlib ${GITHUB_REF_NAME}" \
+          gh release create "${GITHUB_REF_NAME}" "godot_tdlib.zip" \
+            --title "v${GITHUB_REF_NAME}" \
             --notes-file release_notes.md
