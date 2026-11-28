@@ -95,7 +95,9 @@ if env["platform"] == "windows":
 elif env["platform"] == "macos":
     env.Append(LINKFLAGS=["-Wl,-rpath,@loader_path"])
 
-    dylibs = Glob(tdlib_lib_path + "/libtdjson*.dylib")
+    # Only the versioned dylib is needed at runtime (the GDExtension links
+    # @rpath/libtdjson.<version>.dylib); the unversioned one is a link-time symlink.
+    dylibs = Glob(tdlib_lib_path + "/libtdjson." + tdlib_version + ".dylib")
 
     inst_lib = env.Install(dest_dir, dylibs)
     env.Depends(library, inst_lib)
