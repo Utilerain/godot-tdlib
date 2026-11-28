@@ -42,7 +42,7 @@ scons -j <number-of-cores> target=template_debug
 
 ## Build (macOS)
 
-Requires [Homebrew](https://brew.sh/) with `gperf` and `openssl@3` (`brew install gperf openssl@3`). Build the TDLib libraries first as described in [thirdparty/README.md](./thirdparty/README.md):
+Requires [Homebrew](https://brew.sh/) with `gperf` and `openssl@3` (`brew install gperf openssl@3`); the x86_64 TDLib slice additionally needs x86_64 OpenSSL (`arch -x86_64 /usr/local/bin/brew install openssl@3`). Build the TDLib libraries first as described in [thirdparty/README.md](./thirdparty/README.md):
 ```shell
 cd thirdparty && bash ./build_macos.sh && cd ..
 ```
