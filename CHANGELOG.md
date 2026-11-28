@@ -8,6 +8,8 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ## [Unreleased]
 
+## [1.3.0-1.8.71] - 2026-11-28
+
 ### Breaking
 
 - **Renamed `TdJsonClient.close_and_destroy()` to `close()`** — update call sites and signal connections.
