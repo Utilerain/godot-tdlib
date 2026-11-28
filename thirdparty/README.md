@@ -35,12 +35,11 @@ sh ./build.sh
 Here is complete instruction for TDLib binaries building:
 
 * Install [Homebrew](https://brew.sh/), then run `brew install gperf openssl@3`.
-* The x86_64 slice needs x86_64 OpenSSL from the Rosetta Homebrew: `arch -x86_64 /usr/local/bin/brew install openssl@3`.
 * Start this script:
 ```
 sh ./build_macos.sh
 ```
-The script builds arm64 and x86_64 variants (each statically linked against its own architecture's OpenSSL) and installs the universal result (merged with `lipo`) into `tdlib_macos_universal/`.
+The script builds arm64 and x86_64 variants — each statically linked against OpenSSL (the x86_64 one is downloaded and built from source, since Homebrew on Apple Silicon is arm64-only) — and installs the universal result (merged with `lipo`) into `tdlib_macos_universal/`.
 
 ### Android
 

@@ -17,7 +17,7 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ### Added
 
-- Universal (arm64 + x86_64) macOS binaries: TDLib is built per-architecture and merged with `lipo`, and the GDExtension uses godot-cpp's default `universal` architecture. Each TDLib slice is statically linked against its own architecture's OpenSSL, so `libtdjson` carries no Homebrew paths at runtime.
+- Universal (arm64 + x86_64) macOS binaries: TDLib is built per-architecture and merged with `lipo`, and the GDExtension uses godot-cpp's default `universal` architecture. Both TDLib slices link OpenSSL statically (the x86_64 one is built from source), so `libtdjson` carries no Homebrew paths at runtime.
 - macOS build instructions in the README.
 
 ## [1.3.0-1.8.71] - 2026-11-28

@@ -281,20 +281,11 @@ jobs:
       - name: Install gperf
         run: brew install gperf
 
-      - name: Install x86_64 OpenSSL
-        run: |
-          if [ ! -d /usr/local/opt/openssl@3/lib ]; then
-            if [ ! -x /usr/local/bin/brew ]; then
-              NONINTERACTIVE=1 arch -x86_64 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-            fi
-            arch -x86_64 /usr/local/bin/brew install openssl@3
-          fi
-
       - name: Cache TDLib build
         uses: actions/cache@v4
         with:
           path: thirdparty/tdlib_macos_universal
-          key: tdlib-macos-v3-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
+          key: tdlib-macos-v4-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
 
       - name: Build TDLib
         working-directory: thirdparty

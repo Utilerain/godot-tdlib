@@ -69,6 +69,8 @@ build/
 # tdlib / thirdparty build artifacts
 thirdparty/**/bin/
 thirdparty/**/lib/
+thirdparty/openssl_x86_64/
+thirdparty/openssl-*/
 
 # Logs and temp
 *.log
