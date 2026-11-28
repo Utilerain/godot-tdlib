@@ -46,9 +46,9 @@ Requires [Homebrew](https://brew.sh/) with `gperf` and `openssl@3` (`brew instal
 ```shell
 cd thirdparty && bash ./build_macos.sh && cd ..
 ```
-godot-cpp builds the `universal` architecture by default, but the prebuilt TDLib libraries are single-arch; pass `arch=arm64` explicitly:
+The script builds TDLib for arm64 and x86_64 and merges them with `lipo` into a universal install. Then build the extension from the repository root — both TDLib and the GDExtension come out universal:
 ```shell
-scons -j <number-of-cores> platform=macos arch=arm64 target=template_debug
+scons -j <number-of-cores> platform=macos target=template_debug
 ```
 
 ## Build (Android)
@@ -67,7 +67,7 @@ TDLib Android libraries must also be built; see [thirdparty/README.md](./thirdpa
 | Windows  | x86_64        | ✅ |
 | Linux    | x86_64        | ✅ |
 | Android  | arm64, arm32, x86_64, x86_32 | ✅ |
-| macOS    | arm64         | ✅ |
+| macOS    | arm64, x86_64 | ✅ |
 | iOS      | —             | ❌ |
 
 ## Tests

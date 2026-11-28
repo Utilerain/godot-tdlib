@@ -13,8 +13,10 @@ windows.release.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_win_x86_64
 windows.debug.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_win_x86_64/godot_tdlib_debug.dll"
 linux.release.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libgodot_tdlib.so"
 linux.debug.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libgodot_tdlib_debug.so"
-macos.release.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libgodot_tdlib.dylib"
-macos.debug.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libgodot_tdlib_debug.dylib"
+macos.release.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib.dylib"
+macos.release.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib.dylib"
+macos.debug.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib_debug.dylib"
+macos.debug.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib_debug.dylib"
 android.debug.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_android_arm64/libgodot_tdlib_debug.so"
 android.release.arm64 = "res://../addons/godot-tdlib/bin/godot_tdlib_android_arm64/libgodot_tdlib.so"
 android.debug.x86_64 = "res://../addons/godot-tdlib/bin/godot_tdlib_android_x86_64/libgodot_tdlib_debug.so"
@@ -37,7 +39,10 @@ linux.x86_64 = {
     "res://../addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libtdjson.so.1.8.71": ""
 }
 macos.arm64 = {
-    "res://../addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libtdjson.1.8.71.dylib": ""
+    "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libtdjson.1.8.71.dylib": ""
+}
+macos.x86_64 = {
+    "res://../addons/godot-tdlib/bin/godot_tdlib_macos_universal/libtdjson.1.8.71.dylib": ""
 }
 android.arm64 = {
     "res://../addons/godot-tdlib/bin/godot_tdlib_android_arm64/libtdjson.so": ""

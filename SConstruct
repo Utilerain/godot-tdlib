@@ -31,12 +31,15 @@ if target_os == "android":
     if env["arch"] in android_archs:
         tdlib_lib_path = "thirdparty/tdlib_android/builds/tdlib/libs/{}".format(android_archs[env["arch"]])
 elif target_os == "macos":
-    # godot-cpp defaults macOS builds to "universal", but the prebuilt TDLib libraries are
-    # single-arch (CI builds the native arm64 variant). Fall back to arm64 when no
-    # universal TDLib build is present, and name the output directory after the TDLib arch.
+    # godot-cpp defaults macOS builds to "universal". Prefer the universal TDLib
+    # libraries when present; fall back to the single-arch arm64 build otherwise
+    # (and let a universal TDLib build cover an arm64-only request).
     if tdlib_arch == "universal" and not os.path.isdir("thirdparty/tdlib_macos_universal/include"):
         tdlib_arch = "arm64"
         print("Note: no universal TDLib build found, linking the arm64 TDLib libraries.")
+    elif tdlib_arch == "arm64" and not os.path.isdir("thirdparty/tdlib_macos_arm64/include") and os.path.isdir("thirdparty/tdlib_macos_universal/include"):
+        tdlib_arch = "universal"
+        print("Note: no arm64-only TDLib build found, linking the universal TDLib libraries.")
     tdlib_include = "thirdparty/tdlib_macos_{}/include".format(tdlib_arch)
     tdlib_lib_path = "thirdparty/tdlib_macos_{}/lib".format(tdlib_arch)
 else:

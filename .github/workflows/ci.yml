@@ -284,13 +284,13 @@ jobs:
       - name: Cache TDLib build
         uses: actions/cache@v4
         with:
-          path: thirdparty/tdlib_macos_arm64
-          key: tdlib-macos-v1-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
+          path: thirdparty/tdlib_macos_universal
+          key: tdlib-macos-v2-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
 
       - name: Build TDLib
         working-directory: thirdparty
         run: |
-          if ! ls tdlib_macos_*/lib/libtdjson*.dylib >/dev/null 2>&1; then
+          if ! ls tdlib_macos_universal/lib/libtdjson*.dylib >/dev/null 2>&1; then
             bash ./build_macos.sh
           else
             echo "Using cached macOS TDLib build"
@@ -299,7 +299,7 @@ jobs:
       - name: Upload TDLib
         uses: actions/upload-artifact@v4
         with:
-          path: thirdparty/tdlib_macos_arm64
+          path: thirdparty/tdlib_macos_universal
           name: tdlib-macos
 
   macos:
@@ -327,8 +327,8 @@ jobs:
       - name: Restore TDLib cache
         uses: actions/cache/restore@v4
         with:
-          path: thirdparty/tdlib_macos_arm64
-          key: tdlib-macos-v1-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
+          path: thirdparty/tdlib_macos_universal
+          key: tdlib-macos-v2-${{ hashFiles('thirdparty/build_macos.sh', '.td-ref.txt') }}
           fail-on-cache-miss: true
 
       - name: Restore SCons Cache
@@ -345,14 +345,14 @@ jobs:
 
       - name: Build GDExtension
         run: |
-          scons -j"$(sysctl -n hw.ncpu)" platform=macos arch=arm64 target=template_debug
-          scons -j"$(sysctl -n hw.ncpu)" platform=macos arch=arm64 target=template_release
+          scons -j"$(sysctl -n hw.ncpu)" platform=macos target=template_debug
+          scons -j"$(sysctl -n hw.ncpu)" platform=macos target=template_release
 
       - name: Upload GDExtension
         uses: actions/upload-artifact@v4
         with:
           name: godot-tdlib-macos-debug-release
-          path: addons/godot-tdlib/bin/godot_tdlib_macos_arm64/*
+          path: addons/godot-tdlib/bin/godot_tdlib_macos_universal/*
           if-no-files-found: error
 
       - name: Download Godot
@@ -366,16 +366,16 @@ jobs:
       - name: Run headless tests
         timeout-minutes: 5
         run: |
-          if [ ! -f addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libgodot_tdlib_debug.dylib ]; then
+          if [ ! -f addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib_debug.dylib ]; then
             echo "macOS GDExtension file is missing: libgodot_tdlib_debug.dylib"
             exit 1
           fi
-          if ! ls addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libtdjson*.dylib >/dev/null 2>&1; then
+          if ! ls addons/godot-tdlib/bin/godot_tdlib_macos_universal/libtdjson*.dylib >/dev/null 2>&1; then
             echo "macOS TDLib dylib is missing in the GDExtension bin directory"
             exit 1
           fi
           echo "macOS GDExtension dependencies:"
-          otool -L addons/godot-tdlib/bin/godot_tdlib_macos_arm64/libgodot_tdlib_debug.dylib
+          otool -L addons/godot-tdlib/bin/godot_tdlib_macos_universal/libgodot_tdlib_debug.dylib
           ./godot-ci/Godot.app/Contents/MacOS/Godot --path ./tests --headless --audio-driver Dummy --display-driver headless || LASTERRCODE=$?
 
           if [ "${LASTERRCODE:-0}" -eq 134 ]; then
@@ -544,7 +544,7 @@ jobs:
           uses: actions/download-artifact@v4
           with:
             name: tdlib-macos
-            path: thirdparty/tdlib_macos_arm64
+            path: thirdparty/tdlib_macos_universal
 
         - name: Download Android TDLib
           uses: actions/download-artifact@v4
@@ -602,7 +602,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: godot-tdlib-macos-debug-release
-          path: addons/godot-tdlib/bin/godot_tdlib_macos_arm64
+          path: addons/godot-tdlib/bin/godot_tdlib_macos_universal
 
       - name: Download Android GDExtension
         uses: actions/download-artifact@v4

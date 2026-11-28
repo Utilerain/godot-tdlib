@@ -17,6 +17,7 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ### Added
 
+- Universal (arm64 + x86_64) macOS binaries: TDLib is built per-architecture and merged with `lipo`, and the GDExtension uses godot-cpp's default `universal` architecture.
 - macOS build instructions in the README.
 
 ## [1.3.0-1.8.71] - 2026-11-28

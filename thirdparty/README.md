@@ -39,7 +39,7 @@ Here is complete instruction for TDLib binaries building:
 ```
 sh ./build_macos.sh
 ```
-The script builds for the machine's native architecture and installs the result into `tdlib_macos_<arch>/`.
+The script builds arm64 and x86_64 variants and installs the universal result (merged with `lipo`) into `tdlib_macos_universal/`.
 
 ### Android
 
