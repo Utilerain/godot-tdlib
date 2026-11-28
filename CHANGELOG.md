@@ -8,6 +8,17 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ## [Unreleased]
 
+## [1.3.1-1.8.71] - 2026-11-28
+
+### Fixed
+
+- The release archive now extracts into `addons/godot-tdlib/` (drop-in into a Godot project) and includes the Android GDExtension binaries for all four ABIs, matching earlier releases.
+- The macOS addon ships only the versioned `libtdjson.<version>.dylib` — the unversioned link-time copy was ~24 MB of dead weight in the archive.
+
+### Added
+
+- macOS build instructions in the README.
+
 ## [1.3.0-1.8.71] - 2026-11-28
 
 ### Breaking
