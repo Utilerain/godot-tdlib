@@ -33,6 +33,8 @@ namespace godot
 
     private:
         int _client_id = 0;
-        void _set_bot_token(Dictionary p_response, Dictionary p_parameters);
+        void _process_response(Dictionary p_response);
+        String _bot_token;
+        bool _bot_token_pending = false;
     };
 }

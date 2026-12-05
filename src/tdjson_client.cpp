@@ -27,42 +27,47 @@ int TdJsonClient::get_client_id()
 void TdJsonClient::_on_response(Dictionary p_response)
 {
     godot::UtilityFunctions::print_verbose("TdJsonClient::_on_response: ", p_response);
-    int _id = p_response.get("@client_id", 0);
-    if (_client_id == 0 || _id != _client_id)
-    {
-        return;
-    }
-    call_deferred("emit_signal", "response_received", _client_id, p_response);
+    call_deferred("_process_response", p_response);
 }
 
-void TdJsonClient::_set_bot_token(Dictionary p_response, Dictionary p_parameters)
+void TdJsonClient::_process_response(Dictionary p_response)
 {
-    String _type = p_response.get("@type", "");
-    if (_type != "updateAuthorizationState")
+    int response_client_id = p_response.get("@client_id", 0);
+    if (_client_id == 0 || response_client_id != _client_id)
     {
         return;
     }
 
-    Dictionary _auth_state = p_response.get("authorization_state", Dictionary());
-    String _auth_type = _auth_state.get("@type", "");
-
-    if (_auth_type != "authorizationStateWaitPhoneNumber")
+    Dictionary auth_state = p_response.get("authorization_state", Dictionary());
+    if (_bot_token_pending &&
+        (String)p_response.get("@type", "") == "updateAuthorizationState" &&
+        (String)auth_state.get("@type", "") == "authorizationStateWaitPhoneNumber")
     {
-        return;
+        Dictionary request;
+        request["@type"] = "checkAuthenticationBotToken";
+        request["token"] = _bot_token;
+        _bot_token_pending = false;
+        send(request);
     }
 
-    send(p_parameters);
-    disconnect("response_received", Callable(this, "_set_bot_token"));
+    emit_signal("response_received", _client_id, p_response);
 }
 
 // Sets the bot token for the TDLib client. Can be used instead of user authentication. The bot token can be obtained from @BotFather.
 void TdJsonClient::set_bot_token(String p_bot_token)
 {
-    Dictionary _req;
-    _req["@type"] = "checkAuthenticationBotToken";
-    _req["token"] = p_bot_token;
-
-    connect("response_received", Callable(this, "_set_bot_token").bind(_req));
+    if (p_bot_token.is_empty())
+    {
+        godot::UtilityFunctions::push_error("TdJsonClient::set_bot_token: bot token is empty");
+        return;
+    }
+    if (_bot_token_pending)
+    {
+        godot::UtilityFunctions::push_error("TdJsonClient::set_bot_token: bot token is already pending");
+        return;
+    }
+    _bot_token = p_bot_token;
+    _bot_token_pending = true;
 }
 
 // Sets the TDLib parameters for this client. The request is stored and sent automatically (once)
@@ -141,7 +146,7 @@ void TdJsonClient::_bind_methods()
     ClassDB::bind_method(D_METHOD("close"), &TdJsonClient::close);
 
     // private methods
-    ClassDB::bind_method(D_METHOD("_set_bot_token", "p_response", "p_parameters"), &TdJsonClient::_set_bot_token);
+    ClassDB::bind_method(D_METHOD("_process_response", "p_response"), &TdJsonClient::_process_response);
 
     // static methods
     ClassDB::bind_static_method("TdJsonClient", D_METHOD("create"), &TdJsonClient::create);

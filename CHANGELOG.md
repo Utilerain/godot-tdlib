@@ -8,6 +8,10 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Bot-token authentication now processes authorization updates on the main thread, avoiding races with `set_bot_token()` and sending the token only once.
+
 ## [1.3.1-1.8.71] - 2026-11-28
 
 ### Fixed
