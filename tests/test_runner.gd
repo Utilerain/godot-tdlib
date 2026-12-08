@@ -1,6 +1,6 @@
 extends Node
 
-const TDLIB_VERSION = "1.8.71"
+const TDLIB_VERSION = "1.8.72"
 
 var failures := 0
 var received_count := 0
