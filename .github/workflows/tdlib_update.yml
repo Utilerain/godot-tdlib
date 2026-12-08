@@ -56,7 +56,8 @@ jobs:
           LATEST="${{ steps.detect.outputs.latest }}"
           sed -i "s/^tdlib_version = \".*\"$/tdlib_version = \"${LATEST}\"/" SConstruct
           sed -i "s/^const TDLIB_VERSION = \".*\"$/const TDLIB_VERSION = \"${LATEST}\"/" tests/test_runner.gd
-          sed -i "s/libtdjson\.so\.[0-9][0-9.]*/libtdjson.so.${LATEST}/g" .github/workflows/ci.yml \
+          # CI reads the Linux library version from SConstruct, so this bot need not edit workflow files.
+          sed -i "s/libtdjson\.so\.[0-9][0-9.]*/libtdjson.so.${LATEST}/g" \
             addons/godot-tdlib/telegram.gdextension example/addons/godot-tdlib/telegram.gdextension tests/addons/godot-tdlib/telegram.gdextension
           sed -i "s/libtdjson\.[0-9][0-9.]*\.dylib/libtdjson.${LATEST}.dylib/g" \
             addons/godot-tdlib/telegram.gdextension example/addons/godot-tdlib/telegram.gdextension tests/addons/godot-tdlib/telegram.gdextension

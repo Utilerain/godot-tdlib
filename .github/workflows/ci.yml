@@ -238,9 +238,14 @@ jobs:
       - name: Run headless tests
         timeout-minutes: 5
         run: |
+          tdlib_version=$(sed -n 's/^tdlib_version = "\(.*\)"$/\1/p' SConstruct)
+          if [[ -z "$tdlib_version" ]]; then
+            echo "Could not read tdlib_version from SConstruct"
+            exit 1
+          fi
           required_files=(
             addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libgodot_tdlib_debug.so
-            addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libtdjson.so.1.8.71
+            "addons/godot-tdlib/bin/godot_tdlib_linux_x86_64/libtdjson.so.${tdlib_version}"
           )
           for file in "${required_files[@]}"; do
             if [ ! -f "$file" ]; then

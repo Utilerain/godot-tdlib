@@ -4,7 +4,6 @@
 Sources checked (all must report the same version):
   * SConstruct                              -> tdlib_version
   * tests/test_runner.gd                    -> TDLIB_VERSION
-  * .github/workflows/ci.yml                -> libtdjson.so.X.Y.Z
   * addons/godot-tdlib/telegram.gdextension -> libtdjson.so.X.Y.Z
   * thirdparty/td/CMakeLists.txt            -> project(TDLib VERSION X.Y.Z)
 """
@@ -42,7 +41,6 @@ def main() -> int:
             print(f"  OK {name}: {version}")
 
     check("tests/test_runner.gd", r'const TDLIB_VERSION\s*=\s*"([^"]+)"', read("tests/test_runner.gd"))
-    check(".github/workflows/ci.yml", r"libtdjson\.(?:so\.)?(\d+(?:\.\d+)*)", read(".github/workflows/ci.yml"))
     for gdextension in (
         "addons/godot-tdlib/telegram.gdextension",
         "example/addons/godot-tdlib/telegram.gdextension",
