@@ -2854,7 +2854,7 @@ class authorizationStateWaitRegistration final : public AuthorizationState {
   }
 
  public:
-  /// Telegram terms of service.
+  /// Telegram terms of service; may be null if there are no terms of service to accept.
   object_ptr<termsOfService> terms_of_service_;
 
   /**
@@ -2865,7 +2865,7 @@ class authorizationStateWaitRegistration final : public AuthorizationState {
   /**
    * The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data.
    *
-   * \param[in] terms_of_service_ Telegram terms of service.
+   * \param[in] terms_of_service_ Telegram terms of service; may be null if there are no terms of service to accept.
    */
   explicit authorizationStateWaitRegistration(object_ptr<termsOfService> &&terms_of_service_);
 
@@ -4799,6 +4799,8 @@ class botCommand;
 
 class botMenuButton;
 
+class botProfileWidget;
+
 class botVerificationParameters;
 
 class chatAdministratorRights;
@@ -4856,6 +4858,8 @@ class botInfo final : public Object {
   bool can_manage_emoji_status_;
   /// True, if the bot has media previews.
   bool has_media_previews_;
+  /// Widget that must be shown instead of the bot's profile; may be null if none.
+  object_ptr<botProfileWidget> profile_widget_;
   /// The internal link that can be used to edit bot commands; may be null.
   object_ptr<InternalLinkType> edit_commands_link_;
   /// The internal link that can be used to edit the bot description; may be null.
@@ -4892,15 +4896,16 @@ class botInfo final : public Object {
    * \param[in] can_get_revenue_statistics_ True, if the bot's revenue statistics are available to the current user.
    * \param[in] can_manage_emoji_status_ True, if the bot can manage the emoji status of the current user.
    * \param[in] has_media_previews_ True, if the bot has media previews.
+   * \param[in] profile_widget_ Widget that must be shown instead of the bot's profile; may be null if none.
    * \param[in] edit_commands_link_ The internal link that can be used to edit bot commands; may be null.
    * \param[in] edit_description_link_ The internal link that can be used to edit the bot description; may be null.
    * \param[in] edit_description_media_link_ The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null.
    * \param[in] edit_settings_link_ The internal link that can be used to edit bot settings; may be null.
    */
-  botInfo(string const &short_description_, string const &description_, object_ptr<photo> &&photo_, object_ptr<animation> &&animation_, int53 manager_bot_user_id_, object_ptr<botMenuButton> &&menu_button_, array<object_ptr<botCommand>> &&commands_, string const &privacy_policy_url_, object_ptr<chatAdministratorRights> &&default_group_administrator_rights_, object_ptr<chatAdministratorRights> &&default_channel_administrator_rights_, object_ptr<affiliateProgramInfo> &&affiliate_program_, int32 web_app_background_light_color_, int32 web_app_background_dark_color_, int32 web_app_header_light_color_, int32 web_app_header_dark_color_, object_ptr<botVerificationParameters> &&verification_parameters_, bool can_get_revenue_statistics_, bool can_manage_emoji_status_, bool has_media_previews_, object_ptr<InternalLinkType> &&edit_commands_link_, object_ptr<InternalLinkType> &&edit_description_link_, object_ptr<InternalLinkType> &&edit_description_media_link_, object_ptr<InternalLinkType> &&edit_settings_link_);
+  botInfo(string const &short_description_, string const &description_, object_ptr<photo> &&photo_, object_ptr<animation> &&animation_, int53 manager_bot_user_id_, object_ptr<botMenuButton> &&menu_button_, array<object_ptr<botCommand>> &&commands_, string const &privacy_policy_url_, object_ptr<chatAdministratorRights> &&default_group_administrator_rights_, object_ptr<chatAdministratorRights> &&default_channel_administrator_rights_, object_ptr<affiliateProgramInfo> &&affiliate_program_, int32 web_app_background_light_color_, int32 web_app_background_dark_color_, int32 web_app_header_light_color_, int32 web_app_header_dark_color_, object_ptr<botVerificationParameters> &&verification_parameters_, bool can_get_revenue_statistics_, bool can_manage_emoji_status_, bool has_media_previews_, object_ptr<botProfileWidget> &&profile_widget_, object_ptr<InternalLinkType> &&edit_commands_link_, object_ptr<InternalLinkType> &&edit_description_link_, object_ptr<InternalLinkType> &&edit_description_media_link_, object_ptr<InternalLinkType> &&edit_settings_link_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -586441582;
+  static const std::int32_t ID = -228023156;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -5072,6 +5077,60 @@ class botMenuButton final : public Object {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -944407322;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a widget that must be shown instead of the bot's profile.
+ */
+class botProfileWidget final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// HTML code of the widget.
+  string html_;
+  /// Public data of the widget.
+  string public_data_;
+  /// Data of the widget that is specific to the current user.
+  string chat_data_;
+  /// True, if the current user has started the bot. If false, then the widget must be initialized without information about the current user and their TON wallet, and can_send_queries is always false.
+  bool is_bot_started_;
+  /// True, if the widget can send queries to the bot.
+  bool can_send_queries_;
+  /// True, if the widget can send queries to the bot in the background.
+  bool can_send_background_queries_;
+
+  /**
+   * Describes a widget that must be shown instead of the bot's profile.
+   */
+  botProfileWidget();
+
+  /**
+   * Describes a widget that must be shown instead of the bot's profile.
+   *
+   * \param[in] html_ HTML code of the widget.
+   * \param[in] public_data_ Public data of the widget.
+   * \param[in] chat_data_ Data of the widget that is specific to the current user.
+   * \param[in] is_bot_started_ True, if the current user has started the bot. If false, then the widget must be initialized without information about the current user and their TON wallet, and can_send_queries is always false.
+   * \param[in] can_send_queries_ True, if the widget can send queries to the bot.
+   * \param[in] can_send_background_queries_ True, if the widget can send queries to the bot in the background.
+   */
+  botProfileWidget(string const &html_, string const &public_data_, string const &chat_data_, bool is_bot_started_, bool can_send_queries_, bool can_send_background_queries_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -402520087;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -7968,6 +8027,50 @@ class callId final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class document;
+
+/**
+ * Describes a model for recovery of lost packets in calls.
+ */
+class callPacketRecoveryModel final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Version of the model.
+  int32 version_;
+  /// File with the model.
+  object_ptr<document> model_;
+
+  /**
+   * Describes a model for recovery of lost packets in calls.
+   */
+  callPacketRecoveryModel();
+
+  /**
+   * Describes a model for recovery of lost packets in calls.
+   *
+   * \param[in] version_ Version of the model.
+   * \param[in] model_ File with the model.
+   */
+  callPacketRecoveryModel(int32 version_, object_ptr<document> &&model_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1560142125;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 /**
  * This class is an abstract base class.
  * Describes the exact type of problem with a call.
@@ -9591,6 +9694,8 @@ class chat final : public Object {
   bool is_translatable_;
   /// True, if the chat is marked as unread.
   bool is_marked_as_unread_;
+  /// True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
+  bool is_marked_as_spam_;
   /// True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
   bool view_as_topics_;
   /// True, if the chat has scheduled messages.
@@ -9672,6 +9777,7 @@ class chat final : public Object {
    * \param[in] has_protected_content_ True, if chat content can't be saved locally, forwarded, or copied.
    * \param[in] is_translatable_ True, if translation of all messages in the chat must be suggested to the user.
    * \param[in] is_marked_as_unread_ True, if the chat is marked as unread.
+   * \param[in] is_marked_as_spam_ True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
    * \param[in] view_as_topics_ True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
    * \param[in] has_scheduled_messages_ True, if the chat has scheduled messages.
    * \param[in] has_welcome_messages_ True, if the chat has welcome messages; for chat administrators with can_change_info administrator right only.
@@ -9700,10 +9806,10 @@ class chat final : public Object {
    * \param[in] text_composition_parameters_ Default parameters for text composition with AI in the chat; may be null if none.
    * \param[in] client_data_ Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used.
    */
-  chat(int53 id_, object_ptr<ChatType> &&type_, string const &title_, object_ptr<chatPhotoInfo> &&photo_, int32 accent_color_id_, int64 background_custom_emoji_id_, object_ptr<upgradedGiftColors> &&upgraded_gift_colors_, int32 profile_accent_color_id_, int64 profile_background_custom_emoji_id_, object_ptr<chatPermissions> &&permissions_, object_ptr<message> &&last_message_, array<object_ptr<chatPosition>> &&positions_, array<object_ptr<ChatList>> &&chat_lists_, object_ptr<MessageSender> &&message_sender_id_, object_ptr<BlockList> &&block_list_, bool has_protected_content_, bool is_translatable_, bool is_marked_as_unread_, bool view_as_topics_, bool has_scheduled_messages_, bool has_welcome_messages_, bool can_be_deleted_only_for_self_, bool can_be_deleted_for_all_users_, bool can_be_reported_, bool default_disable_notification_, int32 unread_count_, int53 last_read_inbox_message_id_, int53 last_read_outbox_message_id_, int32 unread_mention_count_, int32 unread_reaction_count_, int32 unread_poll_vote_count_, object_ptr<chatNotificationSettings> &&notification_settings_, object_ptr<ChatAvailableReactions> &&available_reactions_, int32 message_auto_delete_time_, object_ptr<emojiStatus> &&emoji_status_, object_ptr<chatBackground> &&background_, object_ptr<ChatTheme> &&theme_, object_ptr<ChatActionBar> &&action_bar_, object_ptr<businessBotManageBar> &&business_bot_manage_bar_, object_ptr<videoChat> &&video_chat_, object_ptr<chatJoinRequestsInfo> &&pending_join_requests_, int53 reply_markup_message_id_, object_ptr<draftMessage> &&draft_message_, object_ptr<textCompositionParameters> &&text_composition_parameters_, string const &client_data_);
+  chat(int53 id_, object_ptr<ChatType> &&type_, string const &title_, object_ptr<chatPhotoInfo> &&photo_, int32 accent_color_id_, int64 background_custom_emoji_id_, object_ptr<upgradedGiftColors> &&upgraded_gift_colors_, int32 profile_accent_color_id_, int64 profile_background_custom_emoji_id_, object_ptr<chatPermissions> &&permissions_, object_ptr<message> &&last_message_, array<object_ptr<chatPosition>> &&positions_, array<object_ptr<ChatList>> &&chat_lists_, object_ptr<MessageSender> &&message_sender_id_, object_ptr<BlockList> &&block_list_, bool has_protected_content_, bool is_translatable_, bool is_marked_as_unread_, bool is_marked_as_spam_, bool view_as_topics_, bool has_scheduled_messages_, bool has_welcome_messages_, bool can_be_deleted_only_for_self_, bool can_be_deleted_for_all_users_, bool can_be_reported_, bool default_disable_notification_, int32 unread_count_, int53 last_read_inbox_message_id_, int53 last_read_outbox_message_id_, int32 unread_mention_count_, int32 unread_reaction_count_, int32 unread_poll_vote_count_, object_ptr<chatNotificationSettings> &&notification_settings_, object_ptr<ChatAvailableReactions> &&available_reactions_, int32 message_auto_delete_time_, object_ptr<emojiStatus> &&emoji_status_, object_ptr<chatBackground> &&background_, object_ptr<ChatTheme> &&theme_, object_ptr<ChatActionBar> &&action_bar_, object_ptr<businessBotManageBar> &&business_bot_manage_bar_, object_ptr<videoChat> &&video_chat_, object_ptr<chatJoinRequestsInfo> &&pending_join_requests_, int53 reply_markup_message_id_, object_ptr<draftMessage> &&draft_message_, object_ptr<textCompositionParameters> &&text_composition_parameters_, string const &client_data_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 765433541;
+  static const std::int32_t ID = 514365315;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -18484,6 +18590,50 @@ class communityAddChatRequests final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class CommunityMemberStatus;
+
+/**
+ * Describes an administrator of a community.
+ */
+class communityAdministrator final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the user.
+  int53 user_id_;
+  /// Status of the user in the community; communityMemberStatusCreator or communityMemberStatusAdministrator.
+  object_ptr<CommunityMemberStatus> status_;
+
+  /**
+   * Describes an administrator of a community.
+   */
+  communityAdministrator();
+
+  /**
+   * Describes an administrator of a community.
+   *
+   * \param[in] user_id_ Identifier of the user.
+   * \param[in] status_ Status of the user in the community; communityMemberStatusCreator or communityMemberStatusAdministrator.
+   */
+  communityAdministrator(int53 user_id_, object_ptr<CommunityMemberStatus> &&status_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1126693316;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 /**
  * Describes rights of the administrator in a community.
  */
@@ -18526,6 +18676,138 @@ class communityAdministratorRights final : public Object {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -954068218;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityAdministrator;
+
+/**
+ * Represents a list of administrators of a community.
+ */
+class communityAdministrators final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// List of the administrators.
+  array<object_ptr<communityAdministrator>> administrators_;
+
+  /**
+   * Represents a list of administrators of a community.
+   */
+  communityAdministrators();
+
+  /**
+   * Represents a list of administrators of a community.
+   *
+   * \param[in] administrators_ List of the administrators.
+   */
+  explicit communityAdministrators(array<object_ptr<communityAdministrator>> &&administrators_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1708062536;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class MessageSender;
+
+/**
+ * Describes a member banned in a community.
+ */
+class communityBannedMember final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the banned member.
+  object_ptr<MessageSender> member_id_;
+  /// Identifier of the user who banned the member.
+  int53 banned_by_user_id_;
+  /// Point in time (Unix timestamp) when the member was banned.
+  int32 ban_date_;
+
+  /**
+   * Describes a member banned in a community.
+   */
+  communityBannedMember();
+
+  /**
+   * Describes a member banned in a community.
+   *
+   * \param[in] member_id_ Identifier of the banned member.
+   * \param[in] banned_by_user_id_ Identifier of the user who banned the member.
+   * \param[in] ban_date_ Point in time (Unix timestamp) when the member was banned.
+   */
+  communityBannedMember(object_ptr<MessageSender> &&member_id_, int53 banned_by_user_id_, int32 ban_date_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -954164280;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityBannedMember;
+
+/**
+ * Represents a list of members banned in a community.
+ */
+class communityBannedMembers final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Approximate total number of banned members found.
+  int32 total_count_;
+  /// List of the banned members.
+  array<object_ptr<communityBannedMember>> members_;
+
+  /**
+   * Represents a list of members banned in a community.
+   */
+  communityBannedMembers();
+
+  /**
+   * Represents a list of members banned in a community.
+   *
+   * \param[in] total_count_ Approximate total number of banned members found.
+   * \param[in] members_ List of the banned members.
+   */
+  communityBannedMembers(int32 total_count_, array<object_ptr<communityBannedMember>> &&members_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -370599715;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -18599,7 +18881,7 @@ class communityFullInfo final : public Object {
   }
 
  public:
-  /// Photo of the community.
+  /// Photo of the community; may be null.
   object_ptr<chatPhoto> photo_;
   /// Chats belonging to the community.
   array<object_ptr<communityChat>> chats_;
@@ -18620,7 +18902,7 @@ class communityFullInfo final : public Object {
   /**
    * Contains full information about a community.
    *
-   * \param[in] photo_ Photo of the community.
+   * \param[in] photo_ Photo of the community; may be null.
    * \param[in] chats_ Chats belonging to the community.
    * \param[in] administrator_count_ Number of privileged users in the community; 0 if the current user isn't an administrator of the community.
    * \param[in] banned_count_ Number of users banned from the community; 0 if the current user isn't an administrator of the community.
@@ -20202,7 +20484,7 @@ class dateTimePartPrecisionShort final : public DateTimePartPrecision {
 };
 
 /**
- * Show the date or time in a long way (March 17, 2022 or 22:45:00.)
+ * Show the date or time in a long way (March 17, 2022 or 22:45:00).
  */
 class dateTimePartPrecisionLong final : public DateTimePartPrecision {
   /**
@@ -20216,7 +20498,7 @@ class dateTimePartPrecisionLong final : public DateTimePartPrecision {
  public:
 
   /**
-   * Show the date or time in a long way (March 17, 2022 or 22:45:00.)
+   * Show the date or time in a long way (March 17, 2022 or 22:45:00).
    */
   dateTimePartPrecisionLong();
 
@@ -25230,6 +25512,8 @@ class gift final : public Object {
   bool is_for_birthday_;
   /// True, if the gift can be bought only by Telegram Premium subscribers.
   bool is_premium_;
+  /// True, if the gift is new and must be marked with a &quot;NEW&quot; badge.
+  bool is_new_;
   /// Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly.
   object_ptr<giftAuction> auction_info_;
   /// Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now.
@@ -25263,6 +25547,7 @@ class gift final : public Object {
    * \param[in] has_colors_ True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview.
    * \param[in] is_for_birthday_ True, if the gift is a birthday gift.
    * \param[in] is_premium_ True, if the gift can be bought only by Telegram Premium subscribers.
+   * \param[in] is_new_ True, if the gift is new and must be marked with a &quot;NEW&quot; badge.
    * \param[in] auction_info_ Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly.
    * \param[in] next_send_date_ Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now.
    * \param[in] user_limits_ Number of times the gift can be purchased by the current user; may be null if not limited.
@@ -25271,10 +25556,10 @@ class gift final : public Object {
    * \param[in] first_send_date_ Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only.
    * \param[in] last_send_date_ Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only.
    */
-  gift(int64 id_, int53 publisher_chat_id_, object_ptr<sticker> &&sticker_, int53 star_count_, int53 default_sell_star_count_, int53 upgrade_star_count_, int32 upgrade_variant_count_, bool has_colors_, bool is_for_birthday_, bool is_premium_, object_ptr<giftAuction> &&auction_info_, int32 next_send_date_, object_ptr<giftPurchaseLimits> &&user_limits_, object_ptr<giftPurchaseLimits> &&overall_limits_, object_ptr<giftBackground> &&background_, int32 first_send_date_, int32 last_send_date_);
+  gift(int64 id_, int53 publisher_chat_id_, object_ptr<sticker> &&sticker_, int53 star_count_, int53 default_sell_star_count_, int53 upgrade_star_count_, int32 upgrade_variant_count_, bool has_colors_, bool is_for_birthday_, bool is_premium_, bool is_new_, object_ptr<giftAuction> &&auction_info_, int32 next_send_date_, object_ptr<giftPurchaseLimits> &&user_limits_, object_ptr<giftPurchaseLimits> &&overall_limits_, object_ptr<giftBackground> &&background_, int32 first_send_date_, int32 last_send_date_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 1567244615;
+  static const std::int32_t ID = -92960776;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -26165,7 +26450,7 @@ class tonWalletMessage;
 
 /**
  * This class is an abstract base class.
- * Describes a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift on-chain, put it up for sale, change its price, or cancel its sale.
+ * Describes a transaction that must be sent from the TON wallet of the current user.
  */
 class GiftOnChainSaleTransaction: public Object {
  public:
@@ -26901,7 +27186,7 @@ class giftsForResale final : public Object {
   }
 
  public:
-  /// Total number of gifts found.
+  /// Approximate total number of gifts found.
   int32 total_count_;
   /// The gifts.
   array<object_ptr<giftForResale>> gifts_;
@@ -26922,7 +27207,7 @@ class giftsForResale final : public Object {
   /**
    * Describes gifts available for resale.
    *
-   * \param[in] total_count_ Total number of gifts found.
+   * \param[in] total_count_ Approximate total number of gifts found.
    * \param[in] gifts_ The gifts.
    * \param[in] models_ Available models; for searchGiftsForResale requests without offset and attributes only.
    * \param[in] symbols_ Available symbols; for searchGiftsForResale requests without offset and attributes only.
@@ -37105,7 +37390,7 @@ class inputSuggestedPostInfo final : public Object {
   }
 
  public:
-  /// Price of the suggested post; pass null to suggest a post without payment. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
+  /// Price of the suggested post; pass null to suggest a post without payment; suggestedPostPriceGram isn't supported. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
   object_ptr<SuggestedPostPrice> price_;
   /// Point in time (Unix timestamp) when the post is expected to be published; pass 0 if the date isn't restricted. If specified, then the date must be getOption(&quot;suggested_post_send_delay_min&quot;)-getOption(&quot;suggested_post_send_delay_max&quot;) seconds in the future.
   int32 send_date_;
@@ -37118,7 +37403,7 @@ class inputSuggestedPostInfo final : public Object {
   /**
    * Contains information about a post to suggest.
    *
-   * \param[in] price_ Price of the suggested post; pass null to suggest a post without payment. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
+   * \param[in] price_ Price of the suggested post; pass null to suggest a post without payment; suggestedPostPriceGram isn't supported. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
    * \param[in] send_date_ Point in time (Unix timestamp) when the post is expected to be published; pass 0 if the date isn't restricted. If specified, then the date must be getOption(&quot;suggested_post_send_delay_min&quot;)-getOption(&quot;suggested_post_send_delay_max&quot;) seconds in the future.
    */
   inputSuggestedPostInfo(object_ptr<SuggestedPostPrice> &&price_, int32 send_date_);
@@ -41658,7 +41943,7 @@ class linkPreviewTypeApp final : public LinkPreviewType {
   }
 
  public:
-  /// Photo for the app.
+  /// Photo for the app; may be null.
   object_ptr<photo> photo_;
 
   /**
@@ -41669,7 +41954,7 @@ class linkPreviewTypeApp final : public LinkPreviewType {
   /**
    * The link is a link to an app in the App Store or on Google Play.
    *
-   * \param[in] photo_ Photo for the app.
+   * \param[in] photo_ Photo for the app; may be null.
    */
   explicit linkPreviewTypeApp(object_ptr<photo> &&photo_);
 
@@ -51627,6 +51912,66 @@ class messageSourceScreenshot final : public MessageSource {
 };
 
 /**
+ * The message is from the newsfeed, including recommended messages.
+ */
+class messageSourceNewsfeed final : public MessageSource {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The message is from the newsfeed, including recommended messages.
+   */
+  messageSourceNewsfeed();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 201379686;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * The message is from a story; for example, the message was reposted to a story.
+ */
+class messageSourceStory final : public MessageSource {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The message is from a story; for example, the message was reposted to a story.
+   */
+  messageSourceStory();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 2031513870;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * The message is from some other source.
  */
 class messageSourceOther final : public MessageSource {
@@ -52496,6 +52841,668 @@ class newSticker final : public Object {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -2147463841;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class FileType;
+
+/**
+ * This class is an abstract base class.
+ * Describes an action with a message or a chat from the newsfeed that can't be observed by the server.
+ */
+class NewsfeedAction: public Object {
+ public:
+};
+
+/**
+ * The message was shared outside of the app.
+ */
+class newsfeedActionShareMessage final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The message was shared outside of the app.
+   */
+  newsfeedActionShareMessage();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 961955251;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * A link to the message was copied.
+ */
+class newsfeedActionCopyMessageLink final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * A link to the message was copied.
+   */
+  newsfeedActionCopyMessageLink();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1429737588;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * A link from the message was opened.
+ */
+class newsfeedActionOpenLink final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Pass true if the link was opened in the in-app browser; pass false if the link was opened in an external browser.
+  bool is_in_app_;
+
+  /**
+   * A link from the message was opened.
+   */
+  newsfeedActionOpenLink();
+
+  /**
+   * A link from the message was opened.
+   *
+   * \param[in] is_in_app_ Pass true if the link was opened in the in-app browser; pass false if the link was opened in an external browser.
+   */
+  explicit newsfeedActionOpenLink(bool is_in_app_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1622155566;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * A media file from the message was opened.
+ */
+class newsfeedActionOpenMedia final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Type of the opened file; must be one of fileTypeAnimation, fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo, fileTypeVideoNote, or fileTypeVoiceNote.
+  object_ptr<FileType> file_type_;
+
+  /**
+   * A media file from the message was opened.
+   */
+  newsfeedActionOpenMedia();
+
+  /**
+   * A media file from the message was opened.
+   *
+   * \param[in] file_type_ Type of the opened file; must be one of fileTypeAnimation, fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo, fileTypeVideoNote, or fileTypeVoiceNote.
+   */
+  explicit newsfeedActionOpenMedia(object_ptr<FileType> &&file_type_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1138960608;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * The chat was hidden in the newsfeed.
+ */
+class newsfeedActionHideChat final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The chat was hidden in the newsfeed.
+   */
+  newsfeedActionHideChat();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -2121453993;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * The chat was opened from the newsfeed.
+ */
+class newsfeedActionOpenChat final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The chat was opened from the newsfeed.
+   */
+  newsfeedActionOpenChat();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 2027328975;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * The message was opened in the chat.
+ */
+class newsfeedActionOpenMessage final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * The message was opened in the chat.
+   */
+  newsfeedActionOpenMessage();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1016360307;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * An Instant View of a link from the message was opened.
+ */
+class newsfeedActionOpenInstantView final : public NewsfeedAction {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * An Instant View of a link from the message was opened.
+   */
+  newsfeedActionOpenInstantView();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 822765576;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedInterestCategory;
+
+/**
+ * Contains a list of interest categories.
+ */
+class newsfeedInterestCategories final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// List of available interest categories.
+  array<object_ptr<newsfeedInterestCategory>> categories_;
+  /// Identifiers of the interest categories chosen by the current user.
+  array<int32> selected_category_ids_;
+
+  /**
+   * Contains a list of interest categories.
+   */
+  newsfeedInterestCategories();
+
+  /**
+   * Contains a list of interest categories.
+   *
+   * \param[in] categories_ List of available interest categories.
+   * \param[in] selected_category_ids_ Identifiers of the interest categories chosen by the current user.
+   */
+  newsfeedInterestCategories(array<object_ptr<newsfeedInterestCategory>> &&categories_, array<int32> &&selected_category_ids_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -693437440;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes an interest category used to recommend messages for the newsfeed.
+ */
+class newsfeedInterestCategory final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Unique identifier of the category.
+  int32 id_;
+  /// Title of the category.
+  string title_;
+  /// Emoji corresponding to the category; may be empty.
+  string emoji_;
+  /// Identifier of the custom emoji corresponding to the category; 0 if none.
+  int64 custom_emoji_id_;
+
+  /**
+   * Describes an interest category used to recommend messages for the newsfeed.
+   */
+  newsfeedInterestCategory();
+
+  /**
+   * Describes an interest category used to recommend messages for the newsfeed.
+   *
+   * \param[in] id_ Unique identifier of the category.
+   * \param[in] title_ Title of the category.
+   * \param[in] emoji_ Emoji corresponding to the category; may be empty.
+   * \param[in] custom_emoji_id_ Identifier of the custom emoji corresponding to the category; 0 if none.
+   */
+  newsfeedInterestCategory(int32 id_, string const &title_, string const &emoji_, int64 custom_emoji_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 632789775;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class message;
+
+/**
+ * This class is an abstract base class.
+ * Describes an item in the list of recommended messages from the newsfeed.
+ */
+class NewsfeedItem: public Object {
+ public:
+};
+
+/**
+ * A message.
+ */
+class newsfeedItemMessage final : public NewsfeedItem {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The message.
+  object_ptr<message> message_;
+  /// 1-based rank of the message in the list of recommended messages.
+  int32 recommendation_rank_;
+
+  /**
+   * A message.
+   */
+  newsfeedItemMessage();
+
+  /**
+   * A message.
+   *
+   * \param[in] message_ The message.
+   * \param[in] recommendation_rank_ 1-based rank of the message in the list of recommended messages.
+   */
+  newsfeedItemMessage(object_ptr<message> &&message_, int32 recommendation_rank_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -659215480;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * An album of messages.
+ */
+class newsfeedItemMessageAlbum final : public NewsfeedItem {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The messages in the album in the order of increasing message identifiers.
+  array<object_ptr<message>> messages_;
+  /// 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks.
+  int32 first_recommendation_rank_;
+
+  /**
+   * An album of messages.
+   */
+  newsfeedItemMessageAlbum();
+
+  /**
+   * An album of messages.
+   *
+   * \param[in] messages_ The messages in the album in the order of increasing message identifiers.
+   * \param[in] first_recommendation_rank_ 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks.
+   */
+  newsfeedItemMessageAlbum(array<object_ptr<message>> &&messages_, int32 first_recommendation_rank_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 149473074;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * A block for choosing interest categories of the user. Use getNewsfeedInterestCategories to get the list of available interest categories.
+ */
+class newsfeedItemInterestCategories final : public NewsfeedItem {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * A block for choosing interest categories of the user. Use getNewsfeedInterestCategories to get the list of available interest categories.
+   */
+  newsfeedItemInterestCategories();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1725218673;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a position in the newsfeed.
+ */
+class newsfeedPosition final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Point in time (Unix timestamp) when the message was sent.
+  int32 date_;
+  /// Identifier of the channel chat that sent the message.
+  int53 chat_id_;
+  /// Identifier of the message.
+  int53 message_id_;
+
+  /**
+   * Describes a position in the newsfeed.
+   */
+  newsfeedPosition();
+
+  /**
+   * Describes a position in the newsfeed.
+   *
+   * \param[in] date_ Point in time (Unix timestamp) when the message was sent.
+   * \param[in] chat_id_ Identifier of the channel chat that sent the message.
+   * \param[in] message_id_ Identifier of the message.
+   */
+  newsfeedPosition(int32 date_, int53 chat_id_, int53 message_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 661342614;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a message recommendation from the newsfeed.
+ */
+class newsfeedRecommendation final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the list of recommendations.
+  int64 recommendation_id_;
+  /// Rank of the recommended message in the list of recommendations.
+  int32 rank_;
+
+  /**
+   * Describes a message recommendation from the newsfeed.
+   */
+  newsfeedRecommendation();
+
+  /**
+   * Describes a message recommendation from the newsfeed.
+   *
+   * \param[in] recommendation_id_ Identifier of the list of recommendations.
+   * \param[in] rank_ Rank of the recommended message in the list of recommendations.
+   */
+  newsfeedRecommendation(int64 recommendation_id_, int32 rank_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 591078619;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class NewsfeedItem;
+
+/**
+ * Contains a list of recommended messages from the newsfeed.
+ */
+class newsfeedRecommendations final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Unique identifier of the list of recommendations.
+  int64 recommendation_id_;
+  /// The list of recommended items.
+  array<object_ptr<NewsfeedItem>> items_;
+
+  /**
+   * Contains a list of recommended messages from the newsfeed.
+   */
+  newsfeedRecommendations();
+
+  /**
+   * Contains a list of recommended messages from the newsfeed.
+   *
+   * \param[in] recommendation_id_ Unique identifier of the list of recommendations.
+   * \param[in] items_ The list of recommended items.
+   */
+  newsfeedRecommendations(int64 recommendation_id_, array<object_ptr<NewsfeedItem>> &&items_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1825688399;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class sponsoredMessage;
+
+/**
+ * Contains a list of sponsored messages to be shown in the newsfeed.
+ */
+class newsfeedSponsoredMessages final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// List of sponsored messages.
+  array<object_ptr<sponsoredMessage>> messages_;
+  /// The minimum number of messages from the newsfeed to be shown before the first sponsored message.
+  int32 messages_before_first_;
+  /// The minimum number of messages from the newsfeed to be shown between sponsored messages. Sponsored messages must be shown at least two screens apart.
+  int32 messages_between_;
+
+  /**
+   * Contains a list of sponsored messages to be shown in the newsfeed.
+   */
+  newsfeedSponsoredMessages();
+
+  /**
+   * Contains a list of sponsored messages to be shown in the newsfeed.
+   *
+   * \param[in] messages_ List of sponsored messages.
+   * \param[in] messages_before_first_ The minimum number of messages from the newsfeed to be shown before the first sponsored message.
+   * \param[in] messages_between_ The minimum number of messages from the newsfeed to be shown between sponsored messages. Sponsored messages must be shown at least two screens apart.
+   */
+  newsfeedSponsoredMessages(array<object_ptr<sponsoredMessage>> &&messages_, int32 messages_before_first_, int32 messages_between_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -684327717;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -72951,11 +73958,11 @@ class sponsoredMessage final : public Object {
   }
 
  public:
-  /// Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+  /// Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages, or unique among all sponsored messages from the newsfeed.
   int53 message_id_;
   /// True, if the message needs to be labeled as &quot;recommended&quot; instead of &quot;sponsored&quot;.
   bool is_recommended_;
-  /// True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
+  /// True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
   bool can_be_reported_;
   /// Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen. The content must be fully downloaded before the message is shown.
   object_ptr<MessageContent> content_;
@@ -72980,9 +73987,9 @@ class sponsoredMessage final : public Object {
   /**
    * Describes a sponsored message.
    *
-   * \param[in] message_id_ Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+   * \param[in] message_id_ Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages, or unique among all sponsored messages from the newsfeed.
    * \param[in] is_recommended_ True, if the message needs to be labeled as &quot;recommended&quot; instead of &quot;sponsored&quot;.
-   * \param[in] can_be_reported_ True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
+   * \param[in] can_be_reported_ True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
    * \param[in] content_ Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen. The content must be fully downloaded before the message is shown.
    * \param[in] sponsor_ Information about the sponsor of the message.
    * \param[in] title_ Title of the sponsored message.
@@ -73697,7 +74704,7 @@ class starSubscriptionTypeBot final : public StarSubscriptionType {
   bool is_canceled_by_bot_;
   /// Subscription invoice title.
   string title_;
-  /// Subscription invoice photo.
+  /// Subscription invoice photo; may be null.
   object_ptr<photo> photo_;
   /// The link to the subscription invoice.
   string invoice_link_;
@@ -73712,7 +74719,7 @@ class starSubscriptionTypeBot final : public StarSubscriptionType {
    *
    * \param[in] is_canceled_by_bot_ True, if the subscription was canceled by the bot and can't be extended.
    * \param[in] title_ Subscription invoice title.
-   * \param[in] photo_ Subscription invoice photo.
+   * \param[in] photo_ Subscription invoice photo; may be null.
    * \param[in] invoice_link_ The link to the subscription invoice.
    */
   starSubscriptionTypeBot(bool is_canceled_by_bot_, string const &title_, object_ptr<photo> &&photo_, string const &invoice_link_);
@@ -79796,7 +80803,7 @@ class suggestedPostPriceGram final : public SuggestedPostPrice {
   }
 
  public:
-  /// The amount of 1/100 of a Gram expected to be paid for the post; getOption(&quot;suggested_post_gram_cent_count_min&quot;)-getOption(&quot;suggested_post_gram_cent_count_max&quot;).
+  /// The amount of 1/100 of a Gram expected to be paid for the post.
   int53 gram_cent_count_;
 
   /**
@@ -79807,7 +80814,7 @@ class suggestedPostPriceGram final : public SuggestedPostPrice {
   /**
    * Describes price of a suggested post in TON Grams.
    *
-   * \param[in] gram_cent_count_ The amount of 1/100 of a Gram expected to be paid for the post; getOption(&quot;suggested_post_gram_cent_count_min&quot;)-getOption(&quot;suggested_post_gram_cent_count_max&quot;).
+   * \param[in] gram_cent_count_ The amount of 1/100 of a Gram expected to be paid for the post.
    */
   explicit suggestedPostPriceGram(int53 gram_cent_count_);
 
@@ -80033,6 +81040,8 @@ class supergroup final : public Object {
   bool sign_messages_;
   /// True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
   bool show_message_sender_;
+  /// True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
+  bool is_hidden_from_chat_lists_;
   /// True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
   bool join_to_send_messages_;
   /// True, if all users directly joining the supergroup need to be approved by supergroup administrators.
@@ -80083,6 +81092,7 @@ class supergroup final : public Object {
    * \param[in] has_location_ True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
    * \param[in] sign_messages_ True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
    * \param[in] show_message_sender_ True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
+   * \param[in] is_hidden_from_chat_lists_ True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
    * \param[in] join_to_send_messages_ True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
    * \param[in] join_by_request_ True, if all users directly joining the supergroup need to be approved by supergroup administrators.
    * \param[in] is_slow_mode_enabled_ True, if the slow mode is enabled in the supergroup.
@@ -80099,10 +81109,10 @@ class supergroup final : public Object {
    * \param[in] paid_message_star_count_ Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message.
    * \param[in] active_story_state_ State of active stories of the supergroup or channel; may be null if there are no active stories.
    */
-  supergroup(int53 id_, object_ptr<usernames> &&usernames_, int32 date_, object_ptr<ChatMemberStatus> &&status_, int32 member_count_, int32 boost_level_, bool has_automatic_translation_, bool has_linked_chat_, bool has_location_, bool sign_messages_, bool show_message_sender_, bool join_to_send_messages_, bool join_by_request_, bool is_slow_mode_enabled_, bool is_channel_, bool is_broadcast_group_, bool is_forum_, bool is_direct_messages_group_, bool is_administered_direct_messages_group_, object_ptr<verificationStatus> &&verification_status_, bool has_direct_messages_group_, bool has_forum_tabs_, bool has_forum_sidebar_, object_ptr<restrictionInfo> &&restriction_info_, int53 paid_message_star_count_, object_ptr<ActiveStoryState> &&active_story_state_);
+  supergroup(int53 id_, object_ptr<usernames> &&usernames_, int32 date_, object_ptr<ChatMemberStatus> &&status_, int32 member_count_, int32 boost_level_, bool has_automatic_translation_, bool has_linked_chat_, bool has_location_, bool sign_messages_, bool show_message_sender_, bool is_hidden_from_chat_lists_, bool join_to_send_messages_, bool join_by_request_, bool is_slow_mode_enabled_, bool is_channel_, bool is_broadcast_group_, bool is_forum_, bool is_direct_messages_group_, bool is_administered_direct_messages_group_, object_ptr<verificationStatus> &&verification_status_, bool has_direct_messages_group_, bool has_forum_tabs_, bool has_forum_sidebar_, object_ptr<restrictionInfo> &&restriction_info_, int53 paid_message_star_count_, object_ptr<ActiveStoryState> &&active_story_state_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -1673662503;
+  static const std::int32_t ID = 1081293940;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -83918,7 +84928,7 @@ class tonConnectManifestInfo final : public TonConnectManifest {
   string url_;
   /// Name of the dApp.
   string name_;
-  /// App icon in PNG or ICO format.
+  /// App icon in PNG or ICO format; may be null if the dApp has no icon.
   object_ptr<document> icon_;
 
   /**
@@ -83931,7 +84941,7 @@ class tonConnectManifestInfo final : public TonConnectManifest {
    *
    * \param[in] url_ URL of the dApp.
    * \param[in] name_ Name of the dApp.
-   * \param[in] icon_ App icon in PNG or ICO format.
+   * \param[in] icon_ App icon in PNG or ICO format; may be null if the dApp has no icon.
    */
   tonConnectManifestInfo(string const &url_, string const &name_, object_ptr<document> &&icon_);
 
@@ -85474,6 +86484,108 @@ class tonWalletSecretPhrase final : public Object {
 };
 
 /**
+ * Contains information about staking of TON Grams from the TON wallet of the current user.
+ */
+class tonWalletStakingInfo final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// True, if staking is temporarily halted; all staking operations are unavailable.
+  bool is_halted_;
+  /// True, if new deposits aren't accepted; staked TON Grams can still be withdrawn.
+  bool are_deposits_closed_;
+  /// Estimated annual rate of return for the current staking round as a fraction; for example, 0.114 means 11.4% per year. The rate isn't guaranteed.
+  double annual_rate_;
+  /// The current value of staked TON Grams, in the smallest units of TON Grams; grows automatically as staking rewards are received.
+  int64 staked_amount_;
+  /// The part of staked_amount that can be withdrawn immediately, in the smallest units of TON Grams.
+  int64 available_amount_;
+  /// The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
+  int64 pending_amount_;
+  /// Point in time (Unix timestamp) when the current staking round ends.
+  int32 round_close_date_;
+
+  /**
+   * Contains information about staking of TON Grams from the TON wallet of the current user.
+   */
+  tonWalletStakingInfo();
+
+  /**
+   * Contains information about staking of TON Grams from the TON wallet of the current user.
+   *
+   * \param[in] is_halted_ True, if staking is temporarily halted; all staking operations are unavailable.
+   * \param[in] are_deposits_closed_ True, if new deposits aren't accepted; staked TON Grams can still be withdrawn.
+   * \param[in] annual_rate_ Estimated annual rate of return for the current staking round as a fraction; for example, 0.114 means 11.4% per year. The rate isn't guaranteed.
+   * \param[in] staked_amount_ The current value of staked TON Grams, in the smallest units of TON Grams; grows automatically as staking rewards are received.
+   * \param[in] available_amount_ The part of staked_amount that can be withdrawn immediately, in the smallest units of TON Grams.
+   * \param[in] pending_amount_ The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
+   * \param[in] round_close_date_ Point in time (Unix timestamp) when the current staking round ends.
+   */
+  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1634118606;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+ */
+class tonWalletStakingTransaction final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Address on the TON blockchain to which the message must be sent.
+  string destination_address_;
+  /// The amount that must be attached to the message, in the smallest units of TON Grams; must be used without any changes.
+  int64 gram_amount_;
+  /// Body of the message.
+  bytes body_;
+
+  /**
+   * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+   */
+  tonWalletStakingTransaction();
+
+  /**
+   * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+   *
+   * \param[in] destination_address_ Address on the TON blockchain to which the message must be sent.
+   * \param[in] gram_amount_ The amount that must be attached to the message, in the smallest units of TON Grams; must be used without any changes.
+   * \param[in] body_ Body of the message.
+   */
+  tonWalletStakingTransaction(string const &destination_address_, int64 gram_amount_, bytes const &body_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -944244883;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * Describes state of the wallet of the current user on the TON blockchain.
  */
 class tonWalletState final : public Object {
@@ -86299,6 +87411,114 @@ class tonWalletTransactionTypeTelegramGiftOfferExpiration final : public TonWall
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -614834913;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * TON Grams were deposited for staking.
+ */
+class tonWalletTransactionTypeStakingDeposit final : public TonWalletTransactionType {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The deposited amount, in the smallest units of TON Grams; always negative.
+  int64 amount_;
+
+  /**
+   * TON Grams were deposited for staking.
+   */
+  tonWalletTransactionTypeStakingDeposit();
+
+  /**
+   * TON Grams were deposited for staking.
+   *
+   * \param[in] amount_ The deposited amount, in the smallest units of TON Grams; always negative.
+   */
+  explicit tonWalletTransactionTypeStakingDeposit(int64 amount_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -905709914;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Staked TON Grams were withdrawn to the wallet.
+ */
+class tonWalletTransactionTypeStakingWithdrawal final : public TonWalletTransactionType {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The received amount including staking rewards, in the smallest units of TON Grams.
+  int64 amount_;
+
+  /**
+   * Staked TON Grams were withdrawn to the wallet.
+   */
+  tonWalletTransactionTypeStakingWithdrawal();
+
+  /**
+   * Staked TON Grams were withdrawn to the wallet.
+   *
+   * \param[in] amount_ The received amount including staking rewards, in the smallest units of TON Grams.
+   */
+  explicit tonWalletTransactionTypeStakingWithdrawal(int64 amount_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -73724245;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * A withdrawal of staked TON Grams was requested. The TON Grams will be received in a separate transaction after the end of the current staking round.
+ */
+class tonWalletTransactionTypeStakingWithdrawalRequest final : public TonWalletTransactionType {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * A withdrawal of staked TON Grams was requested. The TON Grams will be received in a separate transaction after the end of the current staking round.
+   */
+  tonWalletTransactionTypeStakingWithdrawalRequest();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1480418712;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -87168,6 +88388,8 @@ class messageInteractionInfo;
 
 class messageReaction;
 
+class newsfeedPosition;
+
 class notification;
 
 class notificationGroup;
@@ -87891,7 +89113,7 @@ class updateMessageFactCheck final : public Update {
   int53 chat_id_;
   /// Message identifier.
   int53 message_id_;
-  /// The new fact-check.
+  /// The new fact-check; may be null if none.
   object_ptr<factCheck> fact_check_;
 
   /**
@@ -87904,7 +89126,7 @@ class updateMessageFactCheck final : public Update {
    *
    * \param[in] chat_id_ Chat identifier.
    * \param[in] message_id_ Message identifier.
-   * \param[in] fact_check_ The new fact-check.
+   * \param[in] fact_check_ The new fact-check; may be null if none.
    */
   updateMessageFactCheck(int53 chat_id_, int53 message_id_, object_ptr<factCheck> &&fact_check_);
 
@@ -87936,7 +89158,7 @@ class updateMessageSuggestedPostInfo final : public Update {
   int53 chat_id_;
   /// Message identifier.
   int53 message_id_;
-  /// The new information about the suggested post.
+  /// The new information about the suggested post; may be null if the message is no longer a suggested post.
   object_ptr<suggestedPostInfo> suggested_post_info_;
 
   /**
@@ -87949,7 +89171,7 @@ class updateMessageSuggestedPostInfo final : public Update {
    *
    * \param[in] chat_id_ Chat identifier.
    * \param[in] message_id_ Message identifier.
-   * \param[in] suggested_post_info_ The new information about the suggested post.
+   * \param[in] suggested_post_info_ The new information about the suggested post; may be null if the message is no longer a suggested post.
    */
   updateMessageSuggestedPostInfo(int53 chat_id_, int53 message_id_, object_ptr<suggestedPostInfo> &&suggested_post_info_);
 
@@ -89411,6 +90633,48 @@ class updateChatIsMarkedAsUnread final : public Update {
 };
 
 /**
+ * A chat was automatically marked as spam or the mark was removed.
+ */
+class updateChatIsMarkedAsSpam final : public Update {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier.
+  int53 chat_id_;
+  /// New value of is_marked_as_spam.
+  bool is_marked_as_spam_;
+
+  /**
+   * A chat was automatically marked as spam or the mark was removed.
+   */
+  updateChatIsMarkedAsSpam();
+
+  /**
+   * A chat was automatically marked as spam or the mark was removed.
+   *
+   * \param[in] chat_id_ Chat identifier.
+   * \param[in] is_marked_as_spam_ New value of is_marked_as_spam.
+   */
+  updateChatIsMarkedAsSpam(int53 chat_id_, bool is_marked_as_spam_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1313356771;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * A chat's default appearance has changed.
  */
 class updateChatViewAsTopics final : public Update {
@@ -89614,6 +90878,48 @@ class updateChatFolders final : public Update {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = 1998101395;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * The position of the last read message in the newsfeed has changed.
+ */
+class updateNewsfeedReadPosition final : public Update {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+  int32 chat_folder_id_;
+  /// The new position of the last read message.
+  object_ptr<newsfeedPosition> read_position_;
+
+  /**
+   * The position of the last read message in the newsfeed has changed.
+   */
+  updateNewsfeedReadPosition();
+
+  /**
+   * The position of the last read message in the newsfeed has changed.
+   *
+   * \param[in] chat_folder_id_ Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+   * \param[in] read_position_ The new position of the last read message.
+   */
+  updateNewsfeedReadPosition(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&read_position_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 977951948;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -95309,6 +96615,57 @@ class updateNewWidgetCopyQuery final : public Update {
 };
 
 /**
+ * A new incoming query from the profile widget of the bot; for bots only.
+ */
+class updateNewBotProfileWidgetQuery final : public Update {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Unique query identifier.
+  int64 id_;
+  /// Identifier of the user who sent the query.
+  int53 sender_user_id_;
+  /// Type of the query.
+  object_ptr<WidgetQueryType> query_type_;
+  /// Data of the query.
+  bytes data_;
+  /// TON wallet card of the user who sent the query; may be null if none.
+  object_ptr<tonWalletCard> wallet_card_;
+
+  /**
+   * A new incoming query from the profile widget of the bot; for bots only.
+   */
+  updateNewBotProfileWidgetQuery();
+
+  /**
+   * A new incoming query from the profile widget of the bot; for bots only.
+   *
+   * \param[in] id_ Unique query identifier.
+   * \param[in] sender_user_id_ Identifier of the user who sent the query.
+   * \param[in] query_type_ Type of the query.
+   * \param[in] data_ Data of the query.
+   * \param[in] wallet_card_ TON wallet card of the user who sent the query; may be null if none.
+   */
+  updateNewBotProfileWidgetQuery(int64 id_, int53 sender_user_id_, object_ptr<WidgetQueryType> &&query_type_, bytes const &data_, object_ptr<tonWalletCard> &&wallet_card_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 806361112;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * A new incoming shipping query; for bots only. Only for invoices with a flexible price.
  */
 class updateNewShippingQuery final : public Update {
@@ -96030,7 +97387,7 @@ class upgradeGiftResult final : public Object {
   }
 
  public:
-  /// The upgraded gift.
+  /// The upgraded gift; may be null for bots.
   object_ptr<upgradedGift> gift_;
   /// Unique identifier of the received gift for the current user.
   string received_gift_id_;
@@ -96057,7 +97414,7 @@ class upgradeGiftResult final : public Object {
   /**
    * Contains result of gift upgrading.
    *
-   * \param[in] gift_ The upgraded gift.
+   * \param[in] gift_ The upgraded gift; may be null for bots.
    * \param[in] received_gift_id_ Unique identifier of the received gift for the current user.
    * \param[in] is_saved_ True, if the gift is displayed on the user's or the channel's profile page.
    * \param[in] can_be_transferred_ True, if the gift can be transferred to another owner.
@@ -107122,6 +108479,62 @@ class clickChatSponsoredMessage final : public Function {
 class ok;
 
 /**
+ * Informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class clickNewsfeedSponsoredMessage final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the sponsored message.
+  int53 message_id_;
+  /// Pass true if the media was clicked in the sponsored message.
+  bool is_media_click_;
+  /// Pass true if the user expanded the video from the sponsored message fullscreen before the click.
+  bool from_fullscreen_;
+
+  /**
+   * Default constructor for a function, which informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  clickNewsfeedSponsoredMessage();
+
+  /**
+   * Creates a function, which informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] message_id_ Identifier of the sponsored message.
+   * \param[in] is_media_click_ Pass true if the media was clicked in the sponsored message.
+   * \param[in] from_fullscreen_ Pass true if the user expanded the video from the sponsored message fullscreen before the click.
+   */
+  clickNewsfeedSponsoredMessage(int53 message_id_, bool is_media_click_, bool from_fullscreen_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1761169162;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
  * Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
  *
  * Returns object_ptr<Ok>.
@@ -113305,6 +114718,112 @@ class editBotMediaPreview final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ok;
+
+/**
+ * Edits data of the profile widget of the bot that is specific to a user; for bots only.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class editBotProfileWidgetChatData final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the user.
+  int53 user_id_;
+  /// New data of the widget that is specific to the user.
+  string chat_data_;
+
+  /**
+   * Default constructor for a function, which edits data of the profile widget of the bot that is specific to a user; for bots only.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  editBotProfileWidgetChatData();
+
+  /**
+   * Creates a function, which edits data of the profile widget of the bot that is specific to a user; for bots only.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] user_id_ Identifier of the user.
+   * \param[in] chat_data_ New data of the widget that is specific to the user.
+   */
+  editBotProfileWidgetChatData(int53 user_id_, string const &chat_data_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -2007038994;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Edits public data of the profile widget of the bot; for bots only.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class editBotProfileWidgetData final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// New public data of the widget.
+  string public_data_;
+  /// Time during which the public data can be cached, in seconds; 5-3600. Pass 0 to keep the current value, which is 30 by default.
+  int32 cache_time_;
+
+  /**
+   * Default constructor for a function, which edits public data of the profile widget of the bot; for bots only.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  editBotProfileWidgetData();
+
+  /**
+   * Creates a function, which edits public data of the profile widget of the bot; for bots only.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] public_data_ New public data of the widget.
+   * \param[in] cache_time_ Time during which the public data can be cached, in seconds; 5-3600. Pass 0 to keep the current value, which is 30 by default.
+   */
+  editBotProfileWidgetData(string const &public_data_, int32 cache_time_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1304244496;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class businessChatLink;
 
 class inputBusinessChatLink;
@@ -117728,6 +119247,114 @@ class getBotName final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class widgetPublicData;
+
+/**
+ * Returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+ *
+ * Returns object_ptr<WidgetPublicData>.
+ */
+class getBotProfileWidgetPublicData final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the bot.
+  int53 bot_user_id_;
+
+  /**
+   * Default constructor for a function, which returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+   *
+   * Returns object_ptr<WidgetPublicData>.
+   */
+  getBotProfileWidgetPublicData();
+
+  /**
+   * Creates a function, which returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+   *
+   * Returns object_ptr<WidgetPublicData>.
+   *
+   * \param[in] bot_user_id_ Identifier of the bot.
+   */
+  explicit getBotProfileWidgetPublicData(int53 bot_user_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -627362007;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<widgetPublicData>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class WidgetQueryType;
+
+class widgetQueryAnswer;
+
+/**
+ * Sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+ *
+ * Returns object_ptr<WidgetQueryAnswer>.
+ */
+class getBotProfileWidgetQueryAnswer final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the bot.
+  int53 bot_user_id_;
+  /// Type of the query.
+  object_ptr<WidgetQueryType> query_type_;
+  /// Data of the query.
+  bytes data_;
+
+  /**
+   * Default constructor for a function, which sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+   *
+   * Returns object_ptr<WidgetQueryAnswer>.
+   */
+  getBotProfileWidgetQueryAnswer();
+
+  /**
+   * Creates a function, which sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+   *
+   * Returns object_ptr<WidgetQueryAnswer>.
+   *
+   * \param[in] bot_user_id_ Identifier of the bot.
+   * \param[in] query_type_ Type of the query.
+   * \param[in] data_ Data of the query.
+   */
+  getBotProfileWidgetQueryAnswer(int53 bot_user_id_, object_ptr<WidgetQueryType> &&query_type_, bytes const &data_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1282217105;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<widgetQueryAnswer>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class count;
 
 /**
@@ -118102,6 +119729,56 @@ class getBusinessFeatures final : public Function {
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<businessFeatures>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class callPacketRecoveryModel;
+
+/**
+ * Returns a model for recovery of lost packets in calls.
+ *
+ * Returns object_ptr<CallPacketRecoveryModel>.
+ */
+class getCallPacketRecoveryModel final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Version of the model supported by the application; currently, 1 can be passed.
+  int32 version_;
+
+  /**
+   * Default constructor for a function, which returns a model for recovery of lost packets in calls.
+   *
+   * Returns object_ptr<CallPacketRecoveryModel>.
+   */
+  getCallPacketRecoveryModel();
+
+  /**
+   * Creates a function, which returns a model for recovery of lost packets in calls.
+   *
+   * Returns object_ptr<CallPacketRecoveryModel>.
+   *
+   * \param[in] version_ Version of the model supported by the application; currently, 1 can be passed.
+   */
+  explicit getCallPacketRecoveryModel(int32 version_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1839268415;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<callPacketRecoveryModel>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -121129,6 +122806,115 @@ class getCommunityAddChatRequests final : public Function {
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<communityAddChatRequests>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityAdministrators;
+
+/**
+ * Returns the list of administrators of a community; requires administrator privileges in the community.
+ *
+ * Returns object_ptr<CommunityAdministrators>.
+ */
+class getCommunityAdministrators final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the community.
+  int53 community_id_;
+
+  /**
+   * Default constructor for a function, which returns the list of administrators of a community; requires administrator privileges in the community.
+   *
+   * Returns object_ptr<CommunityAdministrators>.
+   */
+  getCommunityAdministrators();
+
+  /**
+   * Creates a function, which returns the list of administrators of a community; requires administrator privileges in the community.
+   *
+   * Returns object_ptr<CommunityAdministrators>.
+   *
+   * \param[in] community_id_ Identifier of the community.
+   */
+  explicit getCommunityAdministrators(int53 community_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 167928358;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<communityAdministrators>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityBannedMembers;
+
+/**
+ * Returns members banned in a community; requires can_ban_members administrator right in the community.
+ *
+ * Returns object_ptr<CommunityBannedMembers>.
+ */
+class getCommunityBannedMembers final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the community.
+  int53 community_id_;
+  /// Query to search for.
+  string query_;
+  /// Number of members to skip.
+  int32 offset_;
+  /// The maximum number of members to be returned; up to 200.
+  int32 limit_;
+
+  /**
+   * Default constructor for a function, which returns members banned in a community; requires can_ban_members administrator right in the community.
+   *
+   * Returns object_ptr<CommunityBannedMembers>.
+   */
+  getCommunityBannedMembers();
+
+  /**
+   * Creates a function, which returns members banned in a community; requires can_ban_members administrator right in the community.
+   *
+   * Returns object_ptr<CommunityBannedMembers>.
+   *
+   * \param[in] community_id_ Identifier of the community.
+   * \param[in] query_ Query to search for.
+   * \param[in] offset_ Number of members to skip.
+   * \param[in] limit_ The maximum number of members to be returned; up to 200.
+   */
+  getCommunityBannedMembers(int53 community_id_, string const &query_, int32 offset_, int32 limit_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1366261431;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<communityBannedMembers>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -127451,6 +129237,159 @@ class getNewChatPrivacySettings final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class messages;
+
+class newsfeedPosition;
+
+/**
+ * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+ *
+ * Returns object_ptr<Messages>.
+ */
+class getNewsfeed final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+  int32 chat_folder_id_;
+  /// Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true.
+  object_ptr<newsfeedPosition> from_position_;
+  /// Pass true to get results starting from the position of the last read message.
+  bool from_read_position_;
+  /// Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+  int32 offset_;
+  /// The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+  int32 limit_;
+
+  /**
+   * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<Messages>.
+   */
+  getNewsfeed();
+
+  /**
+   * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<Messages>.
+   *
+   * \param[in] chat_folder_id_ Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+   * \param[in] from_position_ Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true.
+   * \param[in] from_read_position_ Pass true to get results starting from the position of the last read message.
+   * \param[in] offset_ Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+   * \param[in] limit_ The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+   */
+  getNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -998050436;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<messages>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedInterestCategories;
+
+/**
+ * Returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
+ *
+ * Returns object_ptr<NewsfeedInterestCategories>.
+ */
+class getNewsfeedInterestCategories final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * Default constructor for a function, which returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
+   *
+   * Returns object_ptr<NewsfeedInterestCategories>.
+   */
+  getNewsfeedInterestCategories();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 2145491360;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<newsfeedInterestCategories>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedSponsoredMessages;
+
+/**
+ * Returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+ *
+ * Returns object_ptr<NewsfeedSponsoredMessages>.
+ */
+class getNewsfeedSponsoredMessages final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed.
+  bool for_recommendations_;
+
+  /**
+   * Default constructor for a function, which returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+   *
+   * Returns object_ptr<NewsfeedSponsoredMessages>.
+   */
+  getNewsfeedSponsoredMessages();
+
+  /**
+   * Creates a function, which returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+   *
+   * Returns object_ptr<NewsfeedSponsoredMessages>.
+   *
+   * \param[in] for_recommendations_ Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed.
+   */
+  explicit getNewsfeedSponsoredMessages(bool for_recommendations_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 818028672;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<newsfeedSponsoredMessages>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class oauthLinkInfo;
 
 /**
@@ -129855,6 +131794,59 @@ class getRecommendedChats final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class newsfeedRecommendations;
+
+/**
+ * Returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+ *
+ * Returns object_ptr<NewsfeedRecommendations>.
+ */
+class getRecommendedNewsfeed final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The maximum number of messages to be returned; 1-200.
+  int32 limit_;
+  /// Pass true if the user explicitly requested to refresh the recommendations.
+  bool refresh_;
+
+  /**
+   * Default constructor for a function, which returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<NewsfeedRecommendations>.
+   */
+  getRecommendedNewsfeed();
+
+  /**
+   * Creates a function, which returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<NewsfeedRecommendations>.
+   *
+   * \param[in] limit_ The maximum number of messages to be returned; 1-200.
+   * \param[in] refresh_ Pass true if the user explicitly requested to refresh the recommendations.
+   */
+  getRecommendedNewsfeed(int32 limit_, bool refresh_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 111329167;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<newsfeedRecommendations>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class recoveryEmailAddress;
 
 /**
@@ -130600,7 +132592,7 @@ class getSpeechRecognitionLanguages final : public Function {
 class speechRecognitionModels;
 
 /**
- * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+ * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
  *
  * Returns object_ptr<SpeechRecognitionModels>.
  */
@@ -130618,14 +132610,14 @@ class getSpeechRecognitionModels final : public Function {
   int32 version_;
 
   /**
-   * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+   * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
    *
    * Returns object_ptr<SpeechRecognitionModels>.
    */
   getSpeechRecognitionModels();
 
   /**
-   * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+   * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
    *
    * Returns object_ptr<SpeechRecognitionModels>.
    *
@@ -133242,6 +135234,98 @@ class getTonWalletSecretPhrase final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class tonWalletStakingTransaction;
+
+/**
+ * Returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+ *
+ * Returns object_ptr<TonWalletStakingTransaction>.
+ */
+class getTonWalletStakeTransaction final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The amount to be attached to the transaction, in the smallest units of TON Grams; must be greater than 1000000000. Ignored if stake_all is true.
+  int64 amount_;
+  /// Pass true to stake the whole balance of the wallet except the amount reserved for a future withdrawal.
+  bool stake_all_;
+
+  /**
+   * Default constructor for a function, which returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+   *
+   * Returns object_ptr<TonWalletStakingTransaction>.
+   */
+  getTonWalletStakeTransaction();
+
+  /**
+   * Creates a function, which returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+   *
+   * Returns object_ptr<TonWalletStakingTransaction>.
+   *
+   * \param[in] amount_ The amount to be attached to the transaction, in the smallest units of TON Grams; must be greater than 1000000000. Ignored if stake_all is true.
+   * \param[in] stake_all_ Pass true to stake the whole balance of the wallet except the amount reserved for a future withdrawal.
+   */
+  getTonWalletStakeTransaction(int64 amount_, bool stake_all_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -2121395792;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<tonWalletStakingTransaction>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletStakingInfo;
+
+/**
+ * Returns information about staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The information may be up to 2 minutes old. The method must be called again 3-5 seconds after a staking transaction is sent.
+ *
+ * Returns object_ptr<TonWalletStakingInfo>.
+ */
+class getTonWalletStakingInfo final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  /**
+   * Default constructor for a function, which returns information about staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The information may be up to 2 minutes old. The method must be called again 3-5 seconds after a staking transaction is sent.
+   *
+   * Returns object_ptr<TonWalletStakingInfo>.
+   */
+  getTonWalletStakingInfo();
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1484750630;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<tonWalletStakingInfo>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class tonWalletTransaction;
 
 /**
@@ -133391,6 +135475,59 @@ class getTonWalletTransactions final : public Function {
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<tonWalletTransactions>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletStakingTransaction;
+
+/**
+ * Returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pending_amount and received automatically after the end of the current staking round.
+ *
+ * Returns object_ptr<TonWalletStakingTransaction>.
+ */
+class getTonWalletUnstakeTransaction final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The amount to withdraw, in the smallest units of TON Grams. Ignored if withdraw_all is true.
+  int64 amount_;
+  /// Pass true to withdraw all staked TON Grams.
+  bool withdraw_all_;
+
+  /**
+   * Default constructor for a function, which returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pending_amount and received automatically after the end of the current staking round.
+   *
+   * Returns object_ptr<TonWalletStakingTransaction>.
+   */
+  getTonWalletUnstakeTransaction();
+
+  /**
+   * Creates a function, which returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pending_amount and received automatically after the end of the current staking round.
+   *
+   * Returns object_ptr<TonWalletStakingTransaction>.
+   *
+   * \param[in] amount_ The amount to withdraw, in the smallest units of TON Grams. Ignored if withdraw_all is true.
+   * \param[in] withdraw_all_ Pass true to withdraw all staked TON Grams.
+   */
+  getTonWalletUnstakeTransaction(int64 amount_, bool withdraw_all_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1331803964;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<tonWalletStakingTransaction>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -136403,6 +138540,56 @@ class logOut final : public Function {
 class ok;
 
 /**
+ * Removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class markChatAsNotSpam final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier.
+  int53 chat_id_;
+
+  /**
+   * Default constructor for a function, which removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  markChatAsNotSpam();
+
+  /**
+   * Creates a function, which removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] chat_id_ Chat identifier.
+   */
+  explicit markChatAsNotSpam(int53 chat_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -2012208805;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
  * Marks tasks of a checklist in a message as done or not done.
  *
  * Returns object_ptr<Ok>.
@@ -138523,6 +140710,61 @@ class readFilePart final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class newsfeedPosition;
+
+class ok;
+
+/**
+ * Marks messages in the newsfeed as read up to the specified position.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class readNewsfeed final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
+  int32 chat_folder_id_;
+  /// Position of the last read message in the newsfeed.
+  object_ptr<newsfeedPosition> position_;
+
+  /**
+   * Default constructor for a function, which marks messages in the newsfeed as read up to the specified position.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  readNewsfeed();
+
+  /**
+   * Creates a function, which marks messages in the newsfeed as read up to the specified position.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] chat_folder_id_ Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
+   * \param[in] position_ Position of the last read message in the newsfeed.
+   */
+  readNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&position_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1499504799;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class quickReplyMessages;
 
 /**
@@ -138634,7 +140876,7 @@ class InputFile;
 class text;
 
 /**
- * Recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+ * Recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
  *
  * Returns object_ptr<Text>.
  */
@@ -138654,14 +140896,14 @@ class recognizeSpeechInFile final : public Function {
   int64 recognition_id_;
 
   /**
-   * Default constructor for a function, which recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+   * Default constructor for a function, which recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
    *
    * Returns object_ptr<Text>.
    */
   recognizeSpeechInFile();
 
   /**
-   * Creates a function, which recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+   * Creates a function, which recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
    *
    * Returns object_ptr<Text>.
    *
@@ -141726,6 +143968,59 @@ class reportMessageReactions final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ReportSponsoredResult;
+
+/**
+ * Reports a sponsored message from the newsfeed to Telegram moderators.
+ *
+ * Returns object_ptr<ReportSponsoredResult>.
+ */
+class reportNewsfeedSponsoredMessage final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the sponsored message.
+  int53 message_id_;
+  /// Option identifier chosen by the user; leave empty for the initial request.
+  bytes option_id_;
+
+  /**
+   * Default constructor for a function, which reports a sponsored message from the newsfeed to Telegram moderators.
+   *
+   * Returns object_ptr<ReportSponsoredResult>.
+   */
+  reportNewsfeedSponsoredMessage();
+
+  /**
+   * Creates a function, which reports a sponsored message from the newsfeed to Telegram moderators.
+   *
+   * Returns object_ptr<ReportSponsoredResult>.
+   *
+   * \param[in] message_id_ Identifier of the sponsored message.
+   * \param[in] option_id_ Option identifier chosen by the user; leave empty for the initial request.
+   */
+  reportNewsfeedSponsoredMessage(int53 message_id_, bytes const &option_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -58841744;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ReportSponsoredResult>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 /**
@@ -143737,7 +146032,7 @@ class UpgradedGiftAttributeId;
 class giftsForResale;
 
 /**
- * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+ * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with per_mille == 0 and must not be shown.
  *
  * Returns object_ptr<GiftsForResale>.
  */
@@ -143751,19 +146046,23 @@ class searchGiftsForResale final : public Function {
   }
 
  public:
-  /// Identifier of the regular gift that was upgraded to a unique gift.
-  int64 gift_id_;
+  /// Identifiers of the regular gifts that were upgraded to unique gifts; 1-getOption(&quot;gift_resale_search_gift_count_max&quot;) identifiers.
+  array<int64> gift_ids_;
+  /// Query to search for in names of models, symbols, and backdrops of the gifts; may be empty to return all gifts.
+  string query_;
   /// Order in which the results will be sorted.
   object_ptr<GiftForResaleOrder> order_;
-  /// Pass true to get only gifts suitable for crafting.
+  /// Pass true to sort the results in the reverse order.
+  bool reverse_order_;
+  /// Pass true to get only gifts suitable for crafting; must be false if more than one gift identifier is specified, query is non-empty, or reverse_order is true.
   bool for_crafting_;
   /// Pass true to get gifts that can be bought using Telegram Stars. If none of for_stars, for_grams, and for_fragment is true, then gifts that can be bought using Telegram Stars or TON Grams are returned, except gifts sold on-chain. The filter must be shown only if getOption(&quot;show_gift_resale_star_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_star_filter_by_default&quot;) is true.
   bool for_stars_;
   /// Pass true to get gifts that can be bought using TON Grams, including gifts sold on-chain using a fixed-price sale contract if getOption(&quot;can_buy_on_chain_fixed_price_gifts&quot;) is true. The filter must be shown only if getOption(&quot;show_gift_resale_gram_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_gram_filter_by_default&quot;) is true.
   bool for_grams_;
-  /// Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if for_crafting is true or if the gift will be bought for another user or a channel chat.
+  /// Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if for_crafting is true or if the gift will be bought for another user or a channel chat. Must be false if more than one gift identifier is specified, query is non-empty, or reverse_order is true.
   bool for_fragment_;
-  /// Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+  /// Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed. Model attributes must not be specified if more than one gift identifier is specified.
   array<object_ptr<UpgradedGiftAttributeId>> attributes_;
   /// Offset of the first entry to return as received from the previous request with the same order and attributes; use an empty string to get the first chunk of results.
   string offset_;
@@ -143771,31 +146070,33 @@ class searchGiftsForResale final : public Function {
   int32 limit_;
 
   /**
-   * Default constructor for a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+   * Default constructor for a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with per_mille == 0 and must not be shown.
    *
    * Returns object_ptr<GiftsForResale>.
    */
   searchGiftsForResale();
 
   /**
-   * Creates a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+   * Creates a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with per_mille == 0 and must not be shown.
    *
    * Returns object_ptr<GiftsForResale>.
    *
-   * \param[in] gift_id_ Identifier of the regular gift that was upgraded to a unique gift.
+   * \param[in] gift_ids_ Identifiers of the regular gifts that were upgraded to unique gifts; 1-getOption(&quot;gift_resale_search_gift_count_max&quot;) identifiers.
+   * \param[in] query_ Query to search for in names of models, symbols, and backdrops of the gifts; may be empty to return all gifts.
    * \param[in] order_ Order in which the results will be sorted.
-   * \param[in] for_crafting_ Pass true to get only gifts suitable for crafting.
+   * \param[in] reverse_order_ Pass true to sort the results in the reverse order.
+   * \param[in] for_crafting_ Pass true to get only gifts suitable for crafting; must be false if more than one gift identifier is specified, query is non-empty, or reverse_order is true.
    * \param[in] for_stars_ Pass true to get gifts that can be bought using Telegram Stars. If none of for_stars, for_grams, and for_fragment is true, then gifts that can be bought using Telegram Stars or TON Grams are returned, except gifts sold on-chain. The filter must be shown only if getOption(&quot;show_gift_resale_star_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_star_filter_by_default&quot;) is true.
    * \param[in] for_grams_ Pass true to get gifts that can be bought using TON Grams, including gifts sold on-chain using a fixed-price sale contract if getOption(&quot;can_buy_on_chain_fixed_price_gifts&quot;) is true. The filter must be shown only if getOption(&quot;show_gift_resale_gram_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_gram_filter_by_default&quot;) is true.
-   * \param[in] for_fragment_ Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if for_crafting is true or if the gift will be bought for another user or a channel chat.
-   * \param[in] attributes_ Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+   * \param[in] for_fragment_ Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if for_crafting is true or if the gift will be bought for another user or a channel chat. Must be false if more than one gift identifier is specified, query is non-empty, or reverse_order is true.
+   * \param[in] attributes_ Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed. Model attributes must not be specified if more than one gift identifier is specified.
    * \param[in] offset_ Offset of the first entry to return as received from the previous request with the same order and attributes; use an empty string to get the first chunk of results.
    * \param[in] limit_ The maximum number of gifts to return.
    */
-  searchGiftsForResale(int64 gift_id_, object_ptr<GiftForResaleOrder> &&order_, bool for_crafting_, bool for_stars_, bool for_grams_, bool for_fragment_, array<object_ptr<UpgradedGiftAttributeId>> &&attributes_, string const &offset_, int32 limit_);
+  searchGiftsForResale(array<int64> &&gift_ids_, string const &query_, object_ptr<GiftForResaleOrder> &&order_, bool reverse_order_, bool for_crafting_, bool for_stars_, bool for_grams_, bool for_fragment_, array<object_ptr<UpgradedGiftAttributeId>> &&attributes_, string const &offset_, int32 limit_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -254519160;
+  static const std::int32_t ID = -1750688227;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<giftsForResale>;
@@ -144552,6 +146853,59 @@ class searchRecentlyFoundChats final : public Function {
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<chats>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedRecommendations;
+
+/**
+ * Returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+ *
+ * Returns object_ptr<NewsfeedRecommendations>.
+ */
+class searchRecommendedNewsfeed final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Query to search for; must be non-empty.
+  string query_;
+  /// The maximum number of messages to be returned; 1-200.
+  int32 limit_;
+
+  /**
+   * Default constructor for a function, which returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<NewsfeedRecommendations>.
+   */
+  searchRecommendedNewsfeed();
+
+  /**
+   * Creates a function, which returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<NewsfeedRecommendations>.
+   *
+   * \param[in] query_ Query to search for; must be non-empty.
+   * \param[in] limit_ The maximum number of messages to be returned; 1-200.
+   */
+  searchRecommendedNewsfeed(string const &query_, int32 limit_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -59306482;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<newsfeedRecommendations>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -145991,7 +148345,7 @@ class sendGift final : public Function {
 class giftOnChainPurchaseOfferTransaction;
 
 /**
- * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+ * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
  *
  * Returns object_ptr<GiftOnChainPurchaseOfferTransaction>.
  */
@@ -146013,14 +148367,14 @@ class sendGiftOnChainPurchaseOffer final : public Function {
   int32 duration_;
 
   /**
-   * Default constructor for a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+   * Default constructor for a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
    *
    * Returns object_ptr<GiftOnChainPurchaseOfferTransaction>.
    */
   sendGiftOnChainPurchaseOffer();
 
   /**
-   * Creates a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+   * Creates a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
    *
    * Returns object_ptr<GiftOnChainPurchaseOfferTransaction>.
    *
@@ -146387,6 +148741,10 @@ class sendMessageAlbum final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class MessageSource;
+
+class newsfeedRecommendation;
+
 class ok;
 
 /**
@@ -146412,10 +148770,14 @@ class sendMessageViewMetrics final : public Function {
   int32 time_in_view_ms_;
   /// The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user, in milliseconds.
   int32 active_time_in_view_ms_;
-  /// The ratio of the post height to the viewport height in 1/1000 fractions.
+  /// The ratio of the full message height to the viewport height in 1/1000 fractions, even for message previews; 0 if the full message height is unknown.
   int32 height_to_viewport_ratio_per_mille_;
-  /// The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
+  /// The ratio of the viewed message height to the full message height in 1/1000 fractions; 0-1000; 0 if the full message height is unknown.
   int32 seen_range_ratio_per_mille_;
+  /// Source of the message view; pass null if unknown.
+  object_ptr<MessageSource> source_;
+  /// The newsfeed recommendation that led to the message view; pass null if the view isn't related to a recommendation.
+  object_ptr<newsfeedRecommendation> recommendation_;
 
   /**
    * Default constructor for a function, which informs TDLib about details of a message view by the user from a chat, a message thread, or a forum topic history. The method must be called if the message wasn't seen for more than 300 milliseconds, the viewport was destroyed, or the total view duration exceeded 5 minutes.
@@ -146433,13 +148795,86 @@ class sendMessageViewMetrics final : public Function {
    * \param[in] message_id_ The identifier of the message being viewed.
    * \param[in] time_in_view_ms_ The amount of time the message was seen by at least 1 pixel, in milliseconds.
    * \param[in] active_time_in_view_ms_ The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user, in milliseconds.
-   * \param[in] height_to_viewport_ratio_per_mille_ The ratio of the post height to the viewport height in 1/1000 fractions.
-   * \param[in] seen_range_ratio_per_mille_ The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
+   * \param[in] height_to_viewport_ratio_per_mille_ The ratio of the full message height to the viewport height in 1/1000 fractions, even for message previews; 0 if the full message height is unknown.
+   * \param[in] seen_range_ratio_per_mille_ The ratio of the viewed message height to the full message height in 1/1000 fractions; 0-1000; 0 if the full message height is unknown.
+   * \param[in] source_ Source of the message view; pass null if unknown.
+   * \param[in] recommendation_ The newsfeed recommendation that led to the message view; pass null if the view isn't related to a recommendation.
    */
-  sendMessageViewMetrics(int53 chat_id_, int53 message_id_, int32 time_in_view_ms_, int32 active_time_in_view_ms_, int32 height_to_viewport_ratio_per_mille_, int32 seen_range_ratio_per_mille_);
+  sendMessageViewMetrics(int53 chat_id_, int53 message_id_, int32 time_in_view_ms_, int32 active_time_in_view_ms_, int32 height_to_viewport_ratio_per_mille_, int32 seen_range_ratio_per_mille_, object_ptr<MessageSource> &&source_, object_ptr<newsfeedRecommendation> &&recommendation_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 698012087;
+  static const std::int32_t ID = 1163906625;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class MessageSource;
+
+class NewsfeedAction;
+
+class newsfeedRecommendation;
+
+class ok;
+
+/**
+ * Informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class sendNewsfeedEvent final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the channel chat.
+  int53 chat_id_;
+  /// Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+  int53 message_id_;
+  /// The action.
+  object_ptr<NewsfeedAction> action_;
+  /// Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
+  int32 duration_ms_;
+  /// Source of the action; pass null if unknown.
+  object_ptr<MessageSource> source_;
+  /// The newsfeed recommendation that led to the action; pass null if the action isn't related to a recommendation.
+  object_ptr<newsfeedRecommendation> recommendation_;
+
+  /**
+   * Default constructor for a function, which informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  sendNewsfeedEvent();
+
+  /**
+   * Creates a function, which informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] chat_id_ Identifier of the channel chat.
+   * \param[in] message_id_ Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+   * \param[in] action_ The action.
+   * \param[in] duration_ms_ Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
+   * \param[in] source_ Source of the action; pass null if unknown.
+   * \param[in] recommendation_ The newsfeed recommendation that led to the action; pass null if the action isn't related to a recommendation.
+   */
+  sendNewsfeedEvent(int53 chat_id_, int53 message_id_, object_ptr<NewsfeedAction> &&action_, int32 duration_ms_, object_ptr<MessageSource> &&source_, object_ptr<newsfeedRecommendation> &&recommendation_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 718281484;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -147064,7 +149499,7 @@ class sendTonConnectSessionConnectResult final : public Function {
 class tonWalletTransferResult;
 
 /**
- * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+ * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
  *
  * Returns object_ptr<TonWalletTransferResult>.
  */
@@ -147084,14 +149519,14 @@ class sendTonWalletTransaction final : public Function {
   bytes gasless_transaction_data_;
 
   /**
-   * Default constructor for a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+   * Default constructor for a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
    *
    * Returns object_ptr<TonWalletTransferResult>.
    */
   sendTonWalletTransaction();
 
   /**
-   * Creates a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+   * Creates a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
    *
    * Returns object_ptr<TonWalletTransferResult>.
    *
@@ -150468,6 +152903,64 @@ class setCommands final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class communityAdministratorRights;
+
+class ok;
+
+/**
+ * Changes administrator rights of a user in a community; requires can_promote_members administrator right in the community.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setCommunityMemberAdministratorRights final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the community.
+  int53 community_id_;
+  /// Identifier of the user.
+  int53 user_id_;
+  /// New administrator rights of the user; pass null or rights with all fields set to false to demote the user.
+  object_ptr<communityAdministratorRights> rights_;
+
+  /**
+   * Default constructor for a function, which changes administrator rights of a user in a community; requires can_promote_members administrator right in the community.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setCommunityMemberAdministratorRights();
+
+  /**
+   * Creates a function, which changes administrator rights of a user in a community; requires can_promote_members administrator right in the community.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] community_id_ Identifier of the community.
+   * \param[in] user_id_ Identifier of the user.
+   * \param[in] rights_ New administrator rights of the user; pass null or rights with all fields set to false to demote the user.
+   */
+  setCommunityMemberAdministratorRights(int53 community_id_, int53 user_id_, object_ptr<communityAdministratorRights> &&rights_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1906816635;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 /**
@@ -152703,6 +155196,112 @@ class setNewChatPrivacySettings final : public Function {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = 1774139215;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedInterestCategories final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifiers of the chosen interest categories; replaces the previously chosen categories.
+  array<int32> category_ids_;
+
+  /**
+   * Default constructor for a function, which changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedInterestCategories();
+
+  /**
+   * Creates a function, which changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] category_ids_ Identifiers of the chosen interest categories; replaces the previously chosen categories.
+   */
+  explicit setNewsfeedInterestCategories(array<int32> &&category_ids_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 173379882;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedMessageInterest final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the channel chat that sent the message.
+  int53 chat_id_;
+  /// Identifier of the message.
+  int53 message_id_;
+  /// Pass true if the message is interesting to the user; pass false if the message isn't interesting to the user.
+  bool is_interesting_;
+
+  /**
+   * Default constructor for a function, which informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedMessageInterest();
+
+  /**
+   * Creates a function, which informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] chat_id_ Identifier of the channel chat that sent the message.
+   * \param[in] message_id_ Identifier of the message.
+   * \param[in] is_interesting_ Pass true if the message is interesting to the user; pass false if the message isn't interesting to the user.
+   */
+  setNewsfeedMessageInterest(int53 chat_id_, int53 message_id_, bool is_interesting_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -178688437;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -157300,6 +159899,59 @@ class toggleChatHasProtectedContent final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ChatJoinResult;
+
+/**
+ * Changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+ *
+ * Returns object_ptr<ChatJoinResult>.
+ */
+class toggleChatIsHiddenFromChatLists final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier of the channel.
+  int53 chat_id_;
+  /// Pass true to hide the channel from chat lists; pass false to show it in chat lists.
+  bool is_hidden_from_chat_lists_;
+
+  /**
+   * Default constructor for a function, which changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<ChatJoinResult>.
+   */
+  toggleChatIsHiddenFromChatLists();
+
+  /**
+   * Creates a function, which changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   *
+   * Returns object_ptr<ChatJoinResult>.
+   *
+   * \param[in] chat_id_ Chat identifier of the channel.
+   * \param[in] is_hidden_from_chat_lists_ Pass true to hide the channel from chat lists; pass false to show it in chat lists.
+   */
+  toggleChatIsHiddenFromChatLists(int53 chat_id_, bool is_hidden_from_chat_lists_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 547809470;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ChatJoinResult>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 /**
@@ -160197,6 +162849,56 @@ class viewMessages final : public Function {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = 960236656;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Informs TDLib that the user viewed a sponsored message from the newsfeed.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class viewNewsfeedSponsoredMessage final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the sponsored message.
+  int53 message_id_;
+
+  /**
+   * Default constructor for a function, which informs TDLib that the user viewed a sponsored message from the newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  viewNewsfeedSponsoredMessage();
+
+  /**
+   * Creates a function, which informs TDLib that the user viewed a sponsored message from the newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] message_id_ Identifier of the sponsored message.
+   */
+  explicit viewNewsfeedSponsoredMessage(int53 message_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 2118023718;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
