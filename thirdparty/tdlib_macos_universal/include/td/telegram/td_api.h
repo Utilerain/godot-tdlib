@@ -2119,6 +2119,8 @@ class botCommand;
 
 class botMenuButton;
 
+class botProfileWidget;
+
 class botVerificationParameters;
 
 class chatAdministratorRights;
@@ -2150,6 +2152,7 @@ class botInfo final : public Object {
   bool can_get_revenue_statistics_;
   bool can_manage_emoji_status_;
   bool has_media_previews_;
+  object_ptr<botProfileWidget> profile_widget_;
   object_ptr<InternalLinkType> edit_commands_link_;
   object_ptr<InternalLinkType> edit_description_link_;
   object_ptr<InternalLinkType> edit_description_media_link_;
@@ -2157,9 +2160,9 @@ class botInfo final : public Object {
 
   botInfo();
 
-  botInfo(string const &short_description_, string const &description_, object_ptr<photo> &&photo_, object_ptr<animation> &&animation_, int53 manager_bot_user_id_, object_ptr<botMenuButton> &&menu_button_, array<object_ptr<botCommand>> &&commands_, string const &privacy_policy_url_, object_ptr<chatAdministratorRights> &&default_group_administrator_rights_, object_ptr<chatAdministratorRights> &&default_channel_administrator_rights_, object_ptr<affiliateProgramInfo> &&affiliate_program_, int32 web_app_background_light_color_, int32 web_app_background_dark_color_, int32 web_app_header_light_color_, int32 web_app_header_dark_color_, object_ptr<botVerificationParameters> &&verification_parameters_, bool can_get_revenue_statistics_, bool can_manage_emoji_status_, bool has_media_previews_, object_ptr<InternalLinkType> &&edit_commands_link_, object_ptr<InternalLinkType> &&edit_description_link_, object_ptr<InternalLinkType> &&edit_description_media_link_, object_ptr<InternalLinkType> &&edit_settings_link_);
+  botInfo(string const &short_description_, string const &description_, object_ptr<photo> &&photo_, object_ptr<animation> &&animation_, int53 manager_bot_user_id_, object_ptr<botMenuButton> &&menu_button_, array<object_ptr<botCommand>> &&commands_, string const &privacy_policy_url_, object_ptr<chatAdministratorRights> &&default_group_administrator_rights_, object_ptr<chatAdministratorRights> &&default_channel_administrator_rights_, object_ptr<affiliateProgramInfo> &&affiliate_program_, int32 web_app_background_light_color_, int32 web_app_background_dark_color_, int32 web_app_header_light_color_, int32 web_app_header_dark_color_, object_ptr<botVerificationParameters> &&verification_parameters_, bool can_get_revenue_statistics_, bool can_manage_emoji_status_, bool has_media_previews_, object_ptr<botProfileWidget> &&profile_widget_, object_ptr<InternalLinkType> &&edit_commands_link_, object_ptr<InternalLinkType> &&edit_description_link_, object_ptr<InternalLinkType> &&edit_description_media_link_, object_ptr<InternalLinkType> &&edit_settings_link_);
 
-  static const std::int32_t ID = -586441582;
+  static const std::int32_t ID = -228023156;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -2237,6 +2240,28 @@ class botMenuButton final : public Object {
   botMenuButton(string const &text_, string const &url_);
 
   static const std::int32_t ID = -944407322;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class botProfileWidget final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string html_;
+  string public_data_;
+  string chat_data_;
+  bool is_bot_started_;
+  bool can_send_queries_;
+  bool can_send_background_queries_;
+
+  botProfileWidget();
+
+  botProfileWidget(string const &html_, string const &public_data_, string const &chat_data_, bool is_bot_started_, bool can_send_queries_, bool can_send_background_queries_);
+
+  static const std::int32_t ID = -402520087;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -3542,6 +3567,26 @@ class callId final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class document;
+
+class callPacketRecoveryModel final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 version_;
+  object_ptr<document> model_;
+
+  callPacketRecoveryModel();
+
+  callPacketRecoveryModel(int32 version_, object_ptr<document> &&model_);
+
+  static const std::int32_t ID = -1560142125;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class CallProblem: public Object {
  public:
 };
@@ -4296,6 +4341,7 @@ class chat final : public Object {
   bool has_protected_content_;
   bool is_translatable_;
   bool is_marked_as_unread_;
+  bool is_marked_as_spam_;
   bool view_as_topics_;
   bool has_scheduled_messages_;
   bool has_welcome_messages_;
@@ -4326,9 +4372,9 @@ class chat final : public Object {
 
   chat();
 
-  chat(int53 id_, object_ptr<ChatType> &&type_, string const &title_, object_ptr<chatPhotoInfo> &&photo_, int32 accent_color_id_, int64 background_custom_emoji_id_, object_ptr<upgradedGiftColors> &&upgraded_gift_colors_, int32 profile_accent_color_id_, int64 profile_background_custom_emoji_id_, object_ptr<chatPermissions> &&permissions_, object_ptr<message> &&last_message_, array<object_ptr<chatPosition>> &&positions_, array<object_ptr<ChatList>> &&chat_lists_, object_ptr<MessageSender> &&message_sender_id_, object_ptr<BlockList> &&block_list_, bool has_protected_content_, bool is_translatable_, bool is_marked_as_unread_, bool view_as_topics_, bool has_scheduled_messages_, bool has_welcome_messages_, bool can_be_deleted_only_for_self_, bool can_be_deleted_for_all_users_, bool can_be_reported_, bool default_disable_notification_, int32 unread_count_, int53 last_read_inbox_message_id_, int53 last_read_outbox_message_id_, int32 unread_mention_count_, int32 unread_reaction_count_, int32 unread_poll_vote_count_, object_ptr<chatNotificationSettings> &&notification_settings_, object_ptr<ChatAvailableReactions> &&available_reactions_, int32 message_auto_delete_time_, object_ptr<emojiStatus> &&emoji_status_, object_ptr<chatBackground> &&background_, object_ptr<ChatTheme> &&theme_, object_ptr<ChatActionBar> &&action_bar_, object_ptr<businessBotManageBar> &&business_bot_manage_bar_, object_ptr<videoChat> &&video_chat_, object_ptr<chatJoinRequestsInfo> &&pending_join_requests_, int53 reply_markup_message_id_, object_ptr<draftMessage> &&draft_message_, object_ptr<textCompositionParameters> &&text_composition_parameters_, string const &client_data_);
+  chat(int53 id_, object_ptr<ChatType> &&type_, string const &title_, object_ptr<chatPhotoInfo> &&photo_, int32 accent_color_id_, int64 background_custom_emoji_id_, object_ptr<upgradedGiftColors> &&upgraded_gift_colors_, int32 profile_accent_color_id_, int64 profile_background_custom_emoji_id_, object_ptr<chatPermissions> &&permissions_, object_ptr<message> &&last_message_, array<object_ptr<chatPosition>> &&positions_, array<object_ptr<ChatList>> &&chat_lists_, object_ptr<MessageSender> &&message_sender_id_, object_ptr<BlockList> &&block_list_, bool has_protected_content_, bool is_translatable_, bool is_marked_as_unread_, bool is_marked_as_spam_, bool view_as_topics_, bool has_scheduled_messages_, bool has_welcome_messages_, bool can_be_deleted_only_for_self_, bool can_be_deleted_for_all_users_, bool can_be_reported_, bool default_disable_notification_, int32 unread_count_, int53 last_read_inbox_message_id_, int53 last_read_outbox_message_id_, int32 unread_mention_count_, int32 unread_reaction_count_, int32 unread_poll_vote_count_, object_ptr<chatNotificationSettings> &&notification_settings_, object_ptr<ChatAvailableReactions> &&available_reactions_, int32 message_auto_delete_time_, object_ptr<emojiStatus> &&emoji_status_, object_ptr<chatBackground> &&background_, object_ptr<ChatTheme> &&theme_, object_ptr<ChatActionBar> &&action_bar_, object_ptr<businessBotManageBar> &&business_bot_manage_bar_, object_ptr<videoChat> &&video_chat_, object_ptr<chatJoinRequestsInfo> &&pending_join_requests_, int53 reply_markup_message_id_, object_ptr<draftMessage> &&draft_message_, object_ptr<textCompositionParameters> &&text_composition_parameters_, string const &client_data_);
 
-  static const std::int32_t ID = 765433541;
+  static const std::int32_t ID = 514365315;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -8194,6 +8240,26 @@ class communityAddChatRequests final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class CommunityMemberStatus;
+
+class communityAdministrator final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 user_id_;
+  object_ptr<CommunityMemberStatus> status_;
+
+  communityAdministrator();
+
+  communityAdministrator(int53 user_id_, object_ptr<CommunityMemberStatus> &&status_);
+
+  static const std::int32_t ID = 1126693316;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class communityAdministratorRights final : public Object {
   std::int32_t get_id() const final {
     return ID;
@@ -8211,6 +8277,66 @@ class communityAdministratorRights final : public Object {
   communityAdministratorRights(bool can_manage_community_, bool can_change_info_, bool can_edit_chat_list_, bool can_promote_members_, bool can_ban_members_);
 
   static const std::int32_t ID = -954068218;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityAdministrator;
+
+class communityAdministrators final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<communityAdministrator>> administrators_;
+
+  communityAdministrators();
+
+  explicit communityAdministrators(array<object_ptr<communityAdministrator>> &&administrators_);
+
+  static const std::int32_t ID = 1708062536;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class MessageSender;
+
+class communityBannedMember final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  object_ptr<MessageSender> member_id_;
+  int53 banned_by_user_id_;
+  int32 ban_date_;
+
+  communityBannedMember();
+
+  communityBannedMember(object_ptr<MessageSender> &&member_id_, int53 banned_by_user_id_, int32 ban_date_);
+
+  static const std::int32_t ID = -954164280;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityBannedMember;
+
+class communityBannedMembers final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 total_count_;
+  array<object_ptr<communityBannedMember>> members_;
+
+  communityBannedMembers();
+
+  communityBannedMembers(int32 total_count_, array<object_ptr<communityBannedMember>> &&members_);
+
+  static const std::int32_t ID = -370599715;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -11217,6 +11343,7 @@ class gift final : public Object {
   bool has_colors_;
   bool is_for_birthday_;
   bool is_premium_;
+  bool is_new_;
   object_ptr<giftAuction> auction_info_;
   int32 next_send_date_;
   object_ptr<giftPurchaseLimits> user_limits_;
@@ -11227,9 +11354,9 @@ class gift final : public Object {
 
   gift();
 
-  gift(int64 id_, int53 publisher_chat_id_, object_ptr<sticker> &&sticker_, int53 star_count_, int53 default_sell_star_count_, int53 upgrade_star_count_, int32 upgrade_variant_count_, bool has_colors_, bool is_for_birthday_, bool is_premium_, object_ptr<giftAuction> &&auction_info_, int32 next_send_date_, object_ptr<giftPurchaseLimits> &&user_limits_, object_ptr<giftPurchaseLimits> &&overall_limits_, object_ptr<giftBackground> &&background_, int32 first_send_date_, int32 last_send_date_);
+  gift(int64 id_, int53 publisher_chat_id_, object_ptr<sticker> &&sticker_, int53 star_count_, int53 default_sell_star_count_, int53 upgrade_star_count_, int32 upgrade_variant_count_, bool has_colors_, bool is_for_birthday_, bool is_premium_, bool is_new_, object_ptr<giftAuction> &&auction_info_, int32 next_send_date_, object_ptr<giftPurchaseLimits> &&user_limits_, object_ptr<giftPurchaseLimits> &&overall_limits_, object_ptr<giftBackground> &&background_, int32 first_send_date_, int32 last_send_date_);
 
-  static const std::int32_t ID = 1567244615;
+  static const std::int32_t ID = -92960776;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -22848,6 +22975,34 @@ class messageSourceScreenshot final : public MessageSource {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class messageSourceNewsfeed final : public MessageSource {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  messageSourceNewsfeed();
+
+  static const std::int32_t ID = 201379686;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class messageSourceStory final : public MessageSource {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  messageSourceStory();
+
+  static const std::int32_t ID = 2031513870;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class messageSourceOther final : public MessageSource {
   std::int32_t get_id() const final {
     return ID;
@@ -23241,6 +23396,304 @@ class newSticker final : public Object {
   newSticker(object_ptr<InputFile> &&sticker_, object_ptr<StickerFormat> &&format_, string const &emojis_, object_ptr<maskPosition> &&mask_position_, array<string> &&keywords_);
 
   static const std::int32_t ID = -2147463841;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class FileType;
+
+class NewsfeedAction: public Object {
+ public:
+};
+
+class newsfeedActionShareMessage final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionShareMessage();
+
+  static const std::int32_t ID = 961955251;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionCopyMessageLink final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionCopyMessageLink();
+
+  static const std::int32_t ID = 1429737588;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionOpenLink final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool is_in_app_;
+
+  newsfeedActionOpenLink();
+
+  explicit newsfeedActionOpenLink(bool is_in_app_);
+
+  static const std::int32_t ID = -1622155566;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionOpenMedia final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  object_ptr<FileType> file_type_;
+
+  newsfeedActionOpenMedia();
+
+  explicit newsfeedActionOpenMedia(object_ptr<FileType> &&file_type_);
+
+  static const std::int32_t ID = -1138960608;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionHideChat final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionHideChat();
+
+  static const std::int32_t ID = -2121453993;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionOpenChat final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionOpenChat();
+
+  static const std::int32_t ID = 2027328975;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionOpenMessage final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionOpenMessage();
+
+  static const std::int32_t ID = -1016360307;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedActionOpenInstantView final : public NewsfeedAction {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedActionOpenInstantView();
+
+  static const std::int32_t ID = 822765576;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedInterestCategory;
+
+class newsfeedInterestCategories final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<newsfeedInterestCategory>> categories_;
+  array<int32> selected_category_ids_;
+
+  newsfeedInterestCategories();
+
+  newsfeedInterestCategories(array<object_ptr<newsfeedInterestCategory>> &&categories_, array<int32> &&selected_category_ids_);
+
+  static const std::int32_t ID = -693437440;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedInterestCategory final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 id_;
+  string title_;
+  string emoji_;
+  int64 custom_emoji_id_;
+
+  newsfeedInterestCategory();
+
+  newsfeedInterestCategory(int32 id_, string const &title_, string const &emoji_, int64 custom_emoji_id_);
+
+  static const std::int32_t ID = 632789775;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class message;
+
+class NewsfeedItem: public Object {
+ public:
+};
+
+class newsfeedItemMessage final : public NewsfeedItem {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  object_ptr<message> message_;
+  int32 recommendation_rank_;
+
+  newsfeedItemMessage();
+
+  newsfeedItemMessage(object_ptr<message> &&message_, int32 recommendation_rank_);
+
+  static const std::int32_t ID = -659215480;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedItemMessageAlbum final : public NewsfeedItem {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<message>> messages_;
+  int32 first_recommendation_rank_;
+
+  newsfeedItemMessageAlbum();
+
+  newsfeedItemMessageAlbum(array<object_ptr<message>> &&messages_, int32 first_recommendation_rank_);
+
+  static const std::int32_t ID = 149473074;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedItemInterestCategories final : public NewsfeedItem {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  newsfeedItemInterestCategories();
+
+  static const std::int32_t ID = 1725218673;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedPosition final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 date_;
+  int53 chat_id_;
+  int53 message_id_;
+
+  newsfeedPosition();
+
+  newsfeedPosition(int32 date_, int53 chat_id_, int53 message_id_);
+
+  static const std::int32_t ID = 661342614;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedRecommendation final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 recommendation_id_;
+  int32 rank_;
+
+  newsfeedRecommendation();
+
+  newsfeedRecommendation(int64 recommendation_id_, int32 rank_);
+
+  static const std::int32_t ID = 591078619;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class NewsfeedItem;
+
+class newsfeedRecommendations final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 recommendation_id_;
+  array<object_ptr<NewsfeedItem>> items_;
+
+  newsfeedRecommendations();
+
+  newsfeedRecommendations(int64 recommendation_id_, array<object_ptr<NewsfeedItem>> &&items_);
+
+  static const std::int32_t ID = -1825688399;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class sponsoredMessage;
+
+class newsfeedSponsoredMessages final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<sponsoredMessage>> messages_;
+  int32 messages_before_first_;
+  int32 messages_between_;
+
+  newsfeedSponsoredMessages();
+
+  newsfeedSponsoredMessages(array<object_ptr<sponsoredMessage>> &&messages_, int32 messages_before_first_, int32 messages_between_);
+
+  static const std::int32_t ID = -684327717;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -35589,6 +36042,7 @@ class supergroup final : public Object {
   bool has_location_;
   bool sign_messages_;
   bool show_message_sender_;
+  bool is_hidden_from_chat_lists_;
   bool join_to_send_messages_;
   bool join_by_request_;
   bool is_slow_mode_enabled_;
@@ -35607,9 +36061,9 @@ class supergroup final : public Object {
 
   supergroup();
 
-  supergroup(int53 id_, object_ptr<usernames> &&usernames_, int32 date_, object_ptr<ChatMemberStatus> &&status_, int32 member_count_, int32 boost_level_, bool has_automatic_translation_, bool has_linked_chat_, bool has_location_, bool sign_messages_, bool show_message_sender_, bool join_to_send_messages_, bool join_by_request_, bool is_slow_mode_enabled_, bool is_channel_, bool is_broadcast_group_, bool is_forum_, bool is_direct_messages_group_, bool is_administered_direct_messages_group_, object_ptr<verificationStatus> &&verification_status_, bool has_direct_messages_group_, bool has_forum_tabs_, bool has_forum_sidebar_, object_ptr<restrictionInfo> &&restriction_info_, int53 paid_message_star_count_, object_ptr<ActiveStoryState> &&active_story_state_);
+  supergroup(int53 id_, object_ptr<usernames> &&usernames_, int32 date_, object_ptr<ChatMemberStatus> &&status_, int32 member_count_, int32 boost_level_, bool has_automatic_translation_, bool has_linked_chat_, bool has_location_, bool sign_messages_, bool show_message_sender_, bool is_hidden_from_chat_lists_, bool join_to_send_messages_, bool join_by_request_, bool is_slow_mode_enabled_, bool is_channel_, bool is_broadcast_group_, bool is_forum_, bool is_direct_messages_group_, bool is_administered_direct_messages_group_, object_ptr<verificationStatus> &&verification_status_, bool has_direct_messages_group_, bool has_forum_tabs_, bool has_forum_sidebar_, object_ptr<restrictionInfo> &&restriction_info_, int53 paid_message_star_count_, object_ptr<ActiveStoryState> &&active_story_state_);
 
-  static const std::int32_t ID = -1673662503;
+  static const std::int32_t ID = 1081293940;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -38005,6 +38459,48 @@ class tonWalletSecretPhrase final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class tonWalletStakingInfo final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool is_halted_;
+  bool are_deposits_closed_;
+  double annual_rate_;
+  int64 staked_amount_;
+  int64 available_amount_;
+  int64 pending_amount_;
+  int32 round_close_date_;
+
+  tonWalletStakingInfo();
+
+  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_);
+
+  static const std::int32_t ID = 1634118606;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletStakingTransaction final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string destination_address_;
+  int64 gram_amount_;
+  bytes body_;
+
+  tonWalletStakingTransaction();
+
+  tonWalletStakingTransaction(string const &destination_address_, int64 gram_amount_, bytes const &body_);
+
+  static const std::int32_t ID = -944244883;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class tonWalletState final : public Object {
   std::int32_t get_id() const final {
     return ID;
@@ -38354,6 +38850,54 @@ class tonWalletTransactionTypeTelegramGiftOfferExpiration final : public TonWall
   tonWalletTransactionTypeTelegramGiftOfferExpiration(object_ptr<tonNft> &&nft_, string const &offer_address_, string const &counterparty_address_, int64 price_, int64 refund_amount_);
 
   static const std::int32_t ID = -614834913;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletTransactionTypeStakingDeposit final : public TonWalletTransactionType {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 amount_;
+
+  tonWalletTransactionTypeStakingDeposit();
+
+  explicit tonWalletTransactionTypeStakingDeposit(int64 amount_);
+
+  static const std::int32_t ID = -905709914;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletTransactionTypeStakingWithdrawal final : public TonWalletTransactionType {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 amount_;
+
+  tonWalletTransactionTypeStakingWithdrawal();
+
+  explicit tonWalletTransactionTypeStakingWithdrawal(int64 amount_);
+
+  static const std::int32_t ID = -73724245;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletTransactionTypeStakingWithdrawalRequest final : public TonWalletTransactionType {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  tonWalletTransactionTypeStakingWithdrawalRequest();
+
+  static const std::int32_t ID = 1480418712;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -38837,6 +39381,8 @@ class message;
 class messageInteractionInfo;
 
 class messageReaction;
+
+class newsfeedPosition;
 
 class notification;
 
@@ -39840,6 +40386,24 @@ class updateChatIsMarkedAsUnread final : public Update {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class updateChatIsMarkedAsSpam final : public Update {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  bool is_marked_as_spam_;
+
+  updateChatIsMarkedAsSpam();
+
+  updateChatIsMarkedAsSpam(int53 chat_id_, bool is_marked_as_spam_);
+
+  static const std::int32_t ID = 1313356771;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class updateChatViewAsTopics final : public Update {
   std::int32_t get_id() const final {
     return ID;
@@ -39927,6 +40491,24 @@ class updateChatFolders final : public Update {
   updateChatFolders(array<object_ptr<chatFolderInfo>> &&chat_folders_, int32 main_chat_list_position_, bool are_tags_enabled_);
 
   static const std::int32_t ID = 1998101395;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class updateNewsfeedReadPosition final : public Update {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 chat_folder_id_;
+  object_ptr<newsfeedPosition> read_position_;
+
+  updateNewsfeedReadPosition();
+
+  updateNewsfeedReadPosition(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&read_position_);
+
+  static const std::int32_t ID = 977951948;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -42354,6 +42936,27 @@ class updateNewWidgetCopyQuery final : public Update {
   updateNewWidgetCopyQuery(int64 id_, int53 sender_user_id_, object_ptr<WidgetQueryType> &&query_type_, bytes const &data_, int64 widget_id_, object_ptr<tonWalletCard> &&wallet_card_);
 
   static const std::int32_t ID = 755000376;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class updateNewBotProfileWidgetQuery final : public Update {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 id_;
+  int53 sender_user_id_;
+  object_ptr<WidgetQueryType> query_type_;
+  bytes data_;
+  object_ptr<tonWalletCard> wallet_card_;
+
+  updateNewBotProfileWidgetQuery();
+
+  updateNewBotProfileWidgetQuery(int64 id_, int53 sender_user_id_, object_ptr<WidgetQueryType> &&query_type_, bytes const &data_, object_ptr<tonWalletCard> &&wallet_card_);
+
+  static const std::int32_t ID = 806361112;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -47485,6 +48088,29 @@ class clickChatSponsoredMessage final : public Function {
 
 class ok;
 
+class clickNewsfeedSponsoredMessage final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 message_id_;
+  bool is_media_click_;
+  bool from_fullscreen_;
+
+  clickNewsfeedSponsoredMessage();
+
+  clickNewsfeedSponsoredMessage(int53 message_id_, bool is_media_click_, bool from_fullscreen_);
+
+  static const std::int32_t ID = 1761169162;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
 class clickPremiumSubscriptionButton final : public Function {
   std::int32_t get_id() const final {
     return ID;
@@ -50087,6 +50713,50 @@ class editBotMediaPreview final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ok;
+
+class editBotProfileWidgetChatData final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 user_id_;
+  string chat_data_;
+
+  editBotProfileWidgetChatData();
+
+  editBotProfileWidgetChatData(int53 user_id_, string const &chat_data_);
+
+  static const std::int32_t ID = -2007038994;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class editBotProfileWidgetData final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string public_data_;
+  int32 cache_time_;
+
+  editBotProfileWidgetData();
+
+  editBotProfileWidgetData(string const &public_data_, int32 cache_time_);
+
+  static const std::int32_t ID = 1304244496;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class businessChatLink;
 
 class inputBusinessChatLink;
@@ -51998,6 +52668,52 @@ class getBotName final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class widgetPublicData;
+
+class getBotProfileWidgetPublicData final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 bot_user_id_;
+
+  getBotProfileWidgetPublicData();
+
+  explicit getBotProfileWidgetPublicData(int53 bot_user_id_);
+
+  static const std::int32_t ID = -627362007;
+
+  using ReturnType = object_ptr<widgetPublicData>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class WidgetQueryType;
+
+class widgetQueryAnswer;
+
+class getBotProfileWidgetQueryAnswer final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 bot_user_id_;
+  object_ptr<WidgetQueryType> query_type_;
+  bytes data_;
+
+  getBotProfileWidgetQueryAnswer();
+
+  getBotProfileWidgetQueryAnswer(int53 bot_user_id_, object_ptr<WidgetQueryType> &&query_type_, bytes const &data_);
+
+  static const std::int32_t ID = 1282217105;
+
+  using ReturnType = object_ptr<widgetQueryAnswer>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class count;
 
 class getBotSimilarBotCount final : public Function {
@@ -52159,6 +52875,27 @@ class getBusinessFeatures final : public Function {
   static const std::int32_t ID = -997171199;
 
   using ReturnType = object_ptr<businessFeatures>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class callPacketRecoveryModel;
+
+class getCallPacketRecoveryModel final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 version_;
+
+  getCallPacketRecoveryModel();
+
+  explicit getCallPacketRecoveryModel(int32 version_);
+
+  static const std::int32_t ID = -1839268415;
+
+  using ReturnType = object_ptr<callPacketRecoveryModel>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -53440,6 +54177,51 @@ class getCommunityAddChatRequests final : public Function {
   static const std::int32_t ID = -1000408904;
 
   using ReturnType = object_ptr<communityAddChatRequests>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityAdministrators;
+
+class getCommunityAdministrators final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 community_id_;
+
+  getCommunityAdministrators();
+
+  explicit getCommunityAdministrators(int53 community_id_);
+
+  static const std::int32_t ID = 167928358;
+
+  using ReturnType = object_ptr<communityAdministrators>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class communityBannedMembers;
+
+class getCommunityBannedMembers final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 community_id_;
+  string query_;
+  int32 offset_;
+  int32 limit_;
+
+  getCommunityBannedMembers();
+
+  getCommunityBannedMembers(int53 community_id_, string const &query_, int32 offset_, int32 limit_);
+
+  static const std::int32_t ID = 1366261431;
+
+  using ReturnType = object_ptr<communityBannedMembers>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -56136,6 +56918,72 @@ class getNewChatPrivacySettings final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class messages;
+
+class newsfeedPosition;
+
+class getNewsfeed final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 chat_folder_id_;
+  object_ptr<newsfeedPosition> from_position_;
+  bool from_read_position_;
+  int32 offset_;
+  int32 limit_;
+
+  getNewsfeed();
+
+  getNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
+
+  static const std::int32_t ID = -998050436;
+
+  using ReturnType = object_ptr<messages>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedInterestCategories;
+
+class getNewsfeedInterestCategories final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  getNewsfeedInterestCategories();
+
+  static const std::int32_t ID = 2145491360;
+
+  using ReturnType = object_ptr<newsfeedInterestCategories>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedSponsoredMessages;
+
+class getNewsfeedSponsoredMessages final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool for_recommendations_;
+
+  getNewsfeedSponsoredMessages();
+
+  explicit getNewsfeedSponsoredMessages(bool for_recommendations_);
+
+  static const std::int32_t ID = 818028672;
+
+  using ReturnType = object_ptr<newsfeedSponsoredMessages>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class oauthLinkInfo;
 
 class getOauthLinkInfo final : public Function {
@@ -57158,6 +58006,28 @@ class getRecommendedChats final : public Function {
   static const std::int32_t ID = -649884303;
 
   using ReturnType = object_ptr<chats>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedRecommendations;
+
+class getRecommendedNewsfeed final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 limit_;
+  bool refresh_;
+
+  getRecommendedNewsfeed();
+
+  getRecommendedNewsfeed(int32 limit_, bool refresh_);
+
+  static const std::int32_t ID = 111329167;
+
+  using ReturnType = object_ptr<newsfeedRecommendations>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -58620,6 +59490,46 @@ class getTonWalletSecretPhrase final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class tonWalletStakingTransaction;
+
+class getTonWalletStakeTransaction final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 amount_;
+  bool stake_all_;
+
+  getTonWalletStakeTransaction();
+
+  getTonWalletStakeTransaction(int64 amount_, bool stake_all_);
+
+  static const std::int32_t ID = -2121395792;
+
+  using ReturnType = object_ptr<tonWalletStakingTransaction>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletStakingInfo;
+
+class getTonWalletStakingInfo final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+
+  getTonWalletStakingInfo();
+
+  static const std::int32_t ID = 1484750630;
+
+  using ReturnType = object_ptr<tonWalletStakingInfo>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class tonWalletTransaction;
 
 class getTonWalletTransaction final : public Function {
@@ -58683,6 +59593,28 @@ class getTonWalletTransactions final : public Function {
   static const std::int32_t ID = 1119847015;
 
   using ReturnType = object_ptr<tonWalletTransactions>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class tonWalletStakingTransaction;
+
+class getTonWalletUnstakeTransaction final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int64 amount_;
+  bool withdraw_all_;
+
+  getTonWalletUnstakeTransaction();
+
+  getTonWalletUnstakeTransaction(int64 amount_, bool withdraw_all_);
+
+  static const std::int32_t ID = 1331803964;
+
+  using ReturnType = object_ptr<tonWalletStakingTransaction>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -59971,6 +60903,27 @@ class logOut final : public Function {
 
 class ok;
 
+class markChatAsNotSpam final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+
+  markChatAsNotSpam();
+
+  explicit markChatAsNotSpam(int53 chat_id_);
+
+  static const std::int32_t ID = -2012208805;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
 class markChecklistTasksAsDone final : public Function {
   std::int32_t get_id() const final {
     return ID;
@@ -60860,6 +61813,30 @@ class readFilePart final : public Function {
   static const std::int32_t ID = -174576822;
 
   using ReturnType = object_ptr<data>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedPosition;
+
+class ok;
+
+class readNewsfeed final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 chat_folder_id_;
+  object_ptr<newsfeedPosition> position_;
+
+  readNewsfeed();
+
+  readNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&position_);
+
+  static const std::int32_t ID = -1499504799;
+
+  using ReturnType = object_ptr<ok>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -62219,6 +63196,28 @@ class reportMessageReactions final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ReportSponsoredResult;
+
+class reportNewsfeedSponsoredMessage final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 message_id_;
+  bytes option_id_;
+
+  reportNewsfeedSponsoredMessage();
+
+  reportNewsfeedSponsoredMessage(int53 message_id_, bytes const &option_id_);
+
+  static const std::int32_t ID = -58841744;
+
+  using ReturnType = object_ptr<ReportSponsoredResult>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 class reportPhoneNumberCodeMissing final : public Function {
@@ -63096,8 +64095,10 @@ class searchGiftsForResale final : public Function {
   }
 
  public:
-  int64 gift_id_;
+  array<int64> gift_ids_;
+  string query_;
   object_ptr<GiftForResaleOrder> order_;
+  bool reverse_order_;
   bool for_crafting_;
   bool for_stars_;
   bool for_grams_;
@@ -63108,9 +64109,9 @@ class searchGiftsForResale final : public Function {
 
   searchGiftsForResale();
 
-  searchGiftsForResale(int64 gift_id_, object_ptr<GiftForResaleOrder> &&order_, bool for_crafting_, bool for_stars_, bool for_grams_, bool for_fragment_, array<object_ptr<UpgradedGiftAttributeId>> &&attributes_, string const &offset_, int32 limit_);
+  searchGiftsForResale(array<int64> &&gift_ids_, string const &query_, object_ptr<GiftForResaleOrder> &&order_, bool reverse_order_, bool for_crafting_, bool for_stars_, bool for_grams_, bool for_fragment_, array<object_ptr<UpgradedGiftAttributeId>> &&attributes_, string const &offset_, int32 limit_);
 
-  static const std::int32_t ID = -254519160;
+  static const std::int32_t ID = -1750688227;
 
   using ReturnType = object_ptr<giftsForResale>;
 
@@ -63431,6 +64432,28 @@ class searchRecentlyFoundChats final : public Function {
   static const std::int32_t ID = -1323794817;
 
   using ReturnType = object_ptr<chats>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedRecommendations;
+
+class searchRecommendedNewsfeed final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string query_;
+  int32 limit_;
+
+  searchRecommendedNewsfeed();
+
+  searchRecommendedNewsfeed(string const &query_, int32 limit_);
+
+  static const std::int32_t ID = -59306482;
+
+  using ReturnType = object_ptr<newsfeedRecommendations>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -64223,6 +65246,10 @@ class sendMessageAlbum final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class MessageSource;
+
+class newsfeedRecommendation;
+
 class ok;
 
 class sendMessageViewMetrics final : public Function {
@@ -64237,12 +65264,46 @@ class sendMessageViewMetrics final : public Function {
   int32 active_time_in_view_ms_;
   int32 height_to_viewport_ratio_per_mille_;
   int32 seen_range_ratio_per_mille_;
+  object_ptr<MessageSource> source_;
+  object_ptr<newsfeedRecommendation> recommendation_;
 
   sendMessageViewMetrics();
 
-  sendMessageViewMetrics(int53 chat_id_, int53 message_id_, int32 time_in_view_ms_, int32 active_time_in_view_ms_, int32 height_to_viewport_ratio_per_mille_, int32 seen_range_ratio_per_mille_);
+  sendMessageViewMetrics(int53 chat_id_, int53 message_id_, int32 time_in_view_ms_, int32 active_time_in_view_ms_, int32 height_to_viewport_ratio_per_mille_, int32 seen_range_ratio_per_mille_, object_ptr<MessageSource> &&source_, object_ptr<newsfeedRecommendation> &&recommendation_);
 
-  static const std::int32_t ID = 698012087;
+  static const std::int32_t ID = 1163906625;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class MessageSource;
+
+class NewsfeedAction;
+
+class newsfeedRecommendation;
+
+class ok;
+
+class sendNewsfeedEvent final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  int53 message_id_;
+  object_ptr<NewsfeedAction> action_;
+  int32 duration_ms_;
+  object_ptr<MessageSource> source_;
+  object_ptr<newsfeedRecommendation> recommendation_;
+
+  sendNewsfeedEvent();
+
+  sendNewsfeedEvent(int53 chat_id_, int53 message_id_, object_ptr<NewsfeedAction> &&action_, int32 duration_ms_, object_ptr<MessageSource> &&source_, object_ptr<newsfeedRecommendation> &&recommendation_);
+
+  static const std::int32_t ID = 718281484;
 
   using ReturnType = object_ptr<ok>;
 
@@ -65965,6 +67026,31 @@ class setCommands final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class communityAdministratorRights;
+
+class ok;
+
+class setCommunityMemberAdministratorRights final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 community_id_;
+  int53 user_id_;
+  object_ptr<communityAdministratorRights> rights_;
+
+  setCommunityMemberAdministratorRights();
+
+  setCommunityMemberAdministratorRights(int53 community_id_, int53 user_id_, object_ptr<communityAdministratorRights> &&rights_);
+
+  static const std::int32_t ID = 1906816635;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 class setCommunityName final : public Function {
@@ -66927,6 +68013,50 @@ class setNewChatPrivacySettings final : public Function {
   explicit setNewChatPrivacySettings(object_ptr<newChatPrivacySettings> &&settings_);
 
   static const std::int32_t ID = 1774139215;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setNewsfeedInterestCategories final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<int32> category_ids_;
+
+  setNewsfeedInterestCategories();
+
+  explicit setNewsfeedInterestCategories(array<int32> &&category_ids_);
+
+  static const std::int32_t ID = 173379882;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setNewsfeedMessageInterest final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  int53 message_id_;
+  bool is_interesting_;
+
+  setNewsfeedMessageInterest();
+
+  setNewsfeedMessageInterest(int53 chat_id_, int53 message_id_, bool is_interesting_);
+
+  static const std::int32_t ID = -178688437;
 
   using ReturnType = object_ptr<ok>;
 
@@ -68889,6 +70019,28 @@ class toggleChatHasProtectedContent final : public Function {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class ChatJoinResult;
+
+class toggleChatIsHiddenFromChatLists final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  bool is_hidden_from_chat_lists_;
+
+  toggleChatIsHiddenFromChatLists();
+
+  toggleChatIsHiddenFromChatLists(int53 chat_id_, bool is_hidden_from_chat_lists_);
+
+  static const std::int32_t ID = 547809470;
+
+  using ReturnType = object_ptr<ChatJoinResult>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class ok;
 
 class toggleChatIsMarkedAsUnread final : public Function {
@@ -70097,6 +71249,27 @@ class viewMessages final : public Function {
   viewMessages(int53 chat_id_, array<int53> &&message_ids_, object_ptr<MessageSource> &&source_, bool force_read_);
 
   static const std::int32_t ID = 960236656;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class viewNewsfeedSponsoredMessage final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 message_id_;
+
+  viewNewsfeedSponsoredMessage();
+
+  explicit viewNewsfeedSponsoredMessage(int53 message_id_);
+
+  static const std::int32_t ID = 2118023718;
 
   using ReturnType = object_ptr<ok>;
 

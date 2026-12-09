@@ -346,6 +346,9 @@ bool downcast_call(Object &obj, const T &func) {
     case botMenuButton::ID:
       func(static_cast<botMenuButton &>(obj));
       return true;
+    case botProfileWidget::ID:
+      func(static_cast<botProfileWidget &>(obj));
+      return true;
     case botSettingIsInline::ID:
       func(static_cast<botSettingIsInline &>(obj));
       return true;
@@ -564,6 +567,9 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case callId::ID:
       func(static_cast<callId &>(obj));
+      return true;
+    case callPacketRecoveryModel::ID:
+      func(static_cast<callPacketRecoveryModel &>(obj));
       return true;
     case callProblemEcho::ID:
       func(static_cast<callProblemEcho &>(obj));
@@ -1285,8 +1291,20 @@ bool downcast_call(Object &obj, const T &func) {
     case communityAddChatRequests::ID:
       func(static_cast<communityAddChatRequests &>(obj));
       return true;
+    case communityAdministrator::ID:
+      func(static_cast<communityAdministrator &>(obj));
+      return true;
     case communityAdministratorRights::ID:
       func(static_cast<communityAdministratorRights &>(obj));
+      return true;
+    case communityAdministrators::ID:
+      func(static_cast<communityAdministrators &>(obj));
+      return true;
+    case communityBannedMember::ID:
+      func(static_cast<communityBannedMember &>(obj));
+      return true;
+    case communityBannedMembers::ID:
+      func(static_cast<communityBannedMembers &>(obj));
       return true;
     case communityChat::ID:
       func(static_cast<communityChat &>(obj));
@@ -3526,6 +3544,12 @@ bool downcast_call(Object &obj, const T &func) {
     case messageSourceScreenshot::ID:
       func(static_cast<messageSourceScreenshot &>(obj));
       return true;
+    case messageSourceNewsfeed::ID:
+      func(static_cast<messageSourceNewsfeed &>(obj));
+      return true;
+    case messageSourceStory::ID:
+      func(static_cast<messageSourceStory &>(obj));
+      return true;
     case messageSourceOther::ID:
       func(static_cast<messageSourceOther &>(obj));
       return true;
@@ -3588,6 +3612,57 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case newSticker::ID:
       func(static_cast<newSticker &>(obj));
+      return true;
+    case newsfeedActionShareMessage::ID:
+      func(static_cast<newsfeedActionShareMessage &>(obj));
+      return true;
+    case newsfeedActionCopyMessageLink::ID:
+      func(static_cast<newsfeedActionCopyMessageLink &>(obj));
+      return true;
+    case newsfeedActionOpenLink::ID:
+      func(static_cast<newsfeedActionOpenLink &>(obj));
+      return true;
+    case newsfeedActionOpenMedia::ID:
+      func(static_cast<newsfeedActionOpenMedia &>(obj));
+      return true;
+    case newsfeedActionHideChat::ID:
+      func(static_cast<newsfeedActionHideChat &>(obj));
+      return true;
+    case newsfeedActionOpenChat::ID:
+      func(static_cast<newsfeedActionOpenChat &>(obj));
+      return true;
+    case newsfeedActionOpenMessage::ID:
+      func(static_cast<newsfeedActionOpenMessage &>(obj));
+      return true;
+    case newsfeedActionOpenInstantView::ID:
+      func(static_cast<newsfeedActionOpenInstantView &>(obj));
+      return true;
+    case newsfeedInterestCategories::ID:
+      func(static_cast<newsfeedInterestCategories &>(obj));
+      return true;
+    case newsfeedInterestCategory::ID:
+      func(static_cast<newsfeedInterestCategory &>(obj));
+      return true;
+    case newsfeedItemMessage::ID:
+      func(static_cast<newsfeedItemMessage &>(obj));
+      return true;
+    case newsfeedItemMessageAlbum::ID:
+      func(static_cast<newsfeedItemMessageAlbum &>(obj));
+      return true;
+    case newsfeedItemInterestCategories::ID:
+      func(static_cast<newsfeedItemInterestCategories &>(obj));
+      return true;
+    case newsfeedPosition::ID:
+      func(static_cast<newsfeedPosition &>(obj));
+      return true;
+    case newsfeedRecommendation::ID:
+      func(static_cast<newsfeedRecommendation &>(obj));
+      return true;
+    case newsfeedRecommendations::ID:
+      func(static_cast<newsfeedRecommendations &>(obj));
+      return true;
+    case newsfeedSponsoredMessages::ID:
+      func(static_cast<newsfeedSponsoredMessages &>(obj));
       return true;
     case notification::ID:
       func(static_cast<notification &>(obj));
@@ -6001,6 +6076,12 @@ bool downcast_call(Object &obj, const T &func) {
     case tonWalletSecretPhrase::ID:
       func(static_cast<tonWalletSecretPhrase &>(obj));
       return true;
+    case tonWalletStakingInfo::ID:
+      func(static_cast<tonWalletStakingInfo &>(obj));
+      return true;
+    case tonWalletStakingTransaction::ID:
+      func(static_cast<tonWalletStakingTransaction &>(obj));
+      return true;
     case tonWalletState::ID:
       func(static_cast<tonWalletState &>(obj));
       return true;
@@ -6051,6 +6132,15 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case tonWalletTransactionTypeTelegramGiftOfferExpiration::ID:
       func(static_cast<tonWalletTransactionTypeTelegramGiftOfferExpiration &>(obj));
+      return true;
+    case tonWalletTransactionTypeStakingDeposit::ID:
+      func(static_cast<tonWalletTransactionTypeStakingDeposit &>(obj));
+      return true;
+    case tonWalletTransactionTypeStakingWithdrawal::ID:
+      func(static_cast<tonWalletTransactionTypeStakingWithdrawal &>(obj));
+      return true;
+    case tonWalletTransactionTypeStakingWithdrawalRequest::ID:
+      func(static_cast<tonWalletTransactionTypeStakingWithdrawalRequest &>(obj));
       return true;
     case tonWalletTransactionTypeKeyChange::ID:
       func(static_cast<tonWalletTransactionTypeKeyChange &>(obj));
@@ -6259,6 +6349,9 @@ bool downcast_call(Object &obj, const T &func) {
     case updateChatIsMarkedAsUnread::ID:
       func(static_cast<updateChatIsMarkedAsUnread &>(obj));
       return true;
+    case updateChatIsMarkedAsSpam::ID:
+      func(static_cast<updateChatIsMarkedAsSpam &>(obj));
+      return true;
     case updateChatViewAsTopics::ID:
       func(static_cast<updateChatViewAsTopics &>(obj));
       return true;
@@ -6273,6 +6366,9 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case updateChatFolders::ID:
       func(static_cast<updateChatFolders &>(obj));
+      return true;
+    case updateNewsfeedReadPosition::ID:
+      func(static_cast<updateNewsfeedReadPosition &>(obj));
       return true;
     case updateChatOnlineMemberCount::ID:
       func(static_cast<updateChatOnlineMemberCount &>(obj));
@@ -6672,6 +6768,9 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case updateNewWidgetCopyQuery::ID:
       func(static_cast<updateNewWidgetCopyQuery &>(obj));
+      return true;
+    case updateNewBotProfileWidgetQuery::ID:
+      func(static_cast<updateNewBotProfileWidgetQuery &>(obj));
       return true;
     case updateNewShippingQuery::ID:
       func(static_cast<updateNewShippingQuery &>(obj));
@@ -7419,6 +7518,9 @@ bool downcast_call(Function &obj, const T &func) {
     case clickChatSponsoredMessage::ID:
       func(static_cast<clickChatSponsoredMessage &>(obj));
       return true;
+    case clickNewsfeedSponsoredMessage::ID:
+      func(static_cast<clickNewsfeedSponsoredMessage &>(obj));
+      return true;
     case clickPremiumSubscriptionButton::ID:
       func(static_cast<clickPremiumSubscriptionButton &>(obj));
       return true;
@@ -7767,6 +7869,12 @@ bool downcast_call(Function &obj, const T &func) {
     case editBotMediaPreview::ID:
       func(static_cast<editBotMediaPreview &>(obj));
       return true;
+    case editBotProfileWidgetChatData::ID:
+      func(static_cast<editBotProfileWidgetChatData &>(obj));
+      return true;
+    case editBotProfileWidgetData::ID:
+      func(static_cast<editBotProfileWidgetData &>(obj));
+      return true;
     case editBusinessChatLink::ID:
       func(static_cast<editBusinessChatLink &>(obj));
       return true;
@@ -8007,6 +8115,12 @@ bool downcast_call(Function &obj, const T &func) {
     case getBotName::ID:
       func(static_cast<getBotName &>(obj));
       return true;
+    case getBotProfileWidgetPublicData::ID:
+      func(static_cast<getBotProfileWidgetPublicData &>(obj));
+      return true;
+    case getBotProfileWidgetQueryAnswer::ID:
+      func(static_cast<getBotProfileWidgetQueryAnswer &>(obj));
+      return true;
     case getBotSimilarBotCount::ID:
       func(static_cast<getBotSimilarBotCount &>(obj));
       return true;
@@ -8030,6 +8144,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case getBusinessFeatures::ID:
       func(static_cast<getBusinessFeatures &>(obj));
+      return true;
+    case getCallPacketRecoveryModel::ID:
+      func(static_cast<getCallPacketRecoveryModel &>(obj));
       return true;
     case getCallbackQueryAnswer::ID:
       func(static_cast<getCallbackQueryAnswer &>(obj));
@@ -8198,6 +8315,12 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case getCommunityAddChatRequests::ID:
       func(static_cast<getCommunityAddChatRequests &>(obj));
+      return true;
+    case getCommunityAdministrators::ID:
+      func(static_cast<getCommunityAdministrators &>(obj));
+      return true;
+    case getCommunityBannedMembers::ID:
+      func(static_cast<getCommunityBannedMembers &>(obj));
       return true;
     case getCommunityFullInfo::ID:
       func(static_cast<getCommunityFullInfo &>(obj));
@@ -8574,6 +8697,15 @@ bool downcast_call(Function &obj, const T &func) {
     case getNewChatPrivacySettings::ID:
       func(static_cast<getNewChatPrivacySettings &>(obj));
       return true;
+    case getNewsfeed::ID:
+      func(static_cast<getNewsfeed &>(obj));
+      return true;
+    case getNewsfeedInterestCategories::ID:
+      func(static_cast<getNewsfeedInterestCategories &>(obj));
+      return true;
+    case getNewsfeedSponsoredMessages::ID:
+      func(static_cast<getNewsfeedSponsoredMessages &>(obj));
+      return true;
     case getOauthLinkInfo::ID:
       func(static_cast<getOauthLinkInfo &>(obj));
       return true;
@@ -8717,6 +8849,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case getRecommendedChats::ID:
       func(static_cast<getRecommendedChats &>(obj));
+      return true;
+    case getRecommendedNewsfeed::ID:
+      func(static_cast<getRecommendedNewsfeed &>(obj));
       return true;
     case getRecoveryEmailAddress::ID:
       func(static_cast<getRecoveryEmailAddress &>(obj));
@@ -8925,6 +9060,12 @@ bool downcast_call(Function &obj, const T &func) {
     case getTonWalletSecretPhrase::ID:
       func(static_cast<getTonWalletSecretPhrase &>(obj));
       return true;
+    case getTonWalletStakeTransaction::ID:
+      func(static_cast<getTonWalletStakeTransaction &>(obj));
+      return true;
+    case getTonWalletStakingInfo::ID:
+      func(static_cast<getTonWalletStakingInfo &>(obj));
+      return true;
     case getTonWalletTransaction::ID:
       func(static_cast<getTonWalletTransaction &>(obj));
       return true;
@@ -8933,6 +9074,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case getTonWalletTransactions::ID:
       func(static_cast<getTonWalletTransactions &>(obj));
+      return true;
+    case getTonWalletUnstakeTransaction::ID:
+      func(static_cast<getTonWalletUnstakeTransaction &>(obj));
       return true;
     case getTopChats::ID:
       func(static_cast<getTopChats &>(obj));
@@ -9108,6 +9252,9 @@ bool downcast_call(Function &obj, const T &func) {
     case logOut::ID:
       func(static_cast<logOut &>(obj));
       return true;
+    case markChatAsNotSpam::ID:
+      func(static_cast<markChatAsNotSpam &>(obj));
+      return true;
     case markChecklistTasksAsDone::ID:
       func(static_cast<markChecklistTasksAsDone &>(obj));
       return true;
@@ -9221,6 +9368,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case readFilePart::ID:
       func(static_cast<readFilePart &>(obj));
+      return true;
+    case readNewsfeed::ID:
+      func(static_cast<readNewsfeed &>(obj));
       return true;
     case readdQuickReplyShortcutMessages::ID:
       func(static_cast<readdQuickReplyShortcutMessages &>(obj));
@@ -9402,6 +9552,9 @@ bool downcast_call(Function &obj, const T &func) {
     case reportMessageReactions::ID:
       func(static_cast<reportMessageReactions &>(obj));
       return true;
+    case reportNewsfeedSponsoredMessage::ID:
+      func(static_cast<reportNewsfeedSponsoredMessage &>(obj));
+      return true;
     case reportPhoneNumberCodeMissing::ID:
       func(static_cast<reportPhoneNumberCodeMissing &>(obj));
       return true;
@@ -9561,6 +9714,9 @@ bool downcast_call(Function &obj, const T &func) {
     case searchRecentlyFoundChats::ID:
       func(static_cast<searchRecentlyFoundChats &>(obj));
       return true;
+    case searchRecommendedNewsfeed::ID:
+      func(static_cast<searchRecommendedNewsfeed &>(obj));
+      return true;
     case searchSavedMessages::ID:
       func(static_cast<searchSavedMessages &>(obj));
       return true;
@@ -9653,6 +9809,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case sendMessageViewMetrics::ID:
       func(static_cast<sendMessageViewMetrics &>(obj));
+      return true;
+    case sendNewsfeedEvent::ID:
+      func(static_cast<sendNewsfeedEvent &>(obj));
       return true;
     case sendPassportAuthorizationForm::ID:
       func(static_cast<sendPassportAuthorizationForm &>(obj));
@@ -9870,6 +10029,9 @@ bool downcast_call(Function &obj, const T &func) {
     case setCommands::ID:
       func(static_cast<setCommands &>(obj));
       return true;
+    case setCommunityMemberAdministratorRights::ID:
+      func(static_cast<setCommunityMemberAdministratorRights &>(obj));
+      return true;
     case setCommunityName::ID:
       func(static_cast<setCommunityName &>(obj));
       return true;
@@ -9992,6 +10154,12 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case setNewChatPrivacySettings::ID:
       func(static_cast<setNewChatPrivacySettings &>(obj));
+      return true;
+    case setNewsfeedInterestCategories::ID:
+      func(static_cast<setNewsfeedInterestCategories &>(obj));
+      return true;
+    case setNewsfeedMessageInterest::ID:
+      func(static_cast<setNewsfeedMessageInterest &>(obj));
       return true;
     case setOption::ID:
       func(static_cast<setOption &>(obj));
@@ -10248,6 +10416,9 @@ bool downcast_call(Function &obj, const T &func) {
     case toggleChatHasProtectedContent::ID:
       func(static_cast<toggleChatHasProtectedContent &>(obj));
       return true;
+    case toggleChatIsHiddenFromChatLists::ID:
+      func(static_cast<toggleChatIsHiddenFromChatLists &>(obj));
+      return true;
     case toggleChatIsMarkedAsUnread::ID:
       func(static_cast<toggleChatIsMarkedAsUnread &>(obj));
       return true;
@@ -10406,6 +10577,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case viewMessages::ID:
       func(static_cast<viewMessages &>(obj));
+      return true;
+    case viewNewsfeedSponsoredMessage::ID:
+      func(static_cast<viewNewsfeedSponsoredMessage &>(obj));
       return true;
     case viewPremiumFeature::ID:
       func(static_cast<viewPremiumFeature &>(obj));
@@ -14647,6 +14821,12 @@ bool downcast_call(MessageSource &obj, const T &func) {
     case messageSourceScreenshot::ID:
       func(static_cast<messageSourceScreenshot &>(obj));
       return true;
+    case messageSourceNewsfeed::ID:
+      func(static_cast<messageSourceNewsfeed &>(obj));
+      return true;
+    case messageSourceStory::ID:
+      func(static_cast<messageSourceStory &>(obj));
+      return true;
     case messageSourceOther::ID:
       func(static_cast<messageSourceOther &>(obj));
       return true;
@@ -14724,6 +14904,67 @@ bool downcast_call(NetworkType &obj, const T &func) {
       return true;
     case networkTypeOther::ID:
       func(static_cast<networkTypeOther &>(obj));
+      return true;
+    default:
+      return false;
+  }
+}
+
+/**
+ * Calls the specified function object with the given object downcasted to its most derived type.
+ * \param[in] obj Object to pass as an argument to the function object.
+ * \param[in] func Function object to which the object will be passed.
+ * \returns Whether function object call has happened. Should always return true for correct parameters.
+ */
+template <class T>
+bool downcast_call(NewsfeedAction &obj, const T &func) {
+  switch (obj.get_id()) {
+    case newsfeedActionShareMessage::ID:
+      func(static_cast<newsfeedActionShareMessage &>(obj));
+      return true;
+    case newsfeedActionCopyMessageLink::ID:
+      func(static_cast<newsfeedActionCopyMessageLink &>(obj));
+      return true;
+    case newsfeedActionOpenLink::ID:
+      func(static_cast<newsfeedActionOpenLink &>(obj));
+      return true;
+    case newsfeedActionOpenMedia::ID:
+      func(static_cast<newsfeedActionOpenMedia &>(obj));
+      return true;
+    case newsfeedActionHideChat::ID:
+      func(static_cast<newsfeedActionHideChat &>(obj));
+      return true;
+    case newsfeedActionOpenChat::ID:
+      func(static_cast<newsfeedActionOpenChat &>(obj));
+      return true;
+    case newsfeedActionOpenMessage::ID:
+      func(static_cast<newsfeedActionOpenMessage &>(obj));
+      return true;
+    case newsfeedActionOpenInstantView::ID:
+      func(static_cast<newsfeedActionOpenInstantView &>(obj));
+      return true;
+    default:
+      return false;
+  }
+}
+
+/**
+ * Calls the specified function object with the given object downcasted to its most derived type.
+ * \param[in] obj Object to pass as an argument to the function object.
+ * \param[in] func Function object to which the object will be passed.
+ * \returns Whether function object call has happened. Should always return true for correct parameters.
+ */
+template <class T>
+bool downcast_call(NewsfeedItem &obj, const T &func) {
+  switch (obj.get_id()) {
+    case newsfeedItemMessage::ID:
+      func(static_cast<newsfeedItemMessage &>(obj));
+      return true;
+    case newsfeedItemMessageAlbum::ID:
+      func(static_cast<newsfeedItemMessageAlbum &>(obj));
+      return true;
+    case newsfeedItemInterestCategories::ID:
+      func(static_cast<newsfeedItemInterestCategories &>(obj));
       return true;
     default:
       return false;
@@ -17818,6 +18059,15 @@ bool downcast_call(TonWalletTransactionType &obj, const T &func) {
     case tonWalletTransactionTypeTelegramGiftOfferExpiration::ID:
       func(static_cast<tonWalletTransactionTypeTelegramGiftOfferExpiration &>(obj));
       return true;
+    case tonWalletTransactionTypeStakingDeposit::ID:
+      func(static_cast<tonWalletTransactionTypeStakingDeposit &>(obj));
+      return true;
+    case tonWalletTransactionTypeStakingWithdrawal::ID:
+      func(static_cast<tonWalletTransactionTypeStakingWithdrawal &>(obj));
+      return true;
+    case tonWalletTransactionTypeStakingWithdrawalRequest::ID:
+      func(static_cast<tonWalletTransactionTypeStakingWithdrawalRequest &>(obj));
+      return true;
     case tonWalletTransactionTypeKeyChange::ID:
       func(static_cast<tonWalletTransactionTypeKeyChange &>(obj));
       return true;
@@ -18066,6 +18316,9 @@ bool downcast_call(Update &obj, const T &func) {
     case updateChatIsMarkedAsUnread::ID:
       func(static_cast<updateChatIsMarkedAsUnread &>(obj));
       return true;
+    case updateChatIsMarkedAsSpam::ID:
+      func(static_cast<updateChatIsMarkedAsSpam &>(obj));
+      return true;
     case updateChatViewAsTopics::ID:
       func(static_cast<updateChatViewAsTopics &>(obj));
       return true;
@@ -18080,6 +18333,9 @@ bool downcast_call(Update &obj, const T &func) {
       return true;
     case updateChatFolders::ID:
       func(static_cast<updateChatFolders &>(obj));
+      return true;
+    case updateNewsfeedReadPosition::ID:
+      func(static_cast<updateNewsfeedReadPosition &>(obj));
       return true;
     case updateChatOnlineMemberCount::ID:
       func(static_cast<updateChatOnlineMemberCount &>(obj));
@@ -18479,6 +18735,9 @@ bool downcast_call(Update &obj, const T &func) {
       return true;
     case updateNewWidgetCopyQuery::ID:
       func(static_cast<updateNewWidgetCopyQuery &>(obj));
+      return true;
+    case updateNewBotProfileWidgetQuery::ID:
+      func(static_cast<updateNewBotProfileWidgetQuery &>(obj));
       return true;
     case updateNewShippingQuery::ID:
       func(static_cast<updateNewShippingQuery &>(obj));
