@@ -25,9 +25,11 @@ fi
 
 echo "unzip utility found, continuing script execution..."
 
-
-cd tdlib_android
-commit_hash=f10611ee1f03f91ddae8185483a1ccfd3d664668
+thirdparty_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$thirdparty_dir" || exit 1
+commit_hash=$(git -C td rev-parse HEAD) || exit 1
+echo "Building Android TDLib from submodule commit $commit_hash"
+cd tdlib_android || exit 1
 docker build --build-arg TDLIB_INTERFACE=JSON --build-arg ANDROID_STL=c++_shared --build-arg ANDROID_NDK_VERSION=28.1.13356709 --build-arg COMMIT_HASH=$commit_hash --output builds .
 cd builds
 unzip tdlib.zip

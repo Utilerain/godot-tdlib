@@ -17,6 +17,7 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 ### Changed
 
 - Updated TDLib from 1.8.71 to 1.8.72 (submodule, binaries and bundled headers).
+- Android TDLib builds now use the repository's pinned submodule commit instead of a hard-coded older commit.
 
 ## [1.3.1-1.8.71] - 2026-11-28
 
