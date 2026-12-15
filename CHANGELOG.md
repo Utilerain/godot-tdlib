@@ -8,9 +8,15 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ## [Unreleased]
 
+## [1.3.2-1.8.72] - 2026-12-15
+
 ### Fixed
 
 - Bot-token authentication now processes authorization updates on the main thread, avoiding races with `set_bot_token()` and sending the token only once.
+
+### Changed
+
+- Updated TDLib from 1.8.71 to 1.8.72 (submodule, binaries and bundled headers).
 
 ## [1.3.1-1.8.71] - 2026-11-28
 
