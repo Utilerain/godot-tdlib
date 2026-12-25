@@ -10227,13 +10227,13 @@ class encryptedPassportElement final : public Object {
   array<object_ptr<datedFile>> translation_;
   array<object_ptr<datedFile>> files_;
   string value_;
-  string hash_;
+  bytes hash_;
 
   encryptedPassportElement();
 
-  encryptedPassportElement(object_ptr<PassportElementType> &&type_, bytes const &data_, object_ptr<datedFile> &&front_side_, object_ptr<datedFile> &&reverse_side_, object_ptr<datedFile> &&selfie_, array<object_ptr<datedFile>> &&translation_, array<object_ptr<datedFile>> &&files_, string const &value_, string const &hash_);
+  encryptedPassportElement(object_ptr<PassportElementType> &&type_, bytes const &data_, object_ptr<datedFile> &&front_side_, object_ptr<datedFile> &&reverse_side_, object_ptr<datedFile> &&selfie_, array<object_ptr<datedFile>> &&translation_, array<object_ptr<datedFile>> &&files_, string const &value_, bytes const &hash_);
 
-  static const std::int32_t ID = 2002386193;
+  static const std::int32_t ID = -878317300;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -10870,6 +10870,25 @@ class formattedText final : public Object {
   formattedText(string const &text_, array<object_ptr<textEntity>> &&entities_);
 
   static const std::int32_t ID = -252624564;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class formattedText;
+
+class formattedTexts final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<formattedText>> texts_;
+
+  formattedTexts();
+
+  explicit formattedTexts(array<object_ptr<formattedText>> &&texts_);
+
+  static const std::int32_t ID = -82765030;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -22149,6 +22168,24 @@ class messageForwardInfo final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class messageFullId final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  int53 message_id_;
+
+  messageFullId();
+
+  messageFullId(int53 chat_id_, int53 message_id_);
+
+  static const std::int32_t ID = -856915422;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class messageImportInfo final : public Object {
   std::int32_t get_id() const final {
     return ID;
@@ -23468,20 +23505,6 @@ class newsfeedActionOpenMedia final : public NewsfeedAction {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
-class newsfeedActionHideChat final : public NewsfeedAction {
-  std::int32_t get_id() const final {
-    return ID;
-  }
-
- public:
-
-  newsfeedActionHideChat();
-
-  static const std::int32_t ID = -2121453993;
-
-  void store(TlStorerToString &s, const char *field_name) const final;
-};
-
 class newsfeedActionOpenChat final : public NewsfeedAction {
   std::int32_t get_id() const final {
     return ID;
@@ -23520,6 +23543,45 @@ class newsfeedActionOpenInstantView final : public NewsfeedAction {
   newsfeedActionOpenInstantView();
 
   static const std::int32_t ID = 822765576;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedHiddenChat final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  int32 hide_date_;
+
+  newsfeedHiddenChat();
+
+  newsfeedHiddenChat(int53 chat_id_, int32 hide_date_);
+
+  static const std::int32_t ID = -832705393;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedHiddenChat;
+
+class newsfeedHiddenChats final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 total_count_;
+  array<object_ptr<newsfeedHiddenChat>> chats_;
+  string next_offset_;
+
+  newsfeedHiddenChats();
+
+  newsfeedHiddenChats(int32 total_count_, array<object_ptr<newsfeedHiddenChat>> &&chats_, string const &next_offset_);
+
+  static const std::int32_t ID = -721382932;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -23673,6 +23735,28 @@ class newsfeedRecommendations final : public Object {
   newsfeedRecommendations(int64 recommendation_id_, array<object_ptr<NewsfeedItem>> &&items_);
 
   static const std::int32_t ID = -1825688399;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedSettings final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool exclude_archived_chats_;
+  array<int32> chat_folder_ids_;
+  bool is_recommended_newsfeed_selected_;
+  bool use_expanded_view_;
+  string recommended_newsfeed_translation_language_code_;
+  array<string> recommended_newsfeed_do_not_translate_language_codes_;
+
+  newsfeedSettings();
+
+  newsfeedSettings(bool exclude_archived_chats_, array<int32> &&chat_folder_ids_, bool is_recommended_newsfeed_selected_, bool use_expanded_view_, string const &recommended_newsfeed_translation_language_code_, array<string> &&recommended_newsfeed_do_not_translate_language_codes_);
+
+  static const std::int32_t ID = -1590083762;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -32716,6 +32800,108 @@ class shippingOption final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class simBindingDiagnosticSubscription;
+
+class simInfo;
+
+class simBindingDiagnosticEvent final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string id_;
+  string correlation_id_;
+  string trigger_;
+  string network_type_;
+  int32 date_;
+  array<object_ptr<simBindingDiagnosticSubscription>> subscriptions_;
+  int32 active_subscription_count_;
+  int32 background_duration_;
+  int32 check_duration_;
+  string reason_;
+  string interface_event_;
+  int32 local_bound_subscription_id_;
+  string code_entry_type_;
+  string sms_retriever_result_;
+  string sms_retriever_error_;
+  int32 cached_state_age_;
+  string last_server_outcome_;
+  bool is_sim_present_;
+  bool is_sim_changed_;
+  object_ptr<simInfo> sim_info_;
+
+  simBindingDiagnosticEvent();
+
+  simBindingDiagnosticEvent(string const &id_, string const &correlation_id_, string const &trigger_, string const &network_type_, int32 date_, array<object_ptr<simBindingDiagnosticSubscription>> &&subscriptions_, int32 active_subscription_count_, int32 background_duration_, int32 check_duration_, string const &reason_, string const &interface_event_, int32 local_bound_subscription_id_, string const &code_entry_type_, string const &sms_retriever_result_, string const &sms_retriever_error_, int32 cached_state_age_, string const &last_server_outcome_, bool is_sim_present_, bool is_sim_changed_, object_ptr<simInfo> &&sim_info_);
+
+  static const std::int32_t ID = 806013270;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class simBindingDiagnosticSubscription final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 subscription_id_;
+  int32 slot_index_;
+  int32 sim_state_;
+  string home_mobile_network_code_;
+
+  simBindingDiagnosticSubscription();
+
+  simBindingDiagnosticSubscription(int32 subscription_id_, int32 slot_index_, int32 sim_state_, string const &home_mobile_network_code_);
+
+  static const std::int32_t ID = 842931744;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class simBindingState final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool is_required_;
+  bool is_bound_;
+  bool is_current_session_primary_;
+  bool is_weak_;
+  int32 expiration_date_;
+  bool is_restricted_;
+
+  simBindingState();
+
+  simBindingState(bool is_required_, bool is_bound_, bool is_current_session_primary_, bool is_weak_, int32 expiration_date_, bool is_restricted_);
+
+  static const std::int32_t ID = 402748303;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class simInfo final : public Object {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int32 subscription_id_;
+  bool is_ambiguous_;
+  string carrier_;
+  string ios_token_;
+
+  simInfo();
+
+  simInfo(int32 subscription_id_, bool is_ambiguous_, string const &carrier_, string const &ios_token_);
+
+  static const std::int32_t ID = 1818963294;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class speechRecognitionLanguages final : public Object {
   std::int32_t get_id() const final {
     return ID;
@@ -32767,12 +32953,13 @@ class speechRecognitionModels final : public Object {
   array<object_ptr<speechRecognitionModel>> models_;
   object_ptr<document> language_detection_model_;
   object_ptr<document> voice_activity_detection_model_;
+  object_ptr<document> paragraph_splitting_model_;
 
   speechRecognitionModels();
 
-  speechRecognitionModels(array<object_ptr<speechRecognitionModel>> &&models_, object_ptr<document> &&language_detection_model_, object_ptr<document> &&voice_activity_detection_model_);
+  speechRecognitionModels(array<object_ptr<speechRecognitionModel>> &&models_, object_ptr<document> &&language_detection_model_, object_ptr<document> &&voice_activity_detection_model_, object_ptr<document> &&paragraph_splitting_model_);
 
-  static const std::int32_t ID = 800651235;
+  static const std::int32_t ID = 1586021750;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -33456,14 +33643,14 @@ class starTransactionTypeBotPaidMediaSale final : public StarTransactionType {
  public:
   int53 user_id_;
   array<object_ptr<PaidMedia>> media_;
-  string payload_;
+  bytes payload_;
   object_ptr<affiliateInfo> affiliate_;
 
   starTransactionTypeBotPaidMediaSale();
 
-  starTransactionTypeBotPaidMediaSale(int53 user_id_, array<object_ptr<PaidMedia>> &&media_, string const &payload_, object_ptr<affiliateInfo> &&affiliate_);
+  starTransactionTypeBotPaidMediaSale(int53 user_id_, array<object_ptr<PaidMedia>> &&media_, bytes const &payload_, object_ptr<affiliateInfo> &&affiliate_);
 
-  static const std::int32_t ID = -1034408372;
+  static const std::int32_t ID = -63493033;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -38472,12 +38659,15 @@ class tonWalletStakingInfo final : public Object {
   int64 available_amount_;
   int64 pending_amount_;
   int32 round_close_date_;
+  int64 expected_daily_profit_amount_;
+  int64 expected_monthly_profit_amount_;
+  int64 total_profit_amount_;
 
   tonWalletStakingInfo();
 
-  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_);
+  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_, int64 expected_daily_profit_amount_, int64 expected_monthly_profit_amount_, int64 total_profit_amount_);
 
-  static const std::int32_t ID = 1634118606;
+  static const std::int32_t ID = -202623559;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -39384,6 +39574,8 @@ class messageReaction;
 
 class newsfeedPosition;
 
+class newsfeedSettings;
+
 class notification;
 
 class notificationGroup;
@@ -39409,6 +39601,8 @@ class scopeAutosaveSettings;
 class scopeNotificationSettings;
 
 class secretChat;
+
+class simBindingState;
 
 class stakeDiceState;
 
@@ -40501,14 +40695,30 @@ class updateNewsfeedReadPosition final : public Update {
   }
 
  public:
-  int32 chat_folder_id_;
   object_ptr<newsfeedPosition> read_position_;
 
   updateNewsfeedReadPosition();
 
-  updateNewsfeedReadPosition(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&read_position_);
+  explicit updateNewsfeedReadPosition(object_ptr<newsfeedPosition> &&read_position_);
 
-  static const std::int32_t ID = 977951948;
+  static const std::int32_t ID = 298312771;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class updateNewsfeedSettings final : public Update {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  object_ptr<newsfeedSettings> settings_;
+
+  updateNewsfeedSettings();
+
+  explicit updateNewsfeedSettings(object_ptr<newsfeedSettings> &&settings_);
+
+  static const std::int32_t ID = -1401466686;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -42162,6 +42372,23 @@ class updateUnconfirmedSession final : public Update {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class updateSimBindingState final : public Update {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  object_ptr<simBindingState> state_;
+
+  updateSimBindingState();
+
+  explicit updateSimBindingState(object_ptr<simBindingState> &&state_);
+
+  static const std::int32_t ID = 725431117;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 class updateAttachmentMenuBots final : public Update {
   std::int32_t get_id() const final {
     return ID;
@@ -42969,14 +43196,14 @@ class updateNewShippingQuery final : public Update {
  public:
   int64 id_;
   int53 sender_user_id_;
-  string invoice_payload_;
+  bytes invoice_payload_;
   object_ptr<address> shipping_address_;
 
   updateNewShippingQuery();
 
-  updateNewShippingQuery(int64 id_, int53 sender_user_id_, string const &invoice_payload_, object_ptr<address> &&shipping_address_);
+  updateNewShippingQuery(int64 id_, int53 sender_user_id_, bytes const &invoice_payload_, object_ptr<address> &&shipping_address_);
 
-  static const std::int32_t ID = 693651058;
+  static const std::int32_t ID = -382335431;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -56928,7 +57155,6 @@ class getNewsfeed final : public Function {
   }
 
  public:
-  int32 chat_folder_id_;
   object_ptr<newsfeedPosition> from_position_;
   bool from_read_position_;
   int32 offset_;
@@ -56936,11 +57162,34 @@ class getNewsfeed final : public Function {
 
   getNewsfeed();
 
-  getNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
+  getNewsfeed(object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
 
-  static const std::int32_t ID = -998050436;
+  static const std::int32_t ID = -187892406;
 
   using ReturnType = object_ptr<messages>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedHiddenChats;
+
+class getNewsfeedHiddenChats final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string query_;
+  string offset_;
+  int32 limit_;
+
+  getNewsfeedHiddenChats();
+
+  getNewsfeedHiddenChats(string const &query_, string const &offset_, int32 limit_);
+
+  static const std::int32_t ID = -1558009511;
+
+  using ReturnType = object_ptr<newsfeedHiddenChats>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };
@@ -61827,14 +62076,13 @@ class readNewsfeed final : public Function {
   }
 
  public:
-  int32 chat_folder_id_;
   object_ptr<newsfeedPosition> position_;
 
   readNewsfeed();
 
-  readNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&position_);
+  explicit readNewsfeed(object_ptr<newsfeedPosition> &&position_);
 
-  static const std::int32_t ID = -1499504799;
+  static const std::int32_t ID = 1745429793;
 
   using ReturnType = object_ptr<ok>;
 
@@ -63233,6 +63481,29 @@ class reportPhoneNumberCodeMissing final : public Function {
   explicit reportPhoneNumberCodeMissing(string const &mobile_network_code_);
 
   static const std::int32_t ID = -895175341;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class simBindingDiagnosticEvent;
+
+class reportSimBindingDiagnostics final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<simBindingDiagnosticEvent>> events_;
+
+  reportSimBindingDiagnostics();
+
+  explicit reportSimBindingDiagnostics(array<object_ptr<simBindingDiagnosticEvent>> &&events_);
+
+  static const std::int32_t ID = -620658438;
 
   using ReturnType = object_ptr<ok>;
 
@@ -68021,6 +68292,49 @@ class setNewChatPrivacySettings final : public Function {
 
 class ok;
 
+class setNewsfeedChatIsHidden final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  int53 chat_id_;
+  bool is_hidden_;
+
+  setNewsfeedChatIsHidden();
+
+  setNewsfeedChatIsHidden(int53 chat_id_, bool is_hidden_);
+
+  static const std::int32_t ID = -1421459388;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setNewsfeedExpandedView final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool use_expanded_view_;
+
+  setNewsfeedExpandedView();
+
+  explicit setNewsfeedExpandedView(bool use_expanded_view_);
+
+  static const std::int32_t ID = 24633084;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
 class setNewsfeedInterestCategories final : public Function {
   std::int32_t get_id() const final {
     return ID;
@@ -68057,6 +68371,49 @@ class setNewsfeedMessageInterest final : public Function {
   setNewsfeedMessageInterest(int53 chat_id_, int53 message_id_, bool is_interesting_);
 
   static const std::int32_t ID = -178688437;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setNewsfeedRecommendedTabSelected final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool is_selected_;
+
+  setNewsfeedRecommendedTabSelected();
+
+  explicit setNewsfeedRecommendedTabSelected(bool is_selected_);
+
+  static const std::int32_t ID = -2079937387;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setNewsfeedSources final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  bool exclude_archived_chats_;
+  array<int32> chat_folder_ids_;
+
+  setNewsfeedSources();
+
+  setNewsfeedSources(bool exclude_archived_chats_, array<int32> &&chat_folder_ids_);
+
+  static const std::int32_t ID = 1206967945;
 
   using ReturnType = object_ptr<ok>;
 
@@ -68474,6 +68831,28 @@ class setReadDatePrivacySettings final : public Function {
   explicit setReadDatePrivacySettings(object_ptr<readDatePrivacySettings> &&settings_);
 
   static const std::int32_t ID = 493913782;
+
+  using ReturnType = object_ptr<ok>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class setRecommendedNewsfeedTranslationSettings final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  string language_code_;
+  array<string> do_not_translate_language_codes_;
+
+  setRecommendedNewsfeedTranslationSettings();
+
+  setRecommendedNewsfeedTranslationSettings(string const &language_code_, array<string> &&do_not_translate_language_codes_);
+
+  static const std::int32_t ID = -872283510;
 
   using ReturnType = object_ptr<ok>;
 
@@ -70991,6 +71370,30 @@ class translateMessageText final : public Function {
   static const std::int32_t ID = -1995371403;
 
   using ReturnType = object_ptr<formattedText>;
+
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class formattedTexts;
+
+class messageFullId;
+
+class translateNewsfeedMessages final : public Function {
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  array<object_ptr<messageFullId>> message_full_ids_;
+  string to_language_code_;
+
+  translateNewsfeedMessages();
+
+  translateNewsfeedMessages(array<object_ptr<messageFullId>> &&message_full_ids_, string const &to_language_code_);
+
+  static const std::int32_t ID = -659366377;
+
+  using ReturnType = object_ptr<formattedTexts>;
 
   void store(TlStorerToString &s, const char *field_name) const final;
 };

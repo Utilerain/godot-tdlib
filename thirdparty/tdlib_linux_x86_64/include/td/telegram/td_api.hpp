@@ -1723,6 +1723,9 @@ bool downcast_call(Object &obj, const T &func) {
     case formattedText::ID:
       func(static_cast<formattedText &>(obj));
       return true;
+    case formattedTexts::ID:
+      func(static_cast<formattedTexts &>(obj));
+      return true;
     case forumTopic::ID:
       func(static_cast<forumTopic &>(obj));
       return true;
@@ -3418,6 +3421,9 @@ bool downcast_call(Object &obj, const T &func) {
     case messageForwardInfo::ID:
       func(static_cast<messageForwardInfo &>(obj));
       return true;
+    case messageFullId::ID:
+      func(static_cast<messageFullId &>(obj));
+      return true;
     case messageImportInfo::ID:
       func(static_cast<messageImportInfo &>(obj));
       return true;
@@ -3625,9 +3631,6 @@ bool downcast_call(Object &obj, const T &func) {
     case newsfeedActionOpenMedia::ID:
       func(static_cast<newsfeedActionOpenMedia &>(obj));
       return true;
-    case newsfeedActionHideChat::ID:
-      func(static_cast<newsfeedActionHideChat &>(obj));
-      return true;
     case newsfeedActionOpenChat::ID:
       func(static_cast<newsfeedActionOpenChat &>(obj));
       return true;
@@ -3636,6 +3639,12 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case newsfeedActionOpenInstantView::ID:
       func(static_cast<newsfeedActionOpenInstantView &>(obj));
+      return true;
+    case newsfeedHiddenChat::ID:
+      func(static_cast<newsfeedHiddenChat &>(obj));
+      return true;
+    case newsfeedHiddenChats::ID:
+      func(static_cast<newsfeedHiddenChats &>(obj));
       return true;
     case newsfeedInterestCategories::ID:
       func(static_cast<newsfeedInterestCategories &>(obj));
@@ -3660,6 +3669,9 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case newsfeedRecommendations::ID:
       func(static_cast<newsfeedRecommendations &>(obj));
+      return true;
+    case newsfeedSettings::ID:
+      func(static_cast<newsfeedSettings &>(obj));
       return true;
     case newsfeedSponsoredMessages::ID:
       func(static_cast<newsfeedSponsoredMessages &>(obj));
@@ -5179,6 +5191,18 @@ bool downcast_call(Object &obj, const T &func) {
     case shippingOption::ID:
       func(static_cast<shippingOption &>(obj));
       return true;
+    case simBindingDiagnosticEvent::ID:
+      func(static_cast<simBindingDiagnosticEvent &>(obj));
+      return true;
+    case simBindingDiagnosticSubscription::ID:
+      func(static_cast<simBindingDiagnosticSubscription &>(obj));
+      return true;
+    case simBindingState::ID:
+      func(static_cast<simBindingState &>(obj));
+      return true;
+    case simInfo::ID:
+      func(static_cast<simInfo &>(obj));
+      return true;
     case speechRecognitionLanguages::ID:
       func(static_cast<speechRecognitionLanguages &>(obj));
       return true;
@@ -6370,6 +6394,9 @@ bool downcast_call(Object &obj, const T &func) {
     case updateNewsfeedReadPosition::ID:
       func(static_cast<updateNewsfeedReadPosition &>(obj));
       return true;
+    case updateNewsfeedSettings::ID:
+      func(static_cast<updateNewsfeedSettings &>(obj));
+      return true;
     case updateChatOnlineMemberCount::ID:
       func(static_cast<updateChatOnlineMemberCount &>(obj));
       return true;
@@ -6642,6 +6669,9 @@ bool downcast_call(Object &obj, const T &func) {
       return true;
     case updateUnconfirmedSession::ID:
       func(static_cast<updateUnconfirmedSession &>(obj));
+      return true;
+    case updateSimBindingState::ID:
+      func(static_cast<updateSimBindingState &>(obj));
       return true;
     case updateAttachmentMenuBots::ID:
       func(static_cast<updateAttachmentMenuBots &>(obj));
@@ -8700,6 +8730,9 @@ bool downcast_call(Function &obj, const T &func) {
     case getNewsfeed::ID:
       func(static_cast<getNewsfeed &>(obj));
       return true;
+    case getNewsfeedHiddenChats::ID:
+      func(static_cast<getNewsfeedHiddenChats &>(obj));
+      return true;
     case getNewsfeedInterestCategories::ID:
       func(static_cast<getNewsfeedInterestCategories &>(obj));
       return true;
@@ -9558,6 +9591,9 @@ bool downcast_call(Function &obj, const T &func) {
     case reportPhoneNumberCodeMissing::ID:
       func(static_cast<reportPhoneNumberCodeMissing &>(obj));
       return true;
+    case reportSimBindingDiagnostics::ID:
+      func(static_cast<reportSimBindingDiagnostics &>(obj));
+      return true;
     case reportSponsoredChat::ID:
       func(static_cast<reportSponsoredChat &>(obj));
       return true;
@@ -10155,11 +10191,23 @@ bool downcast_call(Function &obj, const T &func) {
     case setNewChatPrivacySettings::ID:
       func(static_cast<setNewChatPrivacySettings &>(obj));
       return true;
+    case setNewsfeedChatIsHidden::ID:
+      func(static_cast<setNewsfeedChatIsHidden &>(obj));
+      return true;
+    case setNewsfeedExpandedView::ID:
+      func(static_cast<setNewsfeedExpandedView &>(obj));
+      return true;
     case setNewsfeedInterestCategories::ID:
       func(static_cast<setNewsfeedInterestCategories &>(obj));
       return true;
     case setNewsfeedMessageInterest::ID:
       func(static_cast<setNewsfeedMessageInterest &>(obj));
+      return true;
+    case setNewsfeedRecommendedTabSelected::ID:
+      func(static_cast<setNewsfeedRecommendedTabSelected &>(obj));
+      return true;
+    case setNewsfeedSources::ID:
+      func(static_cast<setNewsfeedSources &>(obj));
       return true;
     case setOption::ID:
       func(static_cast<setOption &>(obj));
@@ -10214,6 +10262,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case setReadDatePrivacySettings::ID:
       func(static_cast<setReadDatePrivacySettings &>(obj));
+      return true;
+    case setRecommendedNewsfeedTranslationSettings::ID:
+      func(static_cast<setRecommendedNewsfeedTranslationSettings &>(obj));
       return true;
     case setRecoveryEmailAddress::ID:
       func(static_cast<setRecoveryEmailAddress &>(obj));
@@ -10544,6 +10595,9 @@ bool downcast_call(Function &obj, const T &func) {
       return true;
     case translateMessageText::ID:
       func(static_cast<translateMessageText &>(obj));
+      return true;
+    case translateNewsfeedMessages::ID:
+      func(static_cast<translateNewsfeedMessages &>(obj));
       return true;
     case translateRichMessage::ID:
       func(static_cast<translateRichMessage &>(obj));
@@ -14931,9 +14985,6 @@ bool downcast_call(NewsfeedAction &obj, const T &func) {
     case newsfeedActionOpenMedia::ID:
       func(static_cast<newsfeedActionOpenMedia &>(obj));
       return true;
-    case newsfeedActionHideChat::ID:
-      func(static_cast<newsfeedActionHideChat &>(obj));
-      return true;
     case newsfeedActionOpenChat::ID:
       func(static_cast<newsfeedActionOpenChat &>(obj));
       return true;
@@ -18337,6 +18388,9 @@ bool downcast_call(Update &obj, const T &func) {
     case updateNewsfeedReadPosition::ID:
       func(static_cast<updateNewsfeedReadPosition &>(obj));
       return true;
+    case updateNewsfeedSettings::ID:
+      func(static_cast<updateNewsfeedSettings &>(obj));
+      return true;
     case updateChatOnlineMemberCount::ID:
       func(static_cast<updateChatOnlineMemberCount &>(obj));
       return true;
@@ -18609,6 +18663,9 @@ bool downcast_call(Update &obj, const T &func) {
       return true;
     case updateUnconfirmedSession::ID:
       func(static_cast<updateUnconfirmedSession &>(obj));
+      return true;
+    case updateSimBindingState::ID:
+      func(static_cast<updateSimBindingState &>(obj));
       return true;
     case updateAttachmentMenuBots::ID:
       func(static_cast<updateAttachmentMenuBots &>(obj));
