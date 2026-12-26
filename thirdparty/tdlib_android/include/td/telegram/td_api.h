@@ -23047,7 +23047,7 @@ class encryptedPassportElement final : public Object {
   /// Unencrypted data, phone number or email address.
   string value_;
   /// Hash of the entire element.
-  string hash_;
+  bytes hash_;
 
   /**
    * Contains information about an encrypted Telegram Passport element; for bots only.
@@ -23067,10 +23067,10 @@ class encryptedPassportElement final : public Object {
    * \param[in] value_ Unencrypted data, phone number or email address.
    * \param[in] hash_ Hash of the entire element.
    */
-  encryptedPassportElement(object_ptr<PassportElementType> &&type_, bytes const &data_, object_ptr<datedFile> &&front_side_, object_ptr<datedFile> &&reverse_side_, object_ptr<datedFile> &&selfie_, array<object_ptr<datedFile>> &&translation_, array<object_ptr<datedFile>> &&files_, string const &value_, string const &hash_);
+  encryptedPassportElement(object_ptr<PassportElementType> &&type_, bytes const &data_, object_ptr<datedFile> &&front_side_, object_ptr<datedFile> &&reverse_side_, object_ptr<datedFile> &&selfie_, array<object_ptr<datedFile>> &&translation_, array<object_ptr<datedFile>> &&files_, string const &value_, bytes const &hash_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 2002386193;
+  static const std::int32_t ID = -878317300;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -24459,6 +24459,47 @@ class formattedText final : public Object {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -252624564;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class formattedText;
+
+/**
+ * Contains a list of formatted texts.
+ */
+class formattedTexts final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// List of formatted texts.
+  array<object_ptr<formattedText>> texts_;
+
+  /**
+   * Contains a list of formatted texts.
+   */
+  formattedTexts();
+
+  /**
+   * Contains a list of formatted texts.
+   *
+   * \param[in] texts_ List of formatted texts.
+   */
+  explicit formattedTexts(array<object_ptr<formattedText>> &&texts_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -82765030;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -50038,6 +50079,48 @@ class messageForwardInfo final : public Object {
 };
 
 /**
+ * Contains identifiers of a message and the chat to which the message belongs.
+ */
+class messageFullId final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier.
+  int53 chat_id_;
+  /// Message identifier.
+  int53 message_id_;
+
+  /**
+   * Contains identifiers of a message and the chat to which the message belongs.
+   */
+  messageFullId();
+
+  /**
+   * Contains identifiers of a message and the chat to which the message belongs.
+   *
+   * \param[in] chat_id_ Chat identifier.
+   * \param[in] message_id_ Message identifier.
+   */
+  messageFullId(int53 chat_id_, int53 message_id_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -856915422;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * Contains information about a message created with importMessages.
  */
 class messageImportInfo final : public Object {
@@ -52999,36 +53082,6 @@ class newsfeedActionOpenMedia final : public NewsfeedAction {
 };
 
 /**
- * The chat was hidden in the newsfeed.
- */
-class newsfeedActionHideChat final : public NewsfeedAction {
-  /**
-   * Returns identifier uniquely determining a type of the object.
-   * \return this->ID.
-   */
-  std::int32_t get_id() const final {
-    return ID;
-  }
-
- public:
-
-  /**
-   * The chat was hidden in the newsfeed.
-   */
-  newsfeedActionHideChat();
-
-  /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -2121453993;
-
-  /**
-   * Helper function for to_string method. Appends string representation of the object to the storer.
-   * \param[in] s Storer to which object string representation will be appended.
-   * \param[in] field_name Object field_name if applicable.
-   */
-  void store(TlStorerToString &s, const char *field_name) const final;
-};
-
-/**
  * The chat was opened from the newsfeed.
  */
 class newsfeedActionOpenChat final : public NewsfeedAction {
@@ -53109,6 +53162,95 @@ class newsfeedActionOpenInstantView final : public NewsfeedAction {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = 822765576;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a channel chat hidden from the recommended newsfeed.
+ */
+class newsfeedHiddenChat final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier of the channel.
+  int53 chat_id_;
+  /// Point in time (Unix timestamp) when the chat was hidden.
+  int32 hide_date_;
+
+  /**
+   * Describes a channel chat hidden from the recommended newsfeed.
+   */
+  newsfeedHiddenChat();
+
+  /**
+   * Describes a channel chat hidden from the recommended newsfeed.
+   *
+   * \param[in] chat_id_ Chat identifier of the channel.
+   * \param[in] hide_date_ Point in time (Unix timestamp) when the chat was hidden.
+   */
+  newsfeedHiddenChat(int53 chat_id_, int32 hide_date_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -832705393;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedHiddenChat;
+
+/**
+ * Contains a list of channel chats hidden from the recommended newsfeed.
+ */
+class newsfeedHiddenChats final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Approximate total number of chats found.
+  int32 total_count_;
+  /// List of the hidden chats.
+  array<object_ptr<newsfeedHiddenChat>> chats_;
+  /// The offset for the next request. If empty, then there are no more results.
+  string next_offset_;
+
+  /**
+   * Contains a list of channel chats hidden from the recommended newsfeed.
+   */
+  newsfeedHiddenChats();
+
+  /**
+   * Contains a list of channel chats hidden from the recommended newsfeed.
+   *
+   * \param[in] total_count_ Approximate total number of chats found.
+   * \param[in] chats_ List of the hidden chats.
+   * \param[in] next_offset_ The offset for the next request. If empty, then there are no more results.
+   */
+  newsfeedHiddenChats(int32 total_count_, array<object_ptr<newsfeedHiddenChat>> &&chats_, string const &next_offset_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -721382932;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -53456,6 +53598,60 @@ class newsfeedRecommendations final : public Object {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -1825688399;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Contains settings of the newsfeed.
+ */
+class newsfeedSettings final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// True, if messages from archived channels aren't included in the newsfeed returned by getNewsfeed.
+  bool exclude_archived_chats_;
+  /// Identifiers of chat folders, messages from channels of which are included in the newsfeed returned by getNewsfeed; if empty, then messages from all joined channels are included. Messages from channels hidden from chat lists are always included.
+  array<int32> chat_folder_ids_;
+  /// True, if the recommended newsfeed was selected by the user last time; otherwise, the newsfeed returned by getNewsfeed was selected.
+  bool is_recommended_newsfeed_selected_;
+  /// True, if messages in the newsfeed must be shown in an expanded view with larger media.
+  bool use_expanded_view_;
+  /// Language code of the language to which messages in the recommended newsfeed must be automatically translated; empty if the messages must not be translated automatically.
+  string recommended_newsfeed_translation_language_code_;
+  /// Language codes of languages, messages in which must not be translated automatically in the recommended newsfeed.
+  array<string> recommended_newsfeed_do_not_translate_language_codes_;
+
+  /**
+   * Contains settings of the newsfeed.
+   */
+  newsfeedSettings();
+
+  /**
+   * Contains settings of the newsfeed.
+   *
+   * \param[in] exclude_archived_chats_ True, if messages from archived channels aren't included in the newsfeed returned by getNewsfeed.
+   * \param[in] chat_folder_ids_ Identifiers of chat folders, messages from channels of which are included in the newsfeed returned by getNewsfeed; if empty, then messages from all joined channels are included. Messages from channels hidden from chat lists are always included.
+   * \param[in] is_recommended_newsfeed_selected_ True, if the recommended newsfeed was selected by the user last time; otherwise, the newsfeed returned by getNewsfeed was selected.
+   * \param[in] use_expanded_view_ True, if messages in the newsfeed must be shown in an expanded view with larger media.
+   * \param[in] recommended_newsfeed_translation_language_code_ Language code of the language to which messages in the recommended newsfeed must be automatically translated; empty if the messages must not be translated automatically.
+   * \param[in] recommended_newsfeed_do_not_translate_language_codes_ Language codes of languages, messages in which must not be translated automatically in the recommended newsfeed.
+   */
+  newsfeedSettings(bool exclude_archived_chats_, array<int32> &&chat_folder_ids_, bool is_recommended_newsfeed_selected_, bool use_expanded_view_, string const &recommended_newsfeed_translation_language_code_, array<string> &&recommended_newsfeed_do_not_translate_language_codes_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1590083762;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -73590,6 +73786,256 @@ class shippingOption final : public Object {
   void store(TlStorerToString &s, const char *field_name) const final;
 };
 
+class simBindingDiagnosticSubscription;
+
+class simInfo;
+
+/**
+ * Describes a diagnostic event for SIM card binding.
+ */
+class simBindingDiagnosticEvent final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Unique identifier of the event; exactly 16 lowercase hexadecimal characters. The identifier must be kept the same when the event is sent again.
+  string id_;
+  /// Identifier of a group of related events in the same format as the identifier of the event; pass an empty string if none.
+  string correlation_id_;
+  /// Reason for the event; one of &quot;foreground&quot;, &quot;resume&quot;, &quot;subscription_changed&quot;, &quot;background&quot;, &quot;bind&quot;, &quot;recovery&quot;, &quot;login&quot;, &quot;logout&quot;.
+  string trigger_;
+  /// Type of the network used by the device; one of &quot;wifi&quot;, &quot;cellular&quot;, &quot;offline&quot;, &quot;other&quot;.
+  string network_type_;
+  /// Point in time (Unix timestamp) when the event happened according to the device clock.
+  int32 date_;
+  /// Current subscriptions of SIM cards in the device; up to 8. Pass an empty list if unknown.
+  array<object_ptr<simBindingDiagnosticSubscription>> subscriptions_;
+  /// Number of active subscriptions of SIM cards in the device; 0-8; pass -1 if unknown. Must be non-negative if subscriptions are unknown.
+  int32 active_subscription_count_;
+  /// The duration of the application being in the background, in seconds; 0-31536000; pass -1 if unknown.
+  int32 background_duration_;
+  /// The duration of the check of the SIM card in the device, in milliseconds; 0-3600000; pass -1 if unknown.
+  int32 check_duration_;
+  /// Result of the check of the SIM card; one of &quot;bound_ready&quot;, &quot;bound_missing&quot;, &quot;different_subscription&quot;, &quot;no_subscription&quot;, &quot;permission_missing&quot;, &quot;cached_server_state&quot;, &quot;api_error&quot;, &quot;other&quot;; pass an empty string if unknown.
+  string reason_;
+  /// Event in the application interface; one of &quot;main_shown&quot;, &quot;verify_shown&quot;, &quot;cleared_auto&quot;, &quot;cleared_tap&quot;, &quot;stuck&quot;; pass an empty string if unknown.
+  string interface_event_;
+  /// Identifier of the subscription of the SIM card bound to the session as known to the application; 0 if unknown.
+  int32 local_bound_subscription_id_;
+  /// Type of entering of the code for SIM card binding; one of &quot;auto&quot;, &quot;manual&quot;, &quot;none&quot;; pass an empty string if unknown.
+  string code_entry_type_;
+  /// Result of SMS Retriever API usage; one of &quot;received&quot;, &quot;timeout&quot;, &quot;not_started&quot;, &quot;error&quot;; pass an empty string if unknown.
+  string sms_retriever_result_;
+  /// Status of an SMS Retriever API error; up to 32 characters; pass an empty string if unknown.
+  string sms_retriever_error_;
+  /// Age of the state of SIM card binding cached by the application, in seconds; 0-31536000; pass -1 if unknown.
+  int32 cached_state_age_;
+  /// Result of the last request to the server; one of &quot;ok&quot;, &quot;restricted&quot;, or &quot;error:&lt;CODE&gt;&quot;; up to 40 characters; pass an empty string if unknown.
+  string last_server_outcome_;
+  /// True, if the SIM card was present in the device according to the check.
+  bool is_sim_present_;
+  /// True, if the SIM card was changed according to the check.
+  bool is_sim_changed_;
+  /// Information about the SIM card in the device; pass null if unknown. The field ios_token must be empty.
+  object_ptr<simInfo> sim_info_;
+
+  /**
+   * Describes a diagnostic event for SIM card binding.
+   */
+  simBindingDiagnosticEvent();
+
+  /**
+   * Describes a diagnostic event for SIM card binding.
+   *
+   * \param[in] id_ Unique identifier of the event; exactly 16 lowercase hexadecimal characters. The identifier must be kept the same when the event is sent again.
+   * \param[in] correlation_id_ Identifier of a group of related events in the same format as the identifier of the event; pass an empty string if none.
+   * \param[in] trigger_ Reason for the event; one of &quot;foreground&quot;, &quot;resume&quot;, &quot;subscription_changed&quot;, &quot;background&quot;, &quot;bind&quot;, &quot;recovery&quot;, &quot;login&quot;, &quot;logout&quot;.
+   * \param[in] network_type_ Type of the network used by the device; one of &quot;wifi&quot;, &quot;cellular&quot;, &quot;offline&quot;, &quot;other&quot;.
+   * \param[in] date_ Point in time (Unix timestamp) when the event happened according to the device clock.
+   * \param[in] subscriptions_ Current subscriptions of SIM cards in the device; up to 8. Pass an empty list if unknown.
+   * \param[in] active_subscription_count_ Number of active subscriptions of SIM cards in the device; 0-8; pass -1 if unknown. Must be non-negative if subscriptions are unknown.
+   * \param[in] background_duration_ The duration of the application being in the background, in seconds; 0-31536000; pass -1 if unknown.
+   * \param[in] check_duration_ The duration of the check of the SIM card in the device, in milliseconds; 0-3600000; pass -1 if unknown.
+   * \param[in] reason_ Result of the check of the SIM card; one of &quot;bound_ready&quot;, &quot;bound_missing&quot;, &quot;different_subscription&quot;, &quot;no_subscription&quot;, &quot;permission_missing&quot;, &quot;cached_server_state&quot;, &quot;api_error&quot;, &quot;other&quot;; pass an empty string if unknown.
+   * \param[in] interface_event_ Event in the application interface; one of &quot;main_shown&quot;, &quot;verify_shown&quot;, &quot;cleared_auto&quot;, &quot;cleared_tap&quot;, &quot;stuck&quot;; pass an empty string if unknown.
+   * \param[in] local_bound_subscription_id_ Identifier of the subscription of the SIM card bound to the session as known to the application; 0 if unknown.
+   * \param[in] code_entry_type_ Type of entering of the code for SIM card binding; one of &quot;auto&quot;, &quot;manual&quot;, &quot;none&quot;; pass an empty string if unknown.
+   * \param[in] sms_retriever_result_ Result of SMS Retriever API usage; one of &quot;received&quot;, &quot;timeout&quot;, &quot;not_started&quot;, &quot;error&quot;; pass an empty string if unknown.
+   * \param[in] sms_retriever_error_ Status of an SMS Retriever API error; up to 32 characters; pass an empty string if unknown.
+   * \param[in] cached_state_age_ Age of the state of SIM card binding cached by the application, in seconds; 0-31536000; pass -1 if unknown.
+   * \param[in] last_server_outcome_ Result of the last request to the server; one of &quot;ok&quot;, &quot;restricted&quot;, or &quot;error:&lt;CODE&gt;&quot;; up to 40 characters; pass an empty string if unknown.
+   * \param[in] is_sim_present_ True, if the SIM card was present in the device according to the check.
+   * \param[in] is_sim_changed_ True, if the SIM card was changed according to the check.
+   * \param[in] sim_info_ Information about the SIM card in the device; pass null if unknown. The field ios_token must be empty.
+   */
+  simBindingDiagnosticEvent(string const &id_, string const &correlation_id_, string const &trigger_, string const &network_type_, int32 date_, array<object_ptr<simBindingDiagnosticSubscription>> &&subscriptions_, int32 active_subscription_count_, int32 background_duration_, int32 check_duration_, string const &reason_, string const &interface_event_, int32 local_bound_subscription_id_, string const &code_entry_type_, string const &sms_retriever_result_, string const &sms_retriever_error_, int32 cached_state_age_, string const &last_server_outcome_, bool is_sim_present_, bool is_sim_changed_, object_ptr<simInfo> &&sim_info_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 806013270;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes a subscription of a SIM card in the device for a diagnostic event.
+ */
+class simBindingDiagnosticSubscription final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the subscription.
+  int32 subscription_id_;
+  /// 0-based index of the SIM card slot; 0-7; pass -1 if unknown.
+  int32 slot_index_;
+  /// State of the SIM card as returned by the system API; pass -1 if unknown.
+  int32 sim_state_;
+  /// Mobile country code and mobile network code of the home network of the SIM card; 5-6 digits; pass an empty string if unknown.
+  string home_mobile_network_code_;
+
+  /**
+   * Describes a subscription of a SIM card in the device for a diagnostic event.
+   */
+  simBindingDiagnosticSubscription();
+
+  /**
+   * Describes a subscription of a SIM card in the device for a diagnostic event.
+   *
+   * \param[in] subscription_id_ Identifier of the subscription.
+   * \param[in] slot_index_ 0-based index of the SIM card slot; 0-7; pass -1 if unknown.
+   * \param[in] sim_state_ State of the SIM card as returned by the system API; pass -1 if unknown.
+   * \param[in] home_mobile_network_code_ Mobile country code and mobile network code of the home network of the SIM card; 5-6 digits; pass an empty string if unknown.
+   */
+  simBindingDiagnosticSubscription(int32 subscription_id_, int32 slot_index_, int32 sim_state_, string const &home_mobile_network_code_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 842931744;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Describes the state of binding of the SIM card with the phone number of the account to a session.
+ */
+class simBindingState final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// True, if binding of the SIM card is required for the account. If false, then the interface for SIM card binding must not be shown.
+  bool is_required_;
+  /// True, if the SIM card is bound to a session of the account.
+  bool is_bound_;
+  /// True, if the SIM card is bound to the current session. Other sessions of the account follow the state of the primary session.
+  bool is_current_session_primary_;
+  /// True, if the bound SIM card couldn't be identified unambiguously or was bound using a weak proof.
+  bool is_weak_;
+  /// Point in time (Unix timestamp) until which the current verification of the SIM card is valid; 0 if unknown.
+  int32 expiration_date_;
+  /// True, if the session can't be used until the SIM card is verified in the primary session. Most requests will be postponed until the restriction is lifted. The app must show a screen asking to verify the SIM card on the primary device.
+  bool is_restricted_;
+
+  /**
+   * Describes the state of binding of the SIM card with the phone number of the account to a session.
+   */
+  simBindingState();
+
+  /**
+   * Describes the state of binding of the SIM card with the phone number of the account to a session.
+   *
+   * \param[in] is_required_ True, if binding of the SIM card is required for the account. If false, then the interface for SIM card binding must not be shown.
+   * \param[in] is_bound_ True, if the SIM card is bound to a session of the account.
+   * \param[in] is_current_session_primary_ True, if the SIM card is bound to the current session. Other sessions of the account follow the state of the primary session.
+   * \param[in] is_weak_ True, if the bound SIM card couldn't be identified unambiguously or was bound using a weak proof.
+   * \param[in] expiration_date_ Point in time (Unix timestamp) until which the current verification of the SIM card is valid; 0 if unknown.
+   * \param[in] is_restricted_ True, if the session can't be used until the SIM card is verified in the primary session. Most requests will be postponed until the restriction is lifted. The app must show a screen asking to verify the SIM card on the primary device.
+   */
+  simBindingState(bool is_required_, bool is_bound_, bool is_current_session_primary_, bool is_weak_, int32 expiration_date_, bool is_restricted_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 402748303;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Contains information about the SIM card in the device.
+ */
+class simInfo final : public Object {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifier of the subscription of the SIM card on Android; 0 if unknown. The identifier changes when the SIM card is replaced.
+  int32 subscription_id_;
+  /// True, if the subscription of the SIM card couldn't be identified unambiguously, for example, because there are multiple SIM cards in the device.
+  bool is_ambiguous_;
+  /// Name of the carrier of the SIM card; may be empty if unknown.
+  string carrier_;
+  /// Token received from the system API for verification of the SIM card on iOS; may be empty if unknown.
+  string ios_token_;
+
+  /**
+   * Contains information about the SIM card in the device.
+   */
+  simInfo();
+
+  /**
+   * Contains information about the SIM card in the device.
+   *
+   * \param[in] subscription_id_ Identifier of the subscription of the SIM card on Android; 0 if unknown. The identifier changes when the SIM card is replaced.
+   * \param[in] is_ambiguous_ True, if the subscription of the SIM card couldn't be identified unambiguously, for example, because there are multiple SIM cards in the device.
+   * \param[in] carrier_ Name of the carrier of the SIM card; may be empty if unknown.
+   * \param[in] ios_token_ Token received from the system API for verification of the SIM card on iOS; may be empty if unknown.
+   */
+  simInfo(int32 subscription_id_, bool is_ambiguous_, string const &carrier_, string const &ios_token_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1818963294;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
 /**
  * Contains a list of probable languages of speech.
  */
@@ -73699,6 +74145,8 @@ class speechRecognitionModels final : public Object {
   object_ptr<document> language_detection_model_;
   /// The file with the model for voice activity detection; may be null if none.
   object_ptr<document> voice_activity_detection_model_;
+  /// The file with the model for splitting of recognized text into paragraphs; may be null if none.
+  object_ptr<document> paragraph_splitting_model_;
 
   /**
    * Contains models for on-device speech recognition.
@@ -73711,11 +74159,12 @@ class speechRecognitionModels final : public Object {
    * \param[in] models_ The list of models for speech recognition.
    * \param[in] language_detection_model_ The file with the model for speech language detection; may be null if none.
    * \param[in] voice_activity_detection_model_ The file with the model for voice activity detection; may be null if none.
+   * \param[in] paragraph_splitting_model_ The file with the model for splitting of recognized text into paragraphs; may be null if none.
    */
-  speechRecognitionModels(array<object_ptr<speechRecognitionModel>> &&models_, object_ptr<document> &&language_detection_model_, object_ptr<document> &&voice_activity_detection_model_);
+  speechRecognitionModels(array<object_ptr<speechRecognitionModel>> &&models_, object_ptr<document> &&language_detection_model_, object_ptr<document> &&voice_activity_detection_model_, object_ptr<document> &&paragraph_splitting_model_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 800651235;
+  static const std::int32_t ID = 1586021750;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -75240,7 +75689,7 @@ class starTransactionTypeBotPaidMediaSale final : public StarTransactionType {
   /// The bought media.
   array<object_ptr<PaidMedia>> media_;
   /// Bot-provided payload.
-  string payload_;
+  bytes payload_;
   /// Information about the affiliate that received commission from the transaction; may be null if none.
   object_ptr<affiliateInfo> affiliate_;
 
@@ -75257,10 +75706,10 @@ class starTransactionTypeBotPaidMediaSale final : public StarTransactionType {
    * \param[in] payload_ Bot-provided payload.
    * \param[in] affiliate_ Information about the affiliate that received commission from the transaction; may be null if none.
    */
-  starTransactionTypeBotPaidMediaSale(int53 user_id_, array<object_ptr<PaidMedia>> &&media_, string const &payload_, object_ptr<affiliateInfo> &&affiliate_);
+  starTransactionTypeBotPaidMediaSale(int53 user_id_, array<object_ptr<PaidMedia>> &&media_, bytes const &payload_, object_ptr<affiliateInfo> &&affiliate_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -1034408372;
+  static const std::int32_t ID = -63493033;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -86510,6 +86959,12 @@ class tonWalletStakingInfo final : public Object {
   int64 pending_amount_;
   /// Point in time (Unix timestamp) when the current staking round ends.
   int32 round_close_date_;
+  /// Expected profit from the current staking position in a day at the current rate, in the smallest units of TON Grams; -1 if unknown.
+  int64 expected_daily_profit_amount_;
+  /// Expected profit from the current staking position in 30 days at the current rate, in the smallest units of TON Grams; -1 if unknown.
+  int64 expected_monthly_profit_amount_;
+  /// Total profit received from staking for all time, including the current position and the pending amount, in the smallest units of TON Grams; -1 if unknown.
+  int64 total_profit_amount_;
 
   /**
    * Contains information about staking of TON Grams from the TON wallet of the current user.
@@ -86526,11 +86981,14 @@ class tonWalletStakingInfo final : public Object {
    * \param[in] available_amount_ The part of staked_amount that can be withdrawn immediately, in the smallest units of TON Grams.
    * \param[in] pending_amount_ The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
    * \param[in] round_close_date_ Point in time (Unix timestamp) when the current staking round ends.
+   * \param[in] expected_daily_profit_amount_ Expected profit from the current staking position in a day at the current rate, in the smallest units of TON Grams; -1 if unknown.
+   * \param[in] expected_monthly_profit_amount_ Expected profit from the current staking position in 30 days at the current rate, in the smallest units of TON Grams; -1 if unknown.
+   * \param[in] total_profit_amount_ Total profit received from staking for all time, including the current position and the pending amount, in the smallest units of TON Grams; -1 if unknown.
    */
-  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_);
+  tonWalletStakingInfo(bool is_halted_, bool are_deposits_closed_, double annual_rate_, int64 staked_amount_, int64 available_amount_, int64 pending_amount_, int32 round_close_date_, int64 expected_daily_profit_amount_, int64 expected_monthly_profit_amount_, int64 total_profit_amount_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 1634118606;
+  static const std::int32_t ID = -202623559;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -88390,6 +88848,8 @@ class messageReaction;
 
 class newsfeedPosition;
 
+class newsfeedSettings;
+
 class notification;
 
 class notificationGroup;
@@ -88415,6 +88875,8 @@ class scopeAutosaveSettings;
 class scopeNotificationSettings;
 
 class secretChat;
+
+class simBindingState;
 
 class stakeDiceState;
 
@@ -90900,8 +91362,6 @@ class updateNewsfeedReadPosition final : public Update {
   }
 
  public:
-  /// Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
-  int32 chat_folder_id_;
   /// The new position of the last read message.
   object_ptr<newsfeedPosition> read_position_;
 
@@ -90913,13 +91373,51 @@ class updateNewsfeedReadPosition final : public Update {
   /**
    * The position of the last read message in the newsfeed has changed.
    *
-   * \param[in] chat_folder_id_ Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
    * \param[in] read_position_ The new position of the last read message.
    */
-  updateNewsfeedReadPosition(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&read_position_);
+  explicit updateNewsfeedReadPosition(object_ptr<newsfeedPosition> &&read_position_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 977951948;
+  static const std::int32_t ID = 298312771;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
+ * Settings of the newsfeed have changed.
+ */
+class updateNewsfeedSettings final : public Update {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The new settings.
+  object_ptr<newsfeedSettings> settings_;
+
+  /**
+   * Settings of the newsfeed have changed.
+   */
+  updateNewsfeedSettings();
+
+  /**
+   * Settings of the newsfeed have changed.
+   *
+   * \param[in] settings_ The new settings.
+   */
+  explicit updateNewsfeedSettings(object_ptr<newsfeedSettings> &&settings_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1401466686;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -94785,6 +95283,45 @@ class updateUnconfirmedSession final : public Update {
 };
 
 /**
+ * The state of binding of the SIM card to a session has changed.
+ */
+class updateSimBindingState final : public Update {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The new state.
+  object_ptr<simBindingState> state_;
+
+  /**
+   * The state of binding of the SIM card to a session has changed.
+   */
+  updateSimBindingState();
+
+  /**
+   * The state of binding of the SIM card to a session has changed.
+   *
+   * \param[in] state_ The new state.
+   */
+  explicit updateSimBindingState(object_ptr<simBindingState> &&state_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 725431117;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+/**
  * The list of bots added to the attachment or side menu has changed.
  */
 class updateAttachmentMenuBots final : public Update {
@@ -96683,7 +97220,7 @@ class updateNewShippingQuery final : public Update {
   /// Identifier of the user who sent the query.
   int53 sender_user_id_;
   /// Invoice payload.
-  string invoice_payload_;
+  bytes invoice_payload_;
   /// User shipping address.
   object_ptr<address> shipping_address_;
 
@@ -96700,10 +97237,10 @@ class updateNewShippingQuery final : public Update {
    * \param[in] invoice_payload_ Invoice payload.
    * \param[in] shipping_address_ User shipping address.
    */
-  updateNewShippingQuery(int64 id_, int53 sender_user_id_, string const &invoice_payload_, object_ptr<address> &&shipping_address_);
+  updateNewShippingQuery(int64 id_, int53 sender_user_id_, bytes const &invoice_payload_, object_ptr<address> &&shipping_address_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = 693651058;
+  static const std::int32_t ID = -382335431;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -99040,7 +99577,7 @@ class userFullInfo final : public Object {
   object_ptr<chatPhoto> photo_;
   /// User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos.
   object_ptr<chatPhoto> public_photo_;
-  /// Identifier of the community to which the chat with the bot was added; for bots only.
+  /// Identifier of the community to which the bot was added; 0 if none.
   int53 community_id_;
   /// Block list to which the user is added; may be null if none.
   object_ptr<BlockList> block_list_;
@@ -99114,7 +99651,7 @@ class userFullInfo final : public Object {
    * \param[in] personal_photo_ User profile photo set by the current user for the contact; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown. If non-null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos.
    * \param[in] photo_ User profile photo; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown. If non-null and personal_photo is null, then it is the same photo as in user.profile_photo and chat.photo.
    * \param[in] public_photo_ User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos.
-   * \param[in] community_id_ Identifier of the community to which the chat with the bot was added; for bots only.
+   * \param[in] community_id_ Identifier of the community to which the bot was added; 0 if none.
    * \param[in] block_list_ Block list to which the user is added; may be null if none.
    * \param[in] can_be_called_ True, if the user can be called.
    * \param[in] supports_video_calls_ True, if a video call can be created with the user.
@@ -110524,7 +111061,7 @@ class createRichMessageWithAi final : public Function {
   }
 
  public:
-  /// Prompt that will be used to create the message; 0-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
+  /// Prompt that will be used to create the message; 1-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
   string prompt_;
   /// Pass a language code in which the text will be created.
   string language_code_;
@@ -110543,7 +111080,7 @@ class createRichMessageWithAi final : public Function {
    *
    * Returns object_ptr<RichMessage>.
    *
-   * \param[in] prompt_ Prompt that will be used to create the message; 0-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
+   * \param[in] prompt_ Prompt that will be used to create the message; 1-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
    * \param[in] language_code_ Pass a language code in which the text will be created.
    * \param[in] add_emojis_ Pass true to add emoji to the text.
    */
@@ -129242,7 +129779,7 @@ class messages;
 class newsfeedPosition;
 
 /**
- * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+ * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
  *
  * Returns object_ptr<Messages>.
  */
@@ -129256,8 +129793,6 @@ class getNewsfeed final : public Function {
   }
 
  public:
-  /// Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
-  int32 chat_folder_id_;
   /// Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true.
   object_ptr<newsfeedPosition> from_position_;
   /// Pass true to get results starting from the position of the last read message.
@@ -129268,30 +129803,85 @@ class getNewsfeed final : public Function {
   int32 limit_;
 
   /**
-   * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
    *
    * Returns object_ptr<Messages>.
    */
   getNewsfeed();
 
   /**
-   * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+   * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
    *
    * Returns object_ptr<Messages>.
    *
-   * \param[in] chat_folder_id_ Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
    * \param[in] from_position_ Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true.
    * \param[in] from_read_position_ Pass true to get results starting from the position of the last read message.
    * \param[in] offset_ Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
    * \param[in] limit_ The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
    */
-  getNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
+  getNewsfeed(object_ptr<newsfeedPosition> &&from_position_, bool from_read_position_, int32 offset_, int32 limit_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -998050436;
+  static const std::int32_t ID = -187892406;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<messages>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class newsfeedHiddenChats;
+
+/**
+ * Returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+ *
+ * Returns object_ptr<NewsfeedHiddenChats>.
+ */
+class getNewsfeedHiddenChats final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Query to search for in titles and usernames of the chats; pass an empty string to return all hidden chats.
+  string query_;
+  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  string offset_;
+  /// The maximum number of chats to be returned; up to 100.
+  int32 limit_;
+
+  /**
+   * Default constructor for a function, which returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+   *
+   * Returns object_ptr<NewsfeedHiddenChats>.
+   */
+  getNewsfeedHiddenChats();
+
+  /**
+   * Creates a function, which returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+   *
+   * Returns object_ptr<NewsfeedHiddenChats>.
+   *
+   * \param[in] query_ Query to search for in titles and usernames of the chats; pass an empty string to return all hidden chats.
+   * \param[in] offset_ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+   * \param[in] limit_ The maximum number of chats to be returned; up to 100.
+   */
+  getNewsfeedHiddenChats(string const &query_, string const &offset_, int32 limit_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1558009511;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<newsfeedHiddenChats>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
@@ -132592,7 +133182,7 @@ class getSpeechRecognitionLanguages final : public Function {
 class speechRecognitionModels;
 
 /**
- * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+ * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
  *
  * Returns object_ptr<SpeechRecognitionModels>.
  */
@@ -132610,14 +133200,14 @@ class getSpeechRecognitionModels final : public Function {
   int32 version_;
 
   /**
-   * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+   * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
    *
    * Returns object_ptr<SpeechRecognitionModels>.
    */
   getSpeechRecognitionModels();
 
   /**
-   * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+   * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
    *
    * Returns object_ptr<SpeechRecognitionModels>.
    *
@@ -140729,8 +141319,6 @@ class readNewsfeed final : public Function {
   }
 
  public:
-  /// Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
-  int32 chat_folder_id_;
   /// Position of the last read message in the newsfeed.
   object_ptr<newsfeedPosition> position_;
 
@@ -140746,13 +141334,12 @@ class readNewsfeed final : public Function {
    *
    * Returns object_ptr<Ok>.
    *
-   * \param[in] chat_folder_id_ Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
    * \param[in] position_ Position of the last read message in the newsfeed.
    */
-  readNewsfeed(int32 chat_folder_id_, object_ptr<newsfeedPosition> &&position_);
+  explicit readNewsfeed(object_ptr<newsfeedPosition> &&position_);
 
   /// Identifier uniquely determining a type of the object.
-  static const std::int32_t ID = -1499504799;
+  static const std::int32_t ID = 1745429793;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -144059,6 +144646,58 @@ class reportPhoneNumberCodeMissing final : public Function {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -895175341;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+class simBindingDiagnosticEvent;
+
+/**
+ * Reports diagnostic events for SIM card binding; for official mobile applications only.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class reportSimBindingDiagnostics final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// The events to report in the order they happened; 1-20 events.
+  array<object_ptr<simBindingDiagnosticEvent>> events_;
+
+  /**
+   * Default constructor for a function, which reports diagnostic events for SIM card binding; for official mobile applications only.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  reportSimBindingDiagnostics();
+
+  /**
+   * Creates a function, which reports diagnostic events for SIM card binding; for official mobile applications only.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] events_ The events to report in the order they happened; 1-20 events.
+   */
+  explicit reportSimBindingDiagnostics(array<object_ptr<simBindingDiagnosticEvent>> &&events_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -620658438;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -148841,7 +149480,7 @@ class sendNewsfeedEvent final : public Function {
  public:
   /// Identifier of the channel chat.
   int53 chat_id_;
-  /// Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+  /// Identifier of the message; pass 0 for newsfeedActionOpenChat if the action isn't related to a message.
   int53 message_id_;
   /// The action.
   object_ptr<NewsfeedAction> action_;
@@ -148865,7 +149504,7 @@ class sendNewsfeedEvent final : public Function {
    * Returns object_ptr<Ok>.
    *
    * \param[in] chat_id_ Identifier of the channel chat.
-   * \param[in] message_id_ Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+   * \param[in] message_id_ Identifier of the message; pass 0 for newsfeedActionOpenChat if the action isn't related to a message.
    * \param[in] action_ The action.
    * \param[in] duration_ms_ Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
    * \param[in] source_ Source of the action; pass null if unknown.
@@ -155211,6 +155850,109 @@ class setNewChatPrivacySettings final : public Function {
 class ok;
 
 /**
+ * Changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedChatIsHidden final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Chat identifier of the channel.
+  int53 chat_id_;
+  /// Pass true to hide the chat; pass false to unhide the chat. Messages from an unhidden chat may not appear in the recommended newsfeed immediately. There can be up to 1000 hidden chats.
+  bool is_hidden_;
+
+  /**
+   * Default constructor for a function, which changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedChatIsHidden();
+
+  /**
+   * Creates a function, which changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] chat_id_ Chat identifier of the channel.
+   * \param[in] is_hidden_ Pass true to hide the chat; pass false to unhide the chat. Messages from an unhidden chat may not appear in the recommended newsfeed immediately. There can be up to 1000 hidden chats.
+   */
+  setNewsfeedChatIsHidden(int53 chat_id_, bool is_hidden_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -1421459388;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Changes whether messages in the newsfeed are shown in an expanded view with larger media.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedExpandedView final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Pass true to show messages in the expanded view.
+  bool use_expanded_view_;
+
+  /**
+   * Default constructor for a function, which changes whether messages in the newsfeed are shown in an expanded view with larger media.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedExpandedView();
+
+  /**
+   * Creates a function, which changes whether messages in the newsfeed are shown in an expanded view with larger media.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] use_expanded_view_ Pass true to show messages in the expanded view.
+   */
+  explicit setNewsfeedExpandedView(bool use_expanded_view_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 24633084;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
  * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
  *
  * Returns object_ptr<Ok>.
@@ -155302,6 +156044,109 @@ class setNewsfeedMessageInterest final : public Function {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = -178688437;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedRecommendedTabSelected final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Pass true if the recommended newsfeed was selected; pass false if the newsfeed returned by getNewsfeed was selected.
+  bool is_selected_;
+
+  /**
+   * Default constructor for a function, which changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedRecommendedTabSelected();
+
+  /**
+   * Creates a function, which changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] is_selected_ Pass true if the recommended newsfeed was selected; pass false if the newsfeed returned by getNewsfeed was selected.
+   */
+  explicit setNewsfeedRecommendedTabSelected(bool is_selected_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -2079937387;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Changes the channels, messages from which are returned by getNewsfeed.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setNewsfeedSources final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Pass true to exclude messages from archived channels.
+  bool exclude_archived_chats_;
+  /// Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
+  array<int32> chat_folder_ids_;
+
+  /**
+   * Default constructor for a function, which changes the channels, messages from which are returned by getNewsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setNewsfeedSources();
+
+  /**
+   * Creates a function, which changes the channels, messages from which are returned by getNewsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] exclude_archived_chats_ Pass true to exclude messages from archived channels.
+   * \param[in] chat_folder_ids_ Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
+   */
+  setNewsfeedSources(bool exclude_archived_chats_, array<int32> &&chat_folder_ids_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = 1206967945;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -156279,6 +157124,59 @@ class setReadDatePrivacySettings final : public Function {
 
   /// Identifier uniquely determining a type of the object.
   static const std::int32_t ID = 493913782;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<ok>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class ok;
+
+/**
+ * Changes settings of automatic translation of messages in the recommended newsfeed.
+ *
+ * Returns object_ptr<Ok>.
+ */
+class setRecommendedNewsfeedTranslationSettings final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
+  string language_code_;
+  /// Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
+  array<string> do_not_translate_language_codes_;
+
+  /**
+   * Default constructor for a function, which changes settings of automatic translation of messages in the recommended newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   */
+  setRecommendedNewsfeedTranslationSettings();
+
+  /**
+   * Creates a function, which changes settings of automatic translation of messages in the recommended newsfeed.
+   *
+   * Returns object_ptr<Ok>.
+   *
+   * \param[in] language_code_ Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
+   * \param[in] do_not_translate_language_codes_ Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
+   */
+  setRecommendedNewsfeedTranslationSettings(string const &language_code_, array<string> &&do_not_translate_language_codes_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -872283510;
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<ok>;
@@ -162239,6 +163137,61 @@ class translateMessageText final : public Function {
 
   /// Typedef for the type returned by the function.
   using ReturnType = object_ptr<formattedText>;
+
+  /**
+   * Helper function for to_string method. Appends string representation of the object to the storer.
+   * \param[in] s Storer to which object string representation will be appended.
+   * \param[in] field_name Object field_name if applicable.
+   */
+  void store(TlStorerToString &s, const char *field_name) const final;
+};
+
+class formattedTexts;
+
+class messageFullId;
+
+/**
+ * Extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+ *
+ * Returns object_ptr<FormattedTexts>.
+ */
+class translateNewsfeedMessages final : public Function {
+  /**
+   * Returns identifier uniquely determining a type of the object.
+   * \return this->ID.
+   */
+  std::int32_t get_id() const final {
+    return ID;
+  }
+
+ public:
+  /// Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
+  array<object_ptr<messageFullId>> message_full_ids_;
+  /// Language code of the language to which the messages are translated. See translateText.to_language_code for the list of supported values.
+  string to_language_code_;
+
+  /**
+   * Default constructor for a function, which extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+   *
+   * Returns object_ptr<FormattedTexts>.
+   */
+  translateNewsfeedMessages();
+
+  /**
+   * Creates a function, which extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+   *
+   * Returns object_ptr<FormattedTexts>.
+   *
+   * \param[in] message_full_ids_ Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
+   * \param[in] to_language_code_ Language code of the language to which the messages are translated. See translateText.to_language_code for the list of supported values.
+   */
+  translateNewsfeedMessages(array<object_ptr<messageFullId>> &&message_full_ids_, string const &to_language_code_);
+
+  /// Identifier uniquely determining a type of the object.
+  static const std::int32_t ID = -659366377;
+
+  /// Typedef for the type returned by the function.
+  using ReturnType = object_ptr<formattedTexts>;
 
   /**
    * Helper function for to_string method. Appends string representation of the object to the storer.
