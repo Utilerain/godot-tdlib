@@ -8,6 +8,12 @@ with the tag scheme `<wrapper-version>-<tdlib-version>`.
 
 ## [Unreleased]
 
+## [1.3.3-1.8.73] - 2026-12-28
+
+### Changed
+
+- Updated TDLib from 1.8.72 to 1.8.73 (submodule, binaries and bundled headers).
+
 ## [1.3.2-1.8.72] - 2026-12-15
 
 ### Fixed
